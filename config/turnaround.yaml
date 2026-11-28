@@ -1,0 +1,8 @@
+# STRETCH. config/turnaround.yaml (EXAMPLE VALUES, the lab sets these)
+defaults:
+  sample_collected_to_received_hours: 4
+tests:
+  FBC:     { name: "Full blood count", ready_within_hours: 4 }
+  HBA1C:   { name: "HbA1c", ready_within_hours: 24 }
+  UECS:    { name: "Urea, electrolytes, creatinine", ready_within_hours: 6 }
+  CULTURE: { name: "Culture and sensitivity", ready_within_hours: 72 }

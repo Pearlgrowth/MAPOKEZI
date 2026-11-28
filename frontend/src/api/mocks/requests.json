@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1, "channel": "simulated",
+    "raw_text": "Habari, nataka kuona daktari wa sukari Jumanne asubuhi, ni Wanjiru 0712 345 678",
+    "status": "drafted", "priority": "normal", "age_minutes": 47, "sla_colour": "green",
+    "created_at": "2026-11-28T21:13:00",
+    "parsed": {
+      "patient_name": "Wanjiru", "phone": "+254712345678", "language": "sw",
+      "service": "DIAB", "preferred_date": "2026-12-01", "preferred_time_window": "morning",
+      "is_returning_patient": null, "reason_summary": "Wants to see the diabetes doctor",
+      "urgency_hint": "none",
+      "field_confidence": {"patient_name": 0.7, "phone": 0.99, "service": 0.93, "preferred_date": 0.9},
+      "missing_fields": ["surname", "is_returning_patient"]
+    }
+  },
+  {
+    "id": 2, "channel": "sms",
+    "raw_text": "Mama yangu ana maumivu ya kifua tangu asubuhi",
+    "status": "urgent", "priority": "urgent", "age_minutes": 3, "sla_colour": "green",
+    "created_at": "2026-11-28T21:57:00", "parsed": null
+  }
+]
