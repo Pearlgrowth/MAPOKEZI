@@ -1,10 +1,69 @@
 @import "tailwindcss";
 
-/* TODO(pearl): design tokens - calm palette, large readable type, high contrast TV board. */
+/*
+  Design tokens. Every text/background pair below passes WCAG AA (4.5:1); board pairs 7-14:1.
+  Rule: status colours (ok / amber / red) mean SLA or urgency ONLY. Never use them for decoration,
+  so staff learn that colour always means "act on this".
+  Fonts are system stacks on purpose: the core must work offline, so no CDN fonts.
+*/
+@theme {
+  /* Neutrals: warm paper, not cold grey */
+  --color-paper: #f6f4ef;      /* page background */
+  --color-surface: #ffffff;    /* cards, panels */
+  --color-line: #ddd8cc;       /* borders, dividers */
+  --color-ink: #1b2422;        /* body text, 14.4:1 on paper */
+  --color-ink-muted: #5a6360;  /* secondary text, 5.6:1 on paper */
 
-/* Receipt printer tickets (58/80 mm). TODO(pearl): finalise in TicketPrint. */
+  /* Brand: one deep petrol ink. Buttons, links, focus, selected slot. */
+  --color-petrol: #0e5a5f;     /* white text on it 7.9:1 */
+  --color-petrol-dark: #0a4448;/* hover/pressed */
+  --color-petrol-tint: #e2edeb;/* selected rows, subtle fills */
+
+  /* Status (SLA + urgency). Text colour sits on its own tint. */
+  --color-ok: #1d6638;      --color-ok-tint: #e3f0e5;
+  --color-amber: #7f4d00;   --color-amber-tint: #faeed3;  /* SLA amber, CHECK */
+  --color-red: #9e1f18;     --color-red-tint: #fae1de;    /* SLA red */
+  --color-urgent: #b3261e;  /* solid URGENT pill, white text 6.5:1 */
+
+  /* Waiting-room TV board (dark, reads from across the room) */
+  --color-board: #0b2326;
+  --color-board-text: #f3efe6;
+  --color-board-code: #f4c64e;  /* ticket codes, 10.2:1 */
+  --color-board-muted: #9db4b1;
+
+  /* Type scale: text-title, text-section, text-body, text-small, text-code-xl (TV board) */
+  --text-title: 1.75rem;    --text-title--line-height: 2.25rem;
+  --text-section: 1.25rem;  --text-section--line-height: 1.75rem;
+  --text-body: 1.0625rem;   --text-body--line-height: 1.6rem;
+  --text-small: 0.875rem;   --text-small--line-height: 1.25rem;
+  --text-code-xl: 9rem;     --text-code-xl--line-height: 1;
+
+  /* One corner radius everywhere: use rounded-md */
+  --radius-md: 6px;
+
+  --animate-shake: shake 0.3s;
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, ui-monospace, monospace; /* ticket codes, phone numbers */
+}
+
+@layer base {
+  body { @apply bg-paper text-ink text-body font-sans antialiased; }
+  :focus-visible { outline: 3px solid var(--color-petrol); outline-offset: 2px; }
+}
+
+/* Receipt printer tickets (58/80 mm). Printing swaps the whole app for the .print-area copy of the
+   ticket (rendered outside #root), so the page is only as long as the ticket: no wasted paper. */
+.print-area { display: none; }
 @media print {
-  body * { visibility: hidden; }
-  .ticket-print, .ticket-print * { visibility: visible; }
-  .ticket-print { position: absolute; top: 0; left: 0; width: 72mm; }
+  @page { margin: 0; }
+  body { background: white; }
+  #root { display: none; }
+  .print-area { display: block; }
+  .print-area .ticket-print { border: 0; border-radius: 0; margin: 0; padding: 3mm; }
 }

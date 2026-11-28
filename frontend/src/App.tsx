@@ -1,47 +1,65 @@
-import { NavLink, Route, Routes, useLocation } from "react-router-dom";
-import Login from "./pages/Login";
-import Inbox from "./pages/Inbox";
-import RequestDetail from "./pages/RequestDetail";
-import CheckIn from "./pages/CheckIn";
-import Counter from "./pages/Counter";
-import DisplayBoard from "./pages/DisplayBoard";
-import Dashboard from "./pages/Dashboard";
+import type { ReactNode } from "react";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { useAuth } from "./auth";
+import Header from "./components/Header";
+import { useT } from "./i18n";
+import { canOpen, homeFor } from "./roles";
 import AuditLog from "./pages/AuditLog";
+import CheckIn from "./pages/CheckIn";
+import ComponentsPreview from "./pages/ComponentsPreview";
+import Counter from "./pages/Counter";
+import Dashboard from "./pages/Dashboard";
+import DisplayBoard from "./pages/DisplayBoard";
+import Inbox from "./pages/Inbox";
+import Login from "./pages/Login";
+import RequestDetail from "./pages/RequestDetail";
 
-const links = [
-  ["/inbox", "Inbox"],
-  ["/checkin", "Check-in"],
-  ["/counter", "Counter"],
-  ["/dashboard", "Dashboard"],
-  ["/audit", "Audit log"],
-  ["/display", "Display board"],
-] as const;
+/** Not logged in -> login (remembering where they were going). Wrong role -> their own home. */
+function Guard({ children }: { children: ReactNode }) {
+  const { user } = useAuth();
+  const { pathname } = useLocation();
+  if (!user) return <Navigate to="/" replace state={{ from: pathname }} />;
+  if (!canOpen(user.role, pathname)) return <Navigate to={homeFor(user.role)} replace />;
+  return <>{children}</>;
+}
+
+function NoScreens() {
+  const { t } = useT();
+  return <p className="text-ink-muted">{t("no_screens")}</p>;
+}
 
 export default function App() {
+  const { user } = useAuth();
   const { pathname } = useLocation();
-  // The waiting-room TV gets a full-screen page with no staff navigation.
+
+  // Waiting-room TV: public on the hospital network, full screen, no staff header.
   if (pathname === "/display") return <DisplayBoard />;
 
+  if (!user) {
+    if (import.meta.env.DEV && pathname === "/dev/components") return <main className="p-6"><ComponentsPreview /></main>;
+    return (
+      <Routes>
+        <Route path="/" element={<Login />} />
+        <Route path="*" element={<Navigate to="/" replace state={{ from: pathname }} />} />
+      </Routes>
+    );
+  }
+
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      {/* TODO(pearl): real header, role-aware nav, EN/SW label toggle */}
-      <nav className="flex gap-4 border-b bg-white px-6 py-3">
-        <span className="font-bold">Mapokezi</span>
-        {links.map(([to, label]) => (
-          <NavLink key={to} to={to} className={({ isActive }) => (isActive ? "font-semibold underline" : "")}>
-            {label}
-          </NavLink>
-        ))}
-      </nav>
+    <div className="min-h-screen">
+      <Header />
       <main className="p-6">
         <Routes>
-          <Route path="/" element={<Login />} />
-          <Route path="/inbox" element={<Inbox />} />
-          <Route path="/requests/:id" element={<RequestDetail />} />
-          <Route path="/checkin" element={<CheckIn />} />
-          <Route path="/counter" element={<Counter />} />
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/audit" element={<AuditLog />} />
+          <Route path="/" element={<Navigate to={homeFor(user.role)} replace />} />
+          <Route path="/inbox" element={<Guard><Inbox /></Guard>} />
+          <Route path="/requests/:id" element={<Guard><RequestDetail /></Guard>} />
+          <Route path="/checkin" element={<Guard><CheckIn /></Guard>} />
+          <Route path="/counter" element={<Guard><Counter /></Guard>} />
+          <Route path="/dashboard" element={<Guard><Dashboard /></Guard>} />
+          <Route path="/audit" element={<Guard><AuditLog /></Guard>} />
+          <Route path="/no-screens" element={<NoScreens />} />
+          {import.meta.env.DEV && <Route path="/dev/components" element={<ComponentsPreview />} />}
+          <Route path="*" element={<Navigate to={homeFor(user.role)} replace />} />
         </Routes>
       </main>
     </div>
