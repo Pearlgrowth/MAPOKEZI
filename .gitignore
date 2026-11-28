@@ -19,6 +19,8 @@ build/
 *.db
 *.db-journal
 backups/
+eval/messages_holdout.jsonl
+eval/.holdout_run.lock
 
 # Editors / OS
 .vscode/
