@@ -164,7 +164,7 @@ pie
 
 | Criterion | Points | How we earn them | Proof in the demo |
 |---|---|---|---|
-| **Task improvement** | 30 | Zero dropped requests, faster confirmation, ordered queue with wait estimates | Replay of a simulated day: dropped requests, median time to confirm, median wait |
+| **Task improvement** | 30 | Track request status and queue work with explicit outcomes | Synthetic replay: unresolved at observation cutoff, confirmation time, SLA breaches, and queue waits |
 | **Accuracy** | 25 | Labelled synthetic test set; accuracy for each extracted field; held-out set written by a teammate who doesn't tune the parser | `reports/accuracy.md` produced by `eval/run_eval.py`, compared with a regex-only baseline |
 | **Privacy and staff review** | 20 | Staff confirm everything; role-based screens; insert-only audit log; only message text goes to Claude; display board shows ticket numbers, never names | Audit log screen; display board; reception view |
 | **Usability** | 15 | One queue, one screen per job, keyboard-friendly, English/Kiswahili labels, colour-coded timers, printable tickets | Hospital staff test at 6 AM with no training |
@@ -1016,28 +1016,50 @@ flowchart TB
 
 ## 17. Accuracy evaluation
 
-**Owners:** Abdi builds the labelled data. Evans runs and tunes. **A held-out set is written by Pearl**, who does not tune the parser, and is only run once at the end.
+**Owners:** Abdi builds the pending development data and scorer. Evans owns parser
+integration and tuning. Pearl independently authors the holdout without seeing the
+parser prompt; she shares it only for the final run. No holdout is committed on her
+behalf.
 
-| Set | Size | Contents | Metric |
+| Set | Size | Contents | Reporting |
 |---|---|---|---|
-| `eval/messages_labelled.jsonl` | 150 | Mixed Kiswahili, English, Sheng; typos; missing phones; relative dates; planted danger and negated-danger messages | Accuracy for each field; exact-match rate; danger recall; false-urgent rate |
-| `eval/messages_holdout.jsonl` | 30 | Written by Pearl, hidden from tuning | Same metrics, reported separately |
-| `eval/day_replay.json` | 1 simulated day | 200 requests and 150 arrivals | Dropped requests; median time to confirm; median and longest wait |
-| `eval/test_timelines.json` (stretch) | 200 tests | Planted overdue and missing samples | Flag precision and recall |
+| eval/messages_labelled.jsonl | 150 | English, Kiswahili, Sheng and mixed messages; booking extraction, routing labels, and difficult slices | Per-field denominators, exact match, combined safety metrics, errors |
+| eval/messages_holdout.jsonl | 30 | Pearl-authored, reviewed, hidden from tuning | Same metrics, separately locked after first run |
+| eval/day_replay.json | 1 simulated day | 200 request events and 150 patient arrivals | Event-derived confirmation, unresolved, SLA, and queue outcomes |
+| Stretch evaluation | Not enabled | Scope gate and stretch schema are not present | No stretch results |
 
-**Baseline:** `eval/run_eval.py` runs a regex-only parser and the Claude parser on the same messages and writes `reports/accuracy.md` side by side.
+The development set starts with all review statuses pending. An official message report
+is blocked until a person has reviewed every record. The development-only
+--allow-unreviewed option adds the watermark “DRAFT — LABELS NOT HUMAN-REVIEWED —
+NOT FOR JUDGES.” See eval/README.md for the schema, review checklist, definitions,
+denominators, and handoff contract.
 
-```bash
+~~~bash
+# Development-only runner check; report is visibly watermarked
+python eval/run_eval.py --set messages --parser both --allow-unreviewed --out /tmp/mapokezi-eval-draft.md
+
+# Official development comparison, only after genuine review
 python eval/run_eval.py --set messages --parser both --out reports/accuracy.md
+
+# Pearl's first reviewed holdout run, after she provides the file
 python eval/run_eval.py --set holdout --parser claude --out reports/accuracy.md --append
+
+# Paired synthetic day replay
 python eval/run_eval.py --set replay --out reports/accuracy.md --append
-```
+~~~
 
-> [!CAUTION]
-> Every number shown to judges must come from `reports/accuracy.md`, generated on the night. Always say **"on our synthetic test set of N messages"**. The sets are small and written by our team, so they show the method works, not real-world performance.
+The parser comparison sends the same records to regex and Claude. Parser failures stay
+in extraction denominators. Safety results combine danger.scan(text) with
+danger.combine(rule_level, urgency_hint). Negated danger remains check. The set has
+100 normal, 20 check, and 30 urgent routing labels; these are software-routing labels,
+not clinically validated categories. The replay compares the same generated events
+under FCFS and Mapokezi policies. FCFS is not an observed paper workflow and no
+request loss rate is invented.
 
----
-
+Every judge-facing number must come from a generated report and be described as
+synthetic. Wilson 95% intervals show sampling uncertainty only. The small, authored
+sets do not establish clinical safety, real-world accuracy, fairness, time saved, or
+hospital impact. Do not commit reports/accuracy.md with hand-entered results.
 ## 18. Tech stack
 
 | Layer | Choice | Why |
@@ -1231,7 +1253,7 @@ flowchart LR
 - [ ] **Check-in**: find booking by phone or add walk-in, issue ticket, `TicketPrint` (receipt-printer CSS), set priority
 - [ ] **Counter**: Call next, Recall, Skip, Start, Done
 - [ ] **Display board**: full screen, `NowServing`, next five tickets, chime and spoken announcement, ticket codes only
-- [ ] **Dashboard**: waiting requests, median time to confirm, dropped requests, median wait, served per hour
+- [ ] **Dashboard**: waiting requests, median time to confirm, unresolved requests at observation cutoff, median wait, served per hour
 - [ ] **Audit log** table
 - [ ] English and Kiswahili label toggle
 - [ ] Playwright smoke test of the main flow
@@ -1486,8 +1508,8 @@ npm --prefix frontend install
 npm --prefix frontend run dev
 # App: http://localhost:5173   Display board: http://localhost:5173/display
 
-# 3. Accuracy report (from the repo root)
-python eval/run_eval.py --set messages --parser both --out reports/accuracy.md
+# 3. Development-only evaluation check (labels remain pending)
+python eval/run_eval.py --set messages --parser both --allow-unreviewed --out /tmp/mapokezi-eval-draft.md
 
 # 4. Tests (from the repo root)
 pytest backend/tests -q
@@ -1514,6 +1536,48 @@ httpx
 ```
 
 **Demo logins (fictional):** reception `1111`, counter `2222`, nurse `3333`, lab `4444`, admin `5555`.
+
+---
+
+### 23.5 Seeded demo data
+
+Run these commands from the repository root with DEMO_MODE=true:
+
+~~~bash
+python -m backend.app.init_db
+python database/seed/generate_fixtures.py --seed 42
+python database/seed/generate_fixtures.py --seed 42 --reset
+~~~
+
+The generator creates 300 fictional patients, five staff, four clinics, four
+configured queue lanes, six counters, 360 slots across ten weekdays, three booking
+requests, and six earlier DIAB tickets. Seed 42 places Wanjiru's drafted request in
+the inbox and leaves the 1 December 2026 DIAB 09:00 slot free. Look up her request
+by its raw message. Look up the slot by joining slot to clinic on code DIAB and
+start_at 2026-12-01 09:00.
+
+Demo PINs are stored only as bcrypt hashes:
+
+| Role | PIN |
+|---|---:|
+| reception | 1111 |
+| counter | 2222 |
+| nurse | 3333 |
+| lab | 4444 |
+| admin | 5555 |
+
+Tickets D001–D006 use the fixed demo check-in date 29 November 2026. D007 is not
+seeded; the next DIAB ticket from a working check-in flow should be D007. The current
+queue API endpoint is still a Phidel TODO, so verify the flow after that handoff.
+The reset option refuses non-demo settings, unmarked databases, or a generated
+database whose contents changed after seeding. For an altered local demo, point
+DATABASE_URL at a fresh demo database instead of erasing it.
+
+Patient names are invented combinations associated with varied Kenyan communities;
+they are not a fairness experiment. Synthetic phone numbers may belong to real
+subscribers. Keep SMS disabled or use only the SMS sandbox during demonstrations.
+Stretch fixtures are disabled: stretch models have not merged and the scope gate is
+unresolved.
 
 ---
 
@@ -1584,7 +1648,7 @@ flowchart LR
     S3 --> S4["0:55 Danger message<br/>pinned for staff to call"]
     S4 --> S5["1:05 Wanjiru checks in<br/>ticket D007 printed"]
     S5 --> S6["1:20 Display board<br/>Now serving D007, Room 3"]
-    S6 --> S7["1:35 Proof<br/>accuracy report, zero dropped,<br/>median wait, audit log"]
+    S6 --> S7["1:35 Proof<br/>accuracy report after human review,<br/>unresolved at cutoff, queue wait"]
     S7 --> S8["1:50 Close<br/>staff decide, works offline,<br/>free for Guru Nanak"]
 ```
 
@@ -1594,7 +1658,7 @@ flowchart LR
 | 0:15-0:55 | **Booking inbox** | Wanjiru's Kiswahili SMS (simulated), Claude draft with highlights, slot, Confirm, SMS sent |
 | 0:55-1:05 | **Safety net** | A "maumivu ya kifua" message pinned red for staff to call; a "no bleeding" message shown amber |
 | 1:05-1:35 | **Queue** | Check-in, ticket D007 printed, counter presses Call next, board shows "Now serving D007, Room 3" with chime |
-| 1:35-1:50 | **Proof** | Accuracy table vs regex baseline (real numbers, "on our synthetic set"), zero dropped requests, median wait, audit log |
+| 1:35-1:50 | **Proof** | Generated extraction and safety report after human review, plus paired synthetic replay outcomes; state all denominators and limitations |
 | 1:50-2:00 | **Close** | "Staff decide everything. The core works without internet. Free and open source for Guru Nanak." |
 
 ---
@@ -1609,7 +1673,7 @@ flowchart LR
 | *Could it give dangerous advice?* | No. It never replies with medical content. Possible danger words raise the message for staff to call the patient. |
 | *Isn't keyword matching naive?* | It's a safety net, not a classifier. We normalise spelling, handle negation as "check" rather than ignoring it, and combine it with Claude's urgency signal. We report it on our synthetic set and don't claim real-world accuracy. |
 | *How is the queue fair?* | Staff-set urgent and priority first, booked patients at their time, and every third call goes to the longest-waiting walk-in, so nobody waits forever. |
-| *How do you know it's accurate?* | 150 labelled synthetic messages in three languages, plus 30 held-out messages written by a teammate who never tuned the parser, compared with a regex baseline. |
+| *How do you know it's accurate?* | Our development labels are pending human review. Once reviewed, reports compare extraction and combined safety routing on the synthetic set; Pearl authors the independently held-out set for a final run. We make no accuracy claim before those runs. |
 | *Who maintains it?* | Rules are plain YAML files the hospital can edit. SQLite, one PC, MIT licence. |
 | *Why not the HMS appointment module?* | Those need clean bookings. Mapokezi handles the messy part before that, free-text requests in Kiswahili, and the arrival queue after it. It can feed any HMS later. |
 
@@ -1661,7 +1725,7 @@ flowchart LR
 - [ ] Double booking of a slot is impossible (tested)
 - [ ] Display board shows ticket codes only (tested)
 - [ ] Core works with `CLAUDE_ENABLED=false` and `SMS_ENABLED=false`
-- [ ] `reports/accuracy.md` has real numbers, baseline comparison and hold-out results
+- [ ] A generated report exists only after human review and an authorized holdout run; no manually entered performance claims
 - [ ] Security checklist done: pip-audit, npm audit, gitleaks clean
 - [ ] Runs with one command on a second laptop over the LAN
 - [ ] **Repository renamed to `mapokezi`**

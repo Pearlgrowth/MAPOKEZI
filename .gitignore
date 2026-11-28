@@ -36,6 +36,10 @@ build/
 playwright-report/
 test-results/
 
+# Eval: the hold-out set is written by Pearl and never committed
+eval/messages_holdout.jsonl
+eval/.holdout_run.lock
+
 # Editors / OS
 .vscode/
 .idea/
