@@ -1,22 +1,146 @@
 [
   {
-    "id": 1, "channel": "simulated",
+    "id": 1,
+    "channel": "simulated",
     "raw_text": "Habari, nataka kuona daktari wa sukari Jumanne asubuhi, ni Wanjiru 0712 345 678",
-    "status": "drafted", "priority": "normal", "age_minutes": 47, "sla_colour": "green",
+    "status": "drafted",
+    "priority": "normal",
+    "age_minutes": 47,
+    "sla_colour": "green",
     "created_at": "2026-11-28T21:13:00",
     "parsed": {
-      "patient_name": "Wanjiru", "phone": "+254712345678", "language": "sw",
-      "service": "DIAB", "preferred_date": "2026-12-01", "preferred_time_window": "morning",
-      "is_returning_patient": null, "reason_summary": "Wants to see the diabetes doctor",
+      "patient_name": "Wanjiru",
+      "phone": "+254712345678",
+      "language": "sw",
+      "service": "DIAB",
+      "preferred_date": "2026-12-01",
+      "preferred_time_window": "morning",
+      "is_returning_patient": null,
+      "reason_summary": "Wants to see the diabetes doctor",
       "urgency_hint": "none",
-      "field_confidence": {"patient_name": 0.7, "phone": 0.99, "service": 0.93, "preferred_date": 0.9},
-      "missing_fields": ["surname", "is_returning_patient"]
+      "field_confidence": {
+        "patient_name": 0.7,
+        "phone": 0.99,
+        "service": 0.93,
+        "preferred_date": 0.9
+      },
+      "missing_fields": [
+        "surname",
+        "is_returning_patient"
+      ]
     }
   },
   {
-    "id": 2, "channel": "sms",
+    "id": 2,
+    "channel": "sms",
     "raw_text": "Mama yangu ana maumivu ya kifua tangu asubuhi",
-    "status": "urgent", "priority": "urgent", "age_minutes": 3, "sla_colour": "green",
-    "created_at": "2026-11-28T21:57:00", "parsed": null
+    "status": "urgent",
+    "priority": "urgent",
+    "age_minutes": 3,
+    "sla_colour": "green",
+    "created_at": "2026-11-28T21:57:00",
+    "parsed": null
+  },
+  {
+    "id": 3,
+    "channel": "sms",
+    "raw_text": "No bleeding but I want to book the antenatal clinic next week. Achieng 0700 000 103",
+    "status": "drafted",
+    "priority": "check",
+    "age_minutes": 22,
+    "sla_colour": "green",
+    "created_at": "2026-11-28T21:38:00",
+    "parsed": {
+      "patient_name": "Achieng",
+      "phone": "+254700000103",
+      "language": "en",
+      "service": "ANC",
+      "preferred_date": null,
+      "preferred_time_window": null,
+      "is_returning_patient": null,
+      "reason_summary": "Wants an antenatal booking next week",
+      "urgency_hint": "possible",
+      "field_confidence": {
+        "patient_name": 0.75,
+        "phone": 0.99,
+        "service": 0.95
+      },
+      "missing_fields": [
+        "surname",
+        "preferred_date",
+        "is_returning_patient"
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "channel": "web",
+    "raw_text": "Please book the eye clinic for my father on Friday afternoon. Otieno 0700 000 104",
+    "status": "needs_manual",
+    "priority": "normal",
+    "age_minutes": 131,
+    "sla_colour": "red",
+    "created_at": "2026-11-28T19:49:00",
+    "parsed": null
+  },
+  {
+    "id": 5,
+    "channel": "phone",
+    "raw_text": "Returning patient, presha clinic, kesho asubuhi. Hassan 0700 000 105",
+    "status": "drafted",
+    "priority": "normal",
+    "age_minutes": 74,
+    "sla_colour": "amber",
+    "created_at": "2026-11-28T20:46:00",
+    "parsed": {
+      "patient_name": "Hassan",
+      "phone": "+254700000105",
+      "language": "mixed",
+      "service": "HTN",
+      "preferred_date": "2026-11-29",
+      "preferred_time_window": "morning",
+      "is_returning_patient": true,
+      "reason_summary": "Returning patient wants hypertension clinic",
+      "urgency_hint": "none",
+      "field_confidence": {
+        "patient_name": 0.8,
+        "phone": 0.99,
+        "service": 0.9,
+        "preferred_date": 0.92
+      },
+      "missing_fields": [
+        "surname"
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "channel": "sms",
+    "raw_text": "Nataka appointment ya presha leo asubuhi. Kiprono 0700 000 106",
+    "status": "confirmed",
+    "priority": "normal",
+    "age_minutes": 300,
+    "sla_colour": "green",
+    "created_at": "2026-11-28T17:00:00",
+    "parsed": {
+      "patient_name": "Kiprono",
+      "phone": "+254700000106",
+      "language": "sw",
+      "service": "HTN",
+      "preferred_date": "2026-11-29",
+      "preferred_time_window": "morning",
+      "is_returning_patient": true,
+      "reason_summary": "Wants hypertension clinic",
+      "urgency_hint": "none",
+      "field_confidence": {},
+      "missing_fields": []
+    },
+    "slot": {
+      "id": 200,
+      "clinic": "HTN",
+      "doctor": "Dr. Mwangi (fictional)",
+      "start_at": "2026-11-29T08:00:00",
+      "end_at": "2026-11-29T08:20:00"
+    }
   }
 ]

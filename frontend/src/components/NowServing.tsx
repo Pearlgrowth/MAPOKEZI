@@ -1,10 +1,10 @@
-// Ticket codes only - never names. TODO(pearl): chime + speech (EN/SW) on change.
-export default function NowServing({ code, counter }: { code: string; counter: string }) {
+// One "now serving" card on the TV board. Ticket code and room only, never names.
+export default function NowServing({ code, counter, flash }: { code: string; counter: string; flash?: boolean }) {
   return (
-    <div className="rounded-xl bg-white/10 p-8 text-center">
-      <div className="text-2xl uppercase tracking-wide">Now serving / Sasa ni zamu ya</div>
-      <div className="text-8xl font-bold">{code}</div>
-      <div className="text-4xl">{counter}</div>
+    <div data-testid="now-serving" data-flash={flash || undefined}
+      className={`rounded-md border-2 p-8 text-center transition-colors ${flash ? "border-board-code bg-board-code/15 motion-safe:animate-pulse" : "border-board-muted/30 bg-white/5"}`}>
+      <div className="font-mono text-code-xl font-bold text-board-code">{code}</div>
+      <div className="mt-4 text-[3.5rem] leading-none font-semibold">→ {counter}</div>
     </div>
   );
 }

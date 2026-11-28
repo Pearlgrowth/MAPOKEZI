@@ -31,10 +31,14 @@ htmlcov/
 # Node / frontend
 node_modules/
 dist/
+frontend/dist/
 build/
 .vite/
+*.tsbuildinfo
 playwright-report/
 test-results/
+frontend/playwright-report/
+frontend/test-results/
 
 # Eval: the hold-out set is written by Pearl and never committed
 eval/messages_holdout.jsonl
