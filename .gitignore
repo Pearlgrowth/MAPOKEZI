@@ -1,6 +1,28 @@
+# Secrets and local env
 .env
+*.pem
+keys/
+
+# Python
 __pycache__/
+*.pyc
 venv/
 .venv/
+.pytest_cache/
+
+# Node / frontend
+node_modules/
+frontend/dist/
 build/
+
+# Data (never commit real data; the demo DB is regenerated from the seed)
+*.db
+*.db-journal
+backups/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
 .dart_tool/

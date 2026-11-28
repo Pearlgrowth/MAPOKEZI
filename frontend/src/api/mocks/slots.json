@@ -1,0 +1,4 @@
+[
+  {"id": 101, "clinic": "DIAB", "doctor": "Dr. Achieng (fictional)", "start_at": "2026-12-01T08:30:00", "end_at": "2026-12-01T08:50:00"},
+  {"id": 102, "clinic": "DIAB", "doctor": "Dr. Achieng (fictional)", "start_at": "2026-12-01T09:00:00", "end_at": "2026-12-01T09:20:00"}
+]

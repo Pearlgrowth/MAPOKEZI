@@ -1,0 +1,4 @@
+[
+  {"id": 7, "display_code": "D007", "lane": "DIAB", "kind": "booked", "priority": "normal", "status": "waiting", "position": 1, "wait_estimate_minutes": 6, "counter": null},
+  {"id": 15, "display_code": "A015", "lane": "GOPD", "kind": "walk_in", "priority": "normal", "status": "waiting", "position": 1, "wait_estimate_minutes": 12, "counter": null}
+]

@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+/* TODO(pearl): design tokens - calm palette, large readable type, high contrast TV board. */
+
+/* Receipt printer tickets (58/80 mm). TODO(pearl): finalise in TicketPrint. */
+@media print {
+  body * { visibility: hidden; }
+  .ticket-print, .ticket-print * { visibility: visible; }
+  .ticket-print { position: absolute; top: 0; left: 0; width: 72mm; }
+}

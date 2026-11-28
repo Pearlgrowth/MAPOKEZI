@@ -1,0 +1,12 @@
+# config/queue.yaml (EXAMPLE VALUES, the hospital sets these)
+# NOTE: the parser can return PAED, DENTAL, EYE too. TODO(evans): decide with team whether
+# those get their own lanes or map to GOPD (README mismatch flagged at scaffold time).
+lanes:
+  - { code: GOPD, prefix: A, name: "General outpatient" }
+  - { code: DIAB, prefix: D, name: "Diabetes clinic" }
+  - { code: HTN,  prefix: H, name: "Hypertension clinic" }
+  - { code: ANC,  prefix: M, name: "Antenatal clinic" }
+booked_grace_minutes: 15
+walk_in_every_nth_call: 3
+max_recalls: 3
+near_turn_sms_position: 3
