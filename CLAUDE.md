@@ -29,3 +29,11 @@ Read README sections 6, 12, 13 and 20 before changing code. Keep changes small.
 - Routers currently return mock data shaped like README section 13. Replace mocks with
   real DB queries; keep the response shapes in backend/app/schemas.py and
   frontend/src/api/types.ts in sync.
+
+## Database (Solomon)
+- `database/schema.sql` is the source of truth; `backend/app/models.py` mirrors it.
+  Change both in the same PR; `backend/tests/test_database.py` fails if they drift.
+- Build the DB with `python -m backend.app.init_db` (never `Base.metadata.create_all`).
+- Timestamps: aware UTC datetimes. "Today" is the Nairobi day: `date(ts, '+3 hours')`.
+- Normalise phones with `backend.app.phone.normalise_phone` before writing.
+- `audit_log` is insert-only. `slot.is_booked` is set by DB triggers: read it, don't write it.
