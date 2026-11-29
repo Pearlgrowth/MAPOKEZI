@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections import Counter
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 
 import pytest
 from passlib.context import CryptContext
@@ -87,13 +87,13 @@ def test_core_seed_invariants_and_wanjiru_story(tmp_path):
         assert request.parsed_json["urgency_hint"] == "none"
         assert "is_returning_patient" in request.parsed_json["missing_fields"]
         slot = session.scalar(select(models.Slot).join(models.Clinic).where(
-            models.Clinic.code == "DIAB", models.Slot.start_at == datetime(2026, 12, 1, 9, 0)))
+            models.Clinic.code == "DIAB", models.Slot.start_at == datetime(2026, 12, 1, 6, 0, tzinfo=UTC)))
         assert slot is not None and slot.is_booked is False
         assert session.get(models.BookingRequest, 2).priority == "urgent"
         assert session.get(models.BookingRequest, 3).priority == "check"
         tickets = session.scalars(select(models.QueueTicket).order_by(models.QueueTicket.number)).all()
         assert [ticket.display_code for ticket in tickets] == [f"D{i:03d}" for i in range(1, 7)]
-        assert all(ticket.issued_at.date() == date(2026, 11, 29) for ticket in tickets)
+        assert all(ticket.issued_at.date() == date(2026, 12, 1) for ticket in tickets)
         assert not session.scalar(select(models.QueueTicket).where(models.QueueTicket.display_code == "D007"))
     engine.dispose()
 
@@ -112,7 +112,10 @@ def test_seed_is_reproducible_and_reset_rejects_mutated_database(tmp_path):
     with Session(engine) as session:
         assert session.query(models.AuditLog).count() == 2
         assert all(log.staff_id is None for log in session.scalars(select(models.AuditLog)).all())
-        session.get(models.BookingRequest, 1).status = "confirmed"
+        request = session.get(models.BookingRequest, 1)
+        request.slot_id = session.query(models.Slot.id).first()[0]
+        request.confirmed_at = datetime(2026, 12, 1, 6, 0, tzinfo=UTC)
+        request.status = "confirmed"
         session.commit()
     engine.dispose()
     with pytest.raises(ValueError, match="contents changed"):
@@ -134,6 +137,7 @@ def test_different_seed_changes_randomized_records_only(tmp_path):
         assert before[table] == after[table]
     assert before["booking_request"] == after["booking_request"]
     assert before["slot"] != after["slot"]
+    assert all(not row["is_booked"] for row in after["slot"])
     engine.dispose()
 
 
@@ -142,15 +146,11 @@ def test_reset_preserves_append_only_audit_markers(tmp_path):
     url = _url(path)
     seed_database(url, 42, reset=False)
     engine = create_engine(url)
-    with engine.begin() as connection:
-        connection.exec_driver_sql(
-            "CREATE TRIGGER audit_no_update BEFORE UPDATE ON audit_log "
-            "BEGIN SELECT RAISE(ABORT, 'audit_log is insert-only'); END"
-        )
-        connection.exec_driver_sql(
-            "CREATE TRIGGER audit_no_delete BEFORE DELETE ON audit_log "
-            "BEGIN SELECT RAISE(ABORT, 'audit_log is insert-only'); END"
-        )
+    with engine.connect() as connection:
+        triggers = set(connection.exec_driver_sql(
+            "SELECT name FROM sqlite_master WHERE type='trigger' AND tbl_name='audit_log'"
+        ).scalars())
+        assert {"audit_no_update", "audit_no_delete"} <= triggers
     engine.dispose()
     seed_database(url, 42, reset=True)
     engine = create_engine(url)

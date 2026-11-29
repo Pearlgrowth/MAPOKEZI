@@ -13,9 +13,10 @@ import random
 import re
 import sys
 from collections import Counter
-from datetime import date, datetime, time, timedelta
+from datetime import UTC, date, datetime, time, timedelta
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from sqlalchemy import create_engine, inspect, select
 from sqlalchemy.engine import Engine, make_url
@@ -24,8 +25,11 @@ from sqlalchemy.orm import Session
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-DEMO_TODAY = date(2026, 11, 29)
-WEEK_START = date(2026, 12, 1)  # Tuesday; the required Wanjiru slot is on this day.
+from backend.app.config import get_settings
+
+DEMO_TODAY = get_settings().demo_date
+DEMO_REQUEST_DATE = date(2026, 11, 29)
+WEEK_START = DEMO_TODAY  # Demo clock anchors Tuesday 1 December 2026.
 GENERATOR_VERSION = "core-v1"
 MODEL_NAMES = (
     "Kikuyu", "Luo", "Luhya", "Kamba", "Kalenjin", "Somali",
@@ -125,19 +129,20 @@ def _database_path(engine: Engine) -> str:
 
 
 def _is_empty(engine: Engine) -> bool:
-    from backend.app import models  # noqa: F401 - registers metadata
-    from backend.app.db import Base
-
     inspector = inspect(engine)
     with engine.connect() as connection:
         for table_name in inspector.get_table_names():
-            if table_name.startswith("sqlite_"):
+            if table_name.startswith("sqlite_") or table_name == "app_setting":
                 continue
             if connection.exec_driver_sql(
                 f'SELECT COUNT(*) FROM "{table_name}"'
             ).scalar_one():
                 return False
     return True
+
+
+def _clinic_local(day: date, at: time) -> datetime:
+    return datetime.combine(day, at).replace(tzinfo=ZoneInfo("Africa/Nairobi")).astimezone(UTC)
 
 
 def _reset_guard(session: Session, demo_mode: bool) -> None:
@@ -154,6 +159,19 @@ def _reset_guard(session: Session, demo_mode: bool) -> None:
     audit_rows = session.scalars(select(models.AuditLog)).all()
     if len(audit_rows) != len(markers):
         raise ValueError("Refusing --reset: database contains audit history beyond fixture markers.")
+    fixture_tables = {models.Staff.__tablename__, models.Patient.__tablename__,
+                       models.Clinic.__tablename__, models.Slot.__tablename__,
+                       models.BookingRequest.__tablename__, models.QueueLane.__tablename__,
+                       models.Counter.__tablename__, models.QueueTicket.__tablename__,
+                       models.AuditLog.__tablename__, "app_setting"}
+    bind = session.get_bind()
+    for table_name in inspect(bind).get_table_names():
+        if table_name.startswith("sqlite_") or table_name in fixture_tables:
+            continue
+        count = session.connection().exec_driver_sql(
+            f'SELECT COUNT(*) FROM "{table_name}"').scalar_one()
+        if count:
+            raise ValueError(f"Refusing --reset: non-fixture table {table_name} contains data.")
     marker = markers[0]
     expected = (marker.details or {}).get("baseline_sha256")
     actual = _fingerprint(session)
@@ -168,8 +186,8 @@ def _clear_fixture_rows(session: Session) -> None:
     from backend.app import models
 
     for model in (models.QueueTicket, models.BookingRequest, models.Counter,
-                  models.Slot, models.Clinic, models.Patient,
-                  models.Staff, models.QueueLane):
+                  models.Slot, models.QueueLane, models.Clinic, models.Patient,
+                  models.Staff):
         session.query(model).delete(synchronize_session=False)
 
 
@@ -250,13 +268,14 @@ def _build_seed(session: Session, seed: int) -> dict[str, int]:
 
     for staff_id, name, role, pin in STAFF:
         session.add(models.Staff(id=staff_id, name=name, role=role,
-                                 pin_hash=pwd_context.hash(pin)))
+                                 pin_hash=pwd_context.hash(pin),
+                                 created_at=_clinic_local(DEMO_REQUEST_DATE, time(7, 0))))
     clinics_by_code: dict[str, models.Clinic] = {}
     lanes_by_code: dict[str, models.QueueLane] = {}
     for index, item in enumerate(lanes_cfg, start=1):
         clinic = models.Clinic(id=index, code=item["code"], name=item["name"])
         lane = models.QueueLane(id=index, code=item["code"], prefix=item["prefix"],
-                                name=item["name"])
+                                name=item["name"], clinic_id=clinic.id)
         session.add_all((clinic, lane))
         clinics_by_code[item["code"]] = clinic
         lanes_by_code[item["code"]] = lane
@@ -271,7 +290,7 @@ def _build_seed(session: Session, seed: int) -> dict[str, int]:
 
     for patient_id, phone in enumerate(_phone_numbers(rng, 300), start=1):
         session.add(models.Patient(id=patient_id, **_patient_data(rng, phone, patient_id - 1),
-                                   created_at=datetime.combine(DEMO_TODAY, time(7, 0))))
+                                   created_at=_clinic_local(DEMO_REQUEST_DATE, time(7, 0))))
     session.flush()
 
     days = _weekdays(WEEK_START, 10)
@@ -282,14 +301,12 @@ def _build_seed(session: Session, seed: int) -> dict[str, int]:
             doctor = DOCTORS[(clinic_index + rng.randrange(len(DOCTORS))) % len(DOCTORS)]
             for slot_number in range(9):
                 starts = datetime.combine(day, time(9, 0)) + timedelta(minutes=20 * slot_number)
-                must_be_free = clinic_code == "DIAB" and starts == datetime(2026, 12, 1, 9, 0)
-                is_booked = False if must_be_free else rng.random() < 0.22
                 session.add(models.Slot(
                     id=slot_id, clinic_id=clinics_by_code[clinic_code].id,
-                    doctor=doctor, start_at=starts, end_at=starts + timedelta(minutes=20),
-                    is_booked=is_booked,
+                    doctor=doctor, start_at=_clinic_local(day, starts.time()),
+                    end_at=_clinic_local(day, (starts + timedelta(minutes=20)).time()),
                 ))
-                if must_be_free:
+                if clinic_code == "DIAB" and day == DEMO_TODAY and starts.time() == time(9, 0):
                     wanjiru_slot_id = slot_id
                 slot_id += 1
 
@@ -313,7 +330,8 @@ def _build_seed(session: Session, seed: int) -> dict[str, int]:
         id=1, patient_id=wanjiru.id, channel="simulated", raw_text=wanjiru_text,
         parsed_json=wanjiru_parsed, confidence=0.92, priority="normal", status="drafted",
         owner_staff_id=1, slot_id=None,
-        created_at=datetime.combine(DEMO_TODAY, time(8, 0)), confirmed_at=None,
+        created_at=_clinic_local(DEMO_REQUEST_DATE, time(8, 0)),
+        updated_at=_clinic_local(DEMO_REQUEST_DATE, time(8, 0)), confirmed_at=None,
     ))
 
     urgent_text = "Nina maumivu ya kifua sasa, naomba msaada kutoka reception."
@@ -323,7 +341,8 @@ def _build_seed(session: Session, seed: int) -> dict[str, int]:
                                     "Reports chest pain; staff review requested",
                                     urgency_hint="possible"),
         confidence=0.61, priority="urgent", status="urgent", owner_staff_id=None,
-        slot_id=None, created_at=datetime.combine(DEMO_TODAY, time(8, 5)),
+        slot_id=None, created_at=_clinic_local(DEMO_TODAY, time(5, 0)),
+        updated_at=_clinic_local(DEMO_TODAY, time(5, 0)),
         confirmed_at=None,
     ))
     check_text = "No bleeding now, but I want to ask about an antenatal appointment."
@@ -333,21 +352,22 @@ def _build_seed(session: Session, seed: int) -> dict[str, int]:
                                     "Asks about an antenatal appointment",
                                     urgency_hint="none"),
         confidence=0.74, priority="check", status="new", owner_staff_id=None,
-        slot_id=None, created_at=datetime.combine(DEMO_TODAY, time(8, 10)),
+        slot_id=None, created_at=_clinic_local(DEMO_TODAY, time(7, 10)),
+        updated_at=_clinic_local(DEMO_TODAY, time(7, 10)),
         confirmed_at=None,
     ))
 
     session.flush()
     for number in range(1, 7):
-        issued_at = datetime.combine(DEMO_TODAY, time(8, 15)) + timedelta(minutes=number)
+        issued_at = _clinic_local(DEMO_TODAY, time(8, 4)) + timedelta(minutes=number)
         session.add(models.QueueTicket(
             id=number, lane_id=lanes_by_code["DIAB"].id, number=number,
             display_code=f"D{number:03d}", patient_id=number + 3,
             booking_request_id=None, kind="walk_in", priority="normal", status="done",
             counter_id=3 if number % 2 else 4, recall_count=0, issued_at=issued_at,
-            called_at=issued_at + timedelta(minutes=4),
-            served_at=issued_at + timedelta(minutes=5),
-            done_at=issued_at + timedelta(minutes=15),
+            called_at=issued_at + timedelta(minutes=1),
+            served_at=issued_at + timedelta(minutes=2),
+            done_at=issued_at + timedelta(minutes=8),
         ))
     session.flush()
     if wanjiru_slot_id is None:
@@ -360,20 +380,25 @@ def _build_seed(session: Session, seed: int) -> dict[str, int]:
 def seed_database(database_url: str, seed: int, reset: bool,
                   demo_mode: bool = True) -> tuple[dict[str, int], str]:
     from backend.app import models  # noqa: F401 - register ORM tables
-    from backend.app.db import Base
+    from backend.app.init_db import create_database, check_database
+    from backend.app import models
 
     engine = _make_engine(database_url)
     path = _database_path(engine)
     if reset and not demo_mode:
         raise ValueError("Refusing --reset because DEMO_MODE is false.")
-    Base.metadata.create_all(engine)
+    if not Path(path).exists() or Path(path).stat().st_size == 0:
+        create_database(Path(path))
+    problems = check_database(Path(path))
+    if problems:
+        raise ValueError("Database schema/health check failed: " + "; ".join(problems))
     try:
         with Session(engine, expire_on_commit=False) as session:
             has_rows = not _is_empty(engine)
             if has_rows and not reset:
                 raise ValueError("Database is not empty; pass --reset for a verified demo reset.")
             if has_rows:
-                from backend.app.db import Base
+                from backend.app.models import Base
                 table_names = set(inspect(engine).get_table_names())
                 model_tables = set(Base.metadata.tables)
                 unexpected_tables = {name for name in table_names
@@ -394,7 +419,7 @@ def seed_database(database_url: str, seed: int, reset: bool,
             session.add(models.AuditLog(
                 id=marker_id, staff_id=None, action="fixture_seed", entity=GENERATOR_VERSION,
                 entity_id=str(seed), details={"seed": seed, "baseline_sha256": baseline_hash},
-                at=datetime.combine(DEMO_TODAY, time(7, 0)),
+                at=_clinic_local(DEMO_REQUEST_DATE, time(7, 0)),
             ))
             session.flush()
             manifest["audit_log"] = 1
@@ -447,13 +472,13 @@ def _validate_seed(session: Session, manifest: dict[str, int]) -> None:
     if len(set(clinic_doctor_starts)) != len(clinic_doctor_starts):
         raise RuntimeError("Fixture validation failed: duplicate clinic/doctor/start slot.")
     booked_count = sum(slot.is_booked for slot in slot_rows)
-    if booked_count == 0 or booked_count == len(slot_rows):
-        raise RuntimeError("Fixture validation failed: slots must include both booked and free examples.")
+    if booked_count:
+        raise RuntimeError("Fixture validation failed: unassigned slots must remain free.")
     wanjiru = session.get(models.BookingRequest, 1)
     if not wanjiru or wanjiru.status != "drafted" or wanjiru.slot_id is not None:
         raise RuntimeError("Fixture validation failed: Wanjiru request must begin as a draft.")
     slot = session.scalar(select(models.Slot).join(models.Clinic).where(
-        models.Clinic.code == "DIAB", models.Slot.start_at == datetime(2026, 12, 1, 9, 0)))
+        models.Clinic.code == "DIAB", models.Slot.start_at == _clinic_local(DEMO_TODAY, time(9, 0))))
     if not slot or slot.is_booked:
         raise RuntimeError("Fixture validation failed: required DIAB 09:00 slot is not free.")
     if session.get(models.BookingRequest, 2).priority != "urgent" or session.get(models.BookingRequest, 3).priority != "check":

@@ -7927,18 +7927,18 @@
       "mapokezi": {
         "wait": {
           "count": 150,
-          "median_minutes": 9.0,
-          "p95_minutes": 181.0,
-          "longest_minutes": 392.0
+          "median_minutes": 6.0,
+          "p95_minutes": 164.0,
+          "longest_minutes": 195.0
         },
         "walk_in_wait": {
           "count": 45,
-          "median_minutes": 9.0,
-          "p95_minutes": 337.0,
-          "longest_minutes": 392.0
+          "median_minutes": 32.0,
+          "p95_minutes": 189.0,
+          "longest_minutes": 195.0
         },
         "booked_called_within_15m_of_slot": {
-          "count": 61,
+          "count": 52,
           "denominator": 105
         },
         "urgent_time_to_call": {
@@ -7952,27 +7952,27 @@
           "ANC": {
             "booked": {
               "count": 17,
-              "median_minutes": 7.0,
-              "p95_minutes": 99.0,
-              "longest_minutes": 99.0
+              "median_minutes": 4.0,
+              "p95_minutes": 87.0,
+              "longest_minutes": 87.0
             },
             "walk_in": {
               "count": 6,
-              "median_minutes": 6.0,
-              "p95_minutes": 106.0,
-              "longest_minutes": 106.0
+              "median_minutes": 20.5,
+              "p95_minutes": 53.0,
+              "longest_minutes": 53.0
             }
           },
           "DIAB": {
             "booked": {
               "count": 32,
               "median_minutes": 0.0,
-              "p95_minutes": 30.0,
-              "longest_minutes": 54.0
+              "p95_minutes": 12.0,
+              "longest_minutes": 13.0
             },
             "walk_in": {
               "count": 4,
-              "median_minutes": 0.0,
+              "median_minutes": 0.5,
               "p95_minutes": 9.0,
               "longest_minutes": 9.0
             }
@@ -7980,44 +7980,44 @@
           "GOPD": {
             "booked": {
               "count": 30,
-              "median_minutes": 7.0,
-              "p95_minutes": 59.0,
+              "median_minutes": 6.0,
+              "p95_minutes": 58.0,
               "longest_minutes": 60.0
             },
             "walk_in": {
               "count": 25,
-              "median_minutes": 12.0,
-              "p95_minutes": 197.0,
-              "longest_minutes": 199.0
+              "median_minutes": 16.0,
+              "p95_minutes": 146.0,
+              "longest_minutes": 163.0
             }
           },
           "HTN": {
             "booked": {
               "count": 26,
-              "median_minutes": 39.0,
-              "p95_minutes": 191.0,
-              "longest_minutes": 191.0
+              "median_minutes": 14.5,
+              "p95_minutes": 184.0,
+              "longest_minutes": 194.0
             },
             "walk_in": {
               "count": 10,
-              "median_minutes": 19.0,
-              "p95_minutes": 392.0,
-              "longest_minutes": 392.0
+              "median_minutes": 169.5,
+              "p95_minutes": 195.0,
+              "longest_minutes": 195.0
             }
           }
         },
         "by_patient_kind": {
           "booked": {
             "count": 105,
-            "median_minutes": 9.0,
-            "p95_minutes": 96.0,
-            "longest_minutes": 191.0
+            "median_minutes": 4.0,
+            "p95_minutes": 94.0,
+            "longest_minutes": 194.0
           },
           "walk_in": {
             "count": 45,
-            "median_minutes": 9.0,
-            "p95_minutes": 337.0,
-            "longest_minutes": 392.0
+            "median_minutes": 32.0,
+            "p95_minutes": 189.0,
+            "longest_minutes": 195.0
           }
         },
         "outcomes": {
@@ -8087,7 +8087,7 @@
             "no_show": false,
             "completed_at_minute": 49.0
           },
-          "a134": {
+          "a003": {
             "lane": "GOPD",
             "kind": "walk_in",
             "priority": "normal",
@@ -8096,7 +8096,7 @@
             "wait_minutes": 49.0,
             "slot_at_minute": Infinity,
             "no_show": false,
-            "completed_at_minute": 63.0
+            "completed_at_minute": 69.0
           },
           "a067": {
             "lane": "GOPD",
@@ -8114,52 +8114,52 @@
             "kind": "booked",
             "priority": "normal",
             "arrival_minute": 51.0,
-            "called_at_minute": 63.0,
-            "wait_minutes": 12.0,
+            "called_at_minute": 68.0,
+            "wait_minutes": 17.0,
             "slot_at_minute": 60.0,
             "no_show": false,
-            "completed_at_minute": 73.0
+            "completed_at_minute": 78.0
           },
-          "a124": {
+          "a028": {
             "lane": "GOPD",
             "kind": "walk_in",
             "priority": "normal",
-            "arrival_minute": 66.0,
-            "called_at_minute": 68.0,
-            "wait_minutes": 2.0,
+            "arrival_minute": 0.0,
+            "called_at_minute": 69.0,
+            "wait_minutes": 69.0,
             "slot_at_minute": Infinity,
             "no_show": false,
-            "completed_at_minute": 83.0
+            "completed_at_minute": 81.0
           },
           "a051": {
             "lane": "GOPD",
             "kind": "booked",
             "priority": "normal",
             "arrival_minute": 71.0,
-            "called_at_minute": 73.0,
-            "wait_minutes": 2.0,
+            "called_at_minute": 78.0,
+            "wait_minutes": 7.0,
             "slot_at_minute": 77.0,
             "no_show": false,
-            "completed_at_minute": 93.0
+            "completed_at_minute": 98.0
           },
           "a142": {
             "lane": "GOPD",
             "kind": "booked",
             "priority": "normal",
             "arrival_minute": 25.0,
-            "called_at_minute": 83.0,
-            "wait_minutes": 58.0,
+            "called_at_minute": 81.0,
+            "wait_minutes": 56.0,
             "slot_at_minute": 16.0,
             "no_show": false,
-            "completed_at_minute": 107.0
+            "completed_at_minute": 105.0
           },
-          "a072": {
+          "a032": {
             "lane": "GOPD",
             "kind": "walk_in",
             "priority": "normal",
-            "arrival_minute": 57.0,
-            "called_at_minute": 93.0,
-            "wait_minutes": 36.0,
+            "arrival_minute": 0.0,
+            "called_at_minute": 98.0,
+            "wait_minutes": 98.0,
             "slot_at_minute": Infinity,
             "no_show": false,
             "completed_at_minute": 114.0
@@ -8169,11 +8169,11 @@
             "kind": "booked",
             "priority": "normal",
             "arrival_minute": 48.0,
-            "called_at_minute": 107.0,
-            "wait_minutes": 59.0,
+            "called_at_minute": 105.0,
+            "wait_minutes": 57.0,
             "slot_at_minute": 26.0,
             "no_show": false,
-            "completed_at_minute": 117.0
+            "completed_at_minute": 115.0
           },
           "a111": {
             "lane": "GOPD",
@@ -8186,148 +8186,148 @@
             "no_show": false,
             "completed_at_minute": 131.0
           },
-          "a081": {
-            "lane": "GOPD",
-            "kind": "walk_in",
-            "priority": "normal",
-            "arrival_minute": 0.0,
-            "called_at_minute": 117.0,
-            "wait_minutes": 117.0,
-            "slot_at_minute": Infinity,
-            "no_show": false,
-            "completed_at_minute": 127.0
-          },
-          "a099": {
-            "lane": "GOPD",
-            "kind": "booked",
-            "priority": "normal",
-            "arrival_minute": 119.0,
-            "called_at_minute": 127.0,
-            "wait_minutes": 8.0,
-            "slot_at_minute": 118.0,
-            "no_show": false,
-            "completed_at_minute": 142.0
-          },
-          "a091": {
-            "lane": "GOPD",
-            "kind": "booked",
-            "priority": "normal",
-            "arrival_minute": 119.0,
-            "called_at_minute": 131.0,
-            "wait_minutes": 12.0,
-            "slot_at_minute": 111.0,
-            "no_show": false,
-            "completed_at_minute": 149.0
-          },
-          "a064": {
-            "lane": "GOPD",
-            "kind": "walk_in",
-            "priority": "normal",
-            "arrival_minute": 0.0,
-            "called_at_minute": 142.0,
-            "wait_minutes": 142.0,
-            "slot_at_minute": Infinity,
-            "no_show": false,
-            "completed_at_minute": 166.0
-          },
-          "a003": {
-            "lane": "GOPD",
-            "kind": "walk_in",
-            "priority": "normal",
-            "arrival_minute": 0.0,
-            "called_at_minute": 149.0,
-            "wait_minutes": 149.0,
-            "slot_at_minute": Infinity,
-            "no_show": false,
-            "completed_at_minute": 169.0
-          },
-          "a033": {
-            "lane": "GOPD",
-            "kind": "booked",
-            "priority": "normal",
-            "arrival_minute": 154.0,
-            "called_at_minute": 166.0,
-            "wait_minutes": 12.0,
-            "slot_at_minute": 108.0,
-            "no_show": false,
-            "completed_at_minute": 188.0
-          },
-          "a028": {
-            "lane": "GOPD",
-            "kind": "walk_in",
-            "priority": "normal",
-            "arrival_minute": 0.0,
-            "called_at_minute": 169.0,
-            "wait_minutes": 169.0,
-            "slot_at_minute": Infinity,
-            "no_show": false,
-            "completed_at_minute": 181.0
-          },
-          "a032": {
-            "lane": "GOPD",
-            "kind": "walk_in",
-            "priority": "normal",
-            "arrival_minute": 0.0,
-            "called_at_minute": 181.0,
-            "wait_minutes": 181.0,
-            "slot_at_minute": Infinity,
-            "no_show": false,
-            "completed_at_minute": 197.0
-          },
-          "a048": {
-            "lane": "GOPD",
-            "kind": "booked",
-            "priority": "normal",
-            "arrival_minute": 152.0,
-            "called_at_minute": 188.0,
-            "wait_minutes": 36.0,
-            "slot_at_minute": 201.0,
-            "no_show": false,
-            "completed_at_minute": 199.0
-          },
           "a034": {
             "lane": "GOPD",
             "kind": "walk_in",
             "priority": "normal",
             "arrival_minute": 0.0,
-            "called_at_minute": 197.0,
-            "wait_minutes": 197.0,
+            "called_at_minute": 115.0,
+            "wait_minutes": 115.0,
             "slot_at_minute": Infinity,
             "no_show": true,
-            "completed_at_minute": 200.0
+            "completed_at_minute": 118.0
           },
           "a036": {
             "lane": "GOPD",
             "kind": "walk_in",
             "priority": "normal",
             "arrival_minute": 0.0,
-            "called_at_minute": 199.0,
-            "wait_minutes": 199.0,
+            "called_at_minute": 118.0,
+            "wait_minutes": 118.0,
             "slot_at_minute": Infinity,
             "no_show": true,
-            "completed_at_minute": 202.0
+            "completed_at_minute": 121.0
+          },
+          "a091": {
+            "lane": "GOPD",
+            "kind": "booked",
+            "priority": "normal",
+            "arrival_minute": 119.0,
+            "called_at_minute": 121.0,
+            "wait_minutes": 2.0,
+            "slot_at_minute": 111.0,
+            "no_show": false,
+            "completed_at_minute": 139.0
+          },
+          "a099": {
+            "lane": "GOPD",
+            "kind": "booked",
+            "priority": "normal",
+            "arrival_minute": 119.0,
+            "called_at_minute": 131.0,
+            "wait_minutes": 12.0,
+            "slot_at_minute": 118.0,
+            "no_show": false,
+            "completed_at_minute": 146.0
+          },
+          "a064": {
+            "lane": "GOPD",
+            "kind": "walk_in",
+            "priority": "normal",
+            "arrival_minute": 0.0,
+            "called_at_minute": 139.0,
+            "wait_minutes": 139.0,
+            "slot_at_minute": Infinity,
+            "no_show": false,
+            "completed_at_minute": 163.0
+          },
+          "a081": {
+            "lane": "GOPD",
+            "kind": "walk_in",
+            "priority": "normal",
+            "arrival_minute": 0.0,
+            "called_at_minute": 146.0,
+            "wait_minutes": 146.0,
+            "slot_at_minute": Infinity,
+            "no_show": false,
+            "completed_at_minute": 156.0
+          },
+          "a033": {
+            "lane": "GOPD",
+            "kind": "booked",
+            "priority": "normal",
+            "arrival_minute": 154.0,
+            "called_at_minute": 156.0,
+            "wait_minutes": 2.0,
+            "slot_at_minute": 108.0,
+            "no_show": false,
+            "completed_at_minute": 178.0
+          },
+          "a134": {
+            "lane": "GOPD",
+            "kind": "walk_in",
+            "priority": "normal",
+            "arrival_minute": 0.0,
+            "called_at_minute": 163.0,
+            "wait_minutes": 163.0,
+            "slot_at_minute": Infinity,
+            "no_show": false,
+            "completed_at_minute": 177.0
+          },
+          "a072": {
+            "lane": "GOPD",
+            "kind": "walk_in",
+            "priority": "normal",
+            "arrival_minute": 57.0,
+            "called_at_minute": 177.0,
+            "wait_minutes": 120.0,
+            "slot_at_minute": Infinity,
+            "no_show": false,
+            "completed_at_minute": 198.0
+          },
+          "a124": {
+            "lane": "GOPD",
+            "kind": "walk_in",
+            "priority": "normal",
+            "arrival_minute": 66.0,
+            "called_at_minute": 178.0,
+            "wait_minutes": 112.0,
+            "slot_at_minute": Infinity,
+            "no_show": false,
+            "completed_at_minute": 193.0
+          },
+          "a048": {
+            "lane": "GOPD",
+            "kind": "booked",
+            "priority": "normal",
+            "arrival_minute": 152.0,
+            "called_at_minute": 193.0,
+            "wait_minutes": 41.0,
+            "slot_at_minute": 201.0,
+            "no_show": false,
+            "completed_at_minute": 204.0
           },
           "a101": {
             "lane": "GOPD",
             "kind": "walk_in",
             "priority": "normal",
             "arrival_minute": 150.0,
-            "called_at_minute": 200.0,
-            "wait_minutes": 50.0,
+            "called_at_minute": 198.0,
+            "wait_minutes": 48.0,
             "slot_at_minute": Infinity,
             "no_show": false,
-            "completed_at_minute": 216.0
+            "completed_at_minute": 214.0
           },
           "a147": {
             "lane": "GOPD",
             "kind": "walk_in",
             "priority": "normal",
             "arrival_minute": 193.0,
-            "called_at_minute": 202.0,
-            "wait_minutes": 9.0,
+            "called_at_minute": 204.0,
+            "wait_minutes": 11.0,
             "slot_at_minute": Infinity,
             "no_show": false,
-            "completed_at_minute": 214.0
+            "completed_at_minute": 216.0
           },
           "a110": {
             "lane": "GOPD",
@@ -8604,27 +8604,27 @@
             "no_show": false,
             "completed_at_minute": 491.0
           },
-          "a116": {
-            "lane": "GOPD",
-            "kind": "walk_in",
-            "priority": "normal",
-            "arrival_minute": 474.0,
-            "called_at_minute": 474.0,
-            "wait_minutes": 0.0,
-            "slot_at_minute": Infinity,
-            "no_show": false,
-            "completed_at_minute": 485.0
-          },
           "a014": {
             "lane": "GOPD",
             "kind": "booked",
             "priority": "normal",
             "arrival_minute": 473.0,
-            "called_at_minute": 503.0,
-            "wait_minutes": 30.0,
+            "called_at_minute": 473.0,
+            "wait_minutes": 0.0,
             "slot_at_minute": 518.0,
             "no_show": false,
-            "completed_at_minute": 520.0
+            "completed_at_minute": 490.0
+          },
+          "a116": {
+            "lane": "GOPD",
+            "kind": "walk_in",
+            "priority": "normal",
+            "arrival_minute": 474.0,
+            "called_at_minute": 490.0,
+            "wait_minutes": 16.0,
+            "slot_at_minute": Infinity,
+            "no_show": false,
+            "completed_at_minute": 501.0
           },
           "a019": {
             "lane": "DIAB",
@@ -8692,38 +8692,38 @@
             "no_show": false,
             "completed_at_minute": 67.0
           },
-          "a021": {
+          "a108": {
             "lane": "DIAB",
             "kind": "booked",
             "priority": "normal",
-            "arrival_minute": 79.0,
-            "called_at_minute": 79.0,
+            "arrival_minute": 65.0,
+            "called_at_minute": 65.0,
             "wait_minutes": 0.0,
-            "slot_at_minute": 34.0,
+            "slot_at_minute": 104.0,
             "no_show": false,
-            "completed_at_minute": 93.0
+            "completed_at_minute": 85.0
           },
           "a139": {
             "lane": "DIAB",
             "kind": "booked",
             "priority": "normal",
             "arrival_minute": 71.0,
-            "called_at_minute": 82.0,
-            "wait_minutes": 11.0,
+            "called_at_minute": 71.0,
+            "wait_minutes": 0.0,
             "slot_at_minute": 97.0,
             "no_show": false,
-            "completed_at_minute": 97.0
+            "completed_at_minute": 86.0
           },
-          "a108": {
+          "a021": {
             "lane": "DIAB",
             "kind": "booked",
             "priority": "normal",
-            "arrival_minute": 65.0,
-            "called_at_minute": 93.0,
-            "wait_minutes": 28.0,
-            "slot_at_minute": 104.0,
+            "arrival_minute": 79.0,
+            "called_at_minute": 85.0,
+            "wait_minutes": 6.0,
+            "slot_at_minute": 34.0,
             "no_show": false,
-            "completed_at_minute": 113.0
+            "completed_at_minute": 99.0
           },
           "a040": {
             "lane": "DIAB",
@@ -8741,11 +8741,11 @@
             "kind": "booked",
             "priority": "normal",
             "arrival_minute": 102.0,
-            "called_at_minute": 111.0,
-            "wait_minutes": 9.0,
+            "called_at_minute": 102.0,
+            "wait_minutes": 0.0,
             "slot_at_minute": 112.0,
             "no_show": false,
-            "completed_at_minute": 128.0
+            "completed_at_minute": 119.0
           },
           "a096": {
             "lane": "DIAB",
@@ -8802,6 +8802,17 @@
             "no_show": false,
             "completed_at_minute": 167.0
           },
+          "a013": {
+            "lane": "DIAB",
+            "kind": "booked",
+            "priority": "normal",
+            "arrival_minute": 222.0,
+            "called_at_minute": 222.0,
+            "wait_minutes": 0.0,
+            "slot_at_minute": 267.0,
+            "no_show": false,
+            "completed_at_minute": 234.0
+          },
           "a044": {
             "lane": "DIAB",
             "kind": "booked",
@@ -8823,17 +8834,6 @@
             "slot_at_minute": 242.0,
             "no_show": false,
             "completed_at_minute": 249.0
-          },
-          "a013": {
-            "lane": "DIAB",
-            "kind": "booked",
-            "priority": "normal",
-            "arrival_minute": 222.0,
-            "called_at_minute": 252.0,
-            "wait_minutes": 30.0,
-            "slot_at_minute": 267.0,
-            "no_show": false,
-            "completed_at_minute": 264.0
           },
           "a043": {
             "lane": "DIAB",
@@ -8945,6 +8945,17 @@
             "no_show": false,
             "completed_at_minute": 435.0
           },
+          "a061": {
+            "lane": "DIAB",
+            "kind": "booked",
+            "priority": "normal",
+            "arrival_minute": 427.0,
+            "called_at_minute": 427.0,
+            "wait_minutes": 0.0,
+            "slot_at_minute": 477.0,
+            "no_show": false,
+            "completed_at_minute": 450.0
+          },
           "a054": {
             "lane": "DIAB",
             "kind": "booked",
@@ -8961,22 +8972,22 @@
             "kind": "walk_in",
             "priority": "normal",
             "arrival_minute": 449.0,
-            "called_at_minute": 449.0,
-            "wait_minutes": 0.0,
+            "called_at_minute": 450.0,
+            "wait_minutes": 1.0,
             "slot_at_minute": Infinity,
             "no_show": false,
-            "completed_at_minute": 468.0
+            "completed_at_minute": 469.0
           },
           "a018": {
             "lane": "DIAB",
             "kind": "booked",
             "priority": "normal",
             "arrival_minute": 444.0,
-            "called_at_minute": 455.0,
-            "wait_minutes": 11.0,
+            "called_at_minute": 453.0,
+            "wait_minutes": 9.0,
             "slot_at_minute": 470.0,
             "no_show": false,
-            "completed_at_minute": 470.0
+            "completed_at_minute": 468.0
           },
           "a100": {
             "lane": "DIAB",
@@ -8994,33 +9005,22 @@
             "kind": "booked",
             "priority": "normal",
             "arrival_minute": 457.0,
-            "called_at_minute": 470.0,
-            "wait_minutes": 13.0,
+            "called_at_minute": 469.0,
+            "wait_minutes": 12.0,
             "slot_at_minute": 465.0,
             "no_show": false,
-            "completed_at_minute": 481.0
-          },
-          "a061": {
-            "lane": "DIAB",
-            "kind": "booked",
-            "priority": "normal",
-            "arrival_minute": 427.0,
-            "called_at_minute": 481.0,
-            "wait_minutes": 54.0,
-            "slot_at_minute": 477.0,
-            "no_show": false,
-            "completed_at_minute": 504.0
+            "completed_at_minute": 480.0
           },
           "a094": {
             "lane": "DIAB",
             "kind": "booked",
             "priority": "normal",
             "arrival_minute": 467.0,
-            "called_at_minute": 491.0,
-            "wait_minutes": 24.0,
+            "called_at_minute": 480.0,
+            "wait_minutes": 13.0,
             "slot_at_minute": 402.0,
             "no_show": false,
-            "completed_at_minute": 502.0
+            "completed_at_minute": 491.0
           },
           "a098": {
             "lane": "ANC",
@@ -9099,170 +9099,170 @@
             "no_show": false,
             "completed_at_minute": 187.0
           },
-          "a004": {
-            "lane": "ANC",
-            "kind": "booked",
-            "priority": "normal",
-            "arrival_minute": 214.0,
-            "called_at_minute": 214.0,
-            "wait_minutes": 0.0,
-            "slot_at_minute": 224.0,
-            "no_show": false,
-            "completed_at_minute": 234.0
-          },
           "a047": {
             "lane": "ANC",
             "kind": "booked",
             "priority": "normal",
             "arrival_minute": 205.0,
-            "called_at_minute": 245.0,
-            "wait_minutes": 40.0,
+            "called_at_minute": 205.0,
+            "wait_minutes": 0.0,
             "slot_at_minute": 260.0,
             "no_show": false,
-            "completed_at_minute": 259.0
+            "completed_at_minute": 219.0
           },
-          "a068": {
+          "a004": {
             "lane": "ANC",
             "kind": "booked",
             "priority": "normal",
-            "arrival_minute": 298.0,
-            "called_at_minute": 298.0,
-            "wait_minutes": 0.0,
-            "slot_at_minute": 301.0,
-            "no_show": false,
-            "completed_at_minute": 320.0
-          },
-          "a039": {
-            "lane": "ANC",
-            "kind": "booked",
-            "priority": "normal",
-            "arrival_minute": 313.0,
-            "called_at_minute": 320.0,
-            "wait_minutes": 7.0,
-            "slot_at_minute": 311.0,
-            "no_show": false,
-            "completed_at_minute": 337.0
-          },
-          "a078": {
-            "lane": "ANC",
-            "kind": "booked",
-            "priority": "normal",
-            "arrival_minute": 300.0,
-            "called_at_minute": 337.0,
-            "wait_minutes": 37.0,
-            "slot_at_minute": 330.0,
-            "no_show": false,
-            "completed_at_minute": 351.0
-          },
-          "a130": {
-            "lane": "ANC",
-            "kind": "walk_in",
-            "priority": "priority",
-            "arrival_minute": 346.0,
-            "called_at_minute": 351.0,
+            "arrival_minute": 214.0,
+            "called_at_minute": 219.0,
             "wait_minutes": 5.0,
-            "slot_at_minute": Infinity,
+            "slot_at_minute": 224.0,
             "no_show": false,
-            "completed_at_minute": 366.0
+            "completed_at_minute": 239.0
           },
           "a031": {
             "lane": "ANC",
             "kind": "booked",
             "priority": "normal",
             "arrival_minute": 292.0,
-            "called_at_minute": 366.0,
-            "wait_minutes": 74.0,
+            "called_at_minute": 292.0,
+            "wait_minutes": 0.0,
             "slot_at_minute": 346.0,
             "no_show": false,
-            "completed_at_minute": 376.0
+            "completed_at_minute": 302.0
+          },
+          "a068": {
+            "lane": "ANC",
+            "kind": "booked",
+            "priority": "normal",
+            "arrival_minute": 298.0,
+            "called_at_minute": 302.0,
+            "wait_minutes": 4.0,
+            "slot_at_minute": 301.0,
+            "no_show": false,
+            "completed_at_minute": 324.0
+          },
+          "a039": {
+            "lane": "ANC",
+            "kind": "booked",
+            "priority": "normal",
+            "arrival_minute": 313.0,
+            "called_at_minute": 324.0,
+            "wait_minutes": 11.0,
+            "slot_at_minute": 311.0,
+            "no_show": false,
+            "completed_at_minute": 341.0
+          },
+          "a078": {
+            "lane": "ANC",
+            "kind": "booked",
+            "priority": "normal",
+            "arrival_minute": 300.0,
+            "called_at_minute": 341.0,
+            "wait_minutes": 41.0,
+            "slot_at_minute": 330.0,
+            "no_show": false,
+            "completed_at_minute": 355.0
+          },
+          "a130": {
+            "lane": "ANC",
+            "kind": "walk_in",
+            "priority": "priority",
+            "arrival_minute": 346.0,
+            "called_at_minute": 355.0,
+            "wait_minutes": 9.0,
+            "slot_at_minute": Infinity,
+            "no_show": false,
+            "completed_at_minute": 370.0
           },
           "a045": {
             "lane": "ANC",
             "kind": "booked",
             "priority": "normal",
             "arrival_minute": 328.0,
-            "called_at_minute": 376.0,
-            "wait_minutes": 48.0,
+            "called_at_minute": 370.0,
+            "wait_minutes": 42.0,
             "slot_at_minute": 282.0,
             "no_show": false,
-            "completed_at_minute": 394.0
-          },
-          "a009": {
-            "lane": "ANC",
-            "kind": "walk_in",
-            "priority": "normal",
-            "arrival_minute": 376.0,
-            "called_at_minute": 394.0,
-            "wait_minutes": 18.0,
-            "slot_at_minute": Infinity,
-            "no_show": false,
-            "completed_at_minute": 407.0
-          },
-          "a056": {
-            "lane": "ANC",
-            "kind": "booked",
-            "priority": "normal",
-            "arrival_minute": 389.0,
-            "called_at_minute": 407.0,
-            "wait_minutes": 18.0,
-            "slot_at_minute": 399.0,
-            "no_show": false,
-            "completed_at_minute": 421.0
+            "completed_at_minute": 388.0
           },
           "a052": {
             "lane": "ANC",
             "kind": "booked",
             "priority": "normal",
             "arrival_minute": 340.0,
-            "called_at_minute": 421.0,
-            "wait_minutes": 81.0,
+            "called_at_minute": 388.0,
+            "wait_minutes": 48.0,
             "slot_at_minute": 332.0,
             "no_show": true,
-            "completed_at_minute": 424.0
-          },
-          "a069": {
-            "lane": "ANC",
-            "kind": "walk_in",
-            "priority": "normal",
-            "arrival_minute": 417.0,
-            "called_at_minute": 424.0,
-            "wait_minutes": 7.0,
-            "slot_at_minute": Infinity,
-            "no_show": false,
-            "completed_at_minute": 444.0
-          },
-          "a029": {
-            "lane": "ANC",
-            "kind": "booked",
-            "priority": "normal",
-            "arrival_minute": 349.0,
-            "called_at_minute": 444.0,
-            "wait_minutes": 95.0,
-            "slot_at_minute": 315.0,
-            "no_show": false,
-            "completed_at_minute": 454.0
-          },
-          "a136": {
-            "lane": "ANC",
-            "kind": "booked",
-            "priority": "normal",
-            "arrival_minute": 355.0,
-            "called_at_minute": 454.0,
-            "wait_minutes": 99.0,
-            "slot_at_minute": 349.0,
-            "no_show": false,
-            "completed_at_minute": 465.0
+            "completed_at_minute": 391.0
           },
           "a042": {
             "lane": "ANC",
             "kind": "walk_in",
             "priority": "normal",
             "arrival_minute": 359.0,
-            "called_at_minute": 465.0,
-            "wait_minutes": 106.0,
+            "called_at_minute": 391.0,
+            "wait_minutes": 32.0,
             "slot_at_minute": Infinity,
             "no_show": false,
-            "completed_at_minute": 479.0
+            "completed_at_minute": 405.0
+          },
+          "a056": {
+            "lane": "ANC",
+            "kind": "booked",
+            "priority": "normal",
+            "arrival_minute": 389.0,
+            "called_at_minute": 405.0,
+            "wait_minutes": 16.0,
+            "slot_at_minute": 399.0,
+            "no_show": false,
+            "completed_at_minute": 419.0
+          },
+          "a029": {
+            "lane": "ANC",
+            "kind": "booked",
+            "priority": "normal",
+            "arrival_minute": 349.0,
+            "called_at_minute": 419.0,
+            "wait_minutes": 70.0,
+            "slot_at_minute": 315.0,
+            "no_show": false,
+            "completed_at_minute": 429.0
+          },
+          "a009": {
+            "lane": "ANC",
+            "kind": "walk_in",
+            "priority": "normal",
+            "arrival_minute": 376.0,
+            "called_at_minute": 429.0,
+            "wait_minutes": 53.0,
+            "slot_at_minute": Infinity,
+            "no_show": false,
+            "completed_at_minute": 442.0
+          },
+          "a136": {
+            "lane": "ANC",
+            "kind": "booked",
+            "priority": "normal",
+            "arrival_minute": 355.0,
+            "called_at_minute": 442.0,
+            "wait_minutes": 87.0,
+            "slot_at_minute": 349.0,
+            "no_show": false,
+            "completed_at_minute": 453.0
+          },
+          "a069": {
+            "lane": "ANC",
+            "kind": "walk_in",
+            "priority": "normal",
+            "arrival_minute": 417.0,
+            "called_at_minute": 453.0,
+            "wait_minutes": 36.0,
+            "slot_at_minute": Infinity,
+            "no_show": false,
+            "completed_at_minute": 473.0
           },
           "a016": {
             "lane": "ANC",
@@ -9275,93 +9275,104 @@
             "no_show": false,
             "completed_at_minute": 499.0
           },
-          "a128": {
-            "lane": "HTN",
-            "kind": "booked",
-            "priority": "normal",
-            "arrival_minute": 49.0,
-            "called_at_minute": 49.0,
-            "wait_minutes": 0.0,
-            "slot_at_minute": 39.0,
-            "no_show": false,
-            "completed_at_minute": 59.0
-          },
           "a114": {
             "lane": "HTN",
             "kind": "booked",
             "priority": "normal",
             "arrival_minute": 27.0,
-            "called_at_minute": 59.0,
-            "wait_minutes": 32.0,
+            "called_at_minute": 27.0,
+            "wait_minutes": 0.0,
             "slot_at_minute": 67.0,
             "no_show": false,
-            "completed_at_minute": 79.0
+            "completed_at_minute": 47.0
           },
           "a119": {
             "lane": "HTN",
             "kind": "booked",
             "priority": "normal",
             "arrival_minute": 43.0,
-            "called_at_minute": 79.0,
-            "wait_minutes": 36.0,
+            "called_at_minute": 47.0,
+            "wait_minutes": 4.0,
             "slot_at_minute": 75.0,
             "no_show": false,
-            "completed_at_minute": 103.0
+            "completed_at_minute": 71.0
+          },
+          "a128": {
+            "lane": "HTN",
+            "kind": "booked",
+            "priority": "normal",
+            "arrival_minute": 49.0,
+            "called_at_minute": 71.0,
+            "wait_minutes": 22.0,
+            "slot_at_minute": 39.0,
+            "no_show": false,
+            "completed_at_minute": 81.0
           },
           "a109": {
             "lane": "HTN",
             "kind": "booked",
             "priority": "normal",
             "arrival_minute": 83.0,
-            "called_at_minute": 103.0,
-            "wait_minutes": 20.0,
+            "called_at_minute": 83.0,
+            "wait_minutes": 0.0,
             "slot_at_minute": 88.0,
             "no_show": false,
-            "completed_at_minute": 118.0
-          },
-          "a062": {
-            "lane": "HTN",
-            "kind": "booked",
-            "priority": "normal",
-            "arrival_minute": 89.0,
-            "called_at_minute": 118.0,
-            "wait_minutes": 29.0,
-            "slot_at_minute": 133.0,
-            "no_show": false,
-            "completed_at_minute": 142.0
-          },
-          "a049": {
-            "lane": "HTN",
-            "kind": "booked",
-            "priority": "normal",
-            "arrival_minute": 85.0,
-            "called_at_minute": 142.0,
-            "wait_minutes": 57.0,
-            "slot_at_minute": 16.0,
-            "no_show": false,
-            "completed_at_minute": 155.0
+            "completed_at_minute": 98.0
           },
           "a143": {
             "lane": "HTN",
             "kind": "booked",
             "priority": "normal",
             "arrival_minute": 98.0,
-            "called_at_minute": 155.0,
-            "wait_minutes": 57.0,
+            "called_at_minute": 98.0,
+            "wait_minutes": 0.0,
             "slot_at_minute": 94.0,
             "no_show": true,
-            "completed_at_minute": 158.0
+            "completed_at_minute": 101.0
+          },
+          "a049": {
+            "lane": "HTN",
+            "kind": "booked",
+            "priority": "normal",
+            "arrival_minute": 85.0,
+            "called_at_minute": 101.0,
+            "wait_minutes": 16.0,
+            "slot_at_minute": 16.0,
+            "no_show": false,
+            "completed_at_minute": 114.0
+          },
+          "a062": {
+            "lane": "HTN",
+            "kind": "booked",
+            "priority": "normal",
+            "arrival_minute": 89.0,
+            "called_at_minute": 114.0,
+            "wait_minutes": 25.0,
+            "slot_at_minute": 133.0,
+            "no_show": false,
+            "completed_at_minute": 138.0
           },
           "a065": {
             "lane": "HTN",
             "kind": "booked",
             "priority": "normal",
             "arrival_minute": 133.0,
-            "called_at_minute": 158.0,
-            "wait_minutes": 25.0,
+            "called_at_minute": 138.0,
+            "wait_minutes": 5.0,
             "slot_at_minute": 83.0,
             "no_show": false,
-            "completed_at_minute": 174.0
+            "completed_at_minute": 154.0
+          },
+          "a117": {
+            "lane": "HTN",
+            "kind": "booked",
+            "priority": "normal",
+            "arrival_minute": 138.0,
+            "called_at_minute": 154.0,
+            "wait_minutes": 16.0,
+            "slot_at_minute": 176.0,
+            "no_show": false,
+            "completed_at_minute": 164.0
           },
           "a097": {
             "lane": "HTN",
@@ -9396,280 +9407,269 @@
             "no_show": false,
             "completed_at_minute": 223.0
           },
-          "a117": {
+          "a141": {
             "lane": "HTN",
             "kind": "booked",
             "priority": "normal",
-            "arrival_minute": 138.0,
+            "arrival_minute": 216.0,
             "called_at_minute": 223.0,
-            "wait_minutes": 85.0,
-            "slot_at_minute": 176.0,
+            "wait_minutes": 7.0,
+            "slot_at_minute": 207.0,
             "no_show": false,
-            "completed_at_minute": 233.0
+            "completed_at_minute": 243.0
           },
           "a079": {
             "lane": "HTN",
             "kind": "booked",
             "priority": "normal",
             "arrival_minute": 224.0,
-            "called_at_minute": 233.0,
-            "wait_minutes": 9.0,
+            "called_at_minute": 243.0,
+            "wait_minutes": 19.0,
             "slot_at_minute": 228.0,
             "no_show": false,
-            "completed_at_minute": 254.0
+            "completed_at_minute": 264.0
           },
           "a095": {
             "lane": "HTN",
             "kind": "booked",
             "priority": "normal",
             "arrival_minute": 212.0,
-            "called_at_minute": 254.0,
-            "wait_minutes": 42.0,
+            "called_at_minute": 264.0,
+            "wait_minutes": 52.0,
             "slot_at_minute": 247.0,
             "no_show": false,
-            "completed_at_minute": 275.0
-          },
-          "a073": {
-            "lane": "HTN",
-            "kind": "walk_in",
-            "priority": "normal",
-            "arrival_minute": 262.0,
-            "called_at_minute": 275.0,
-            "wait_minutes": 13.0,
-            "slot_at_minute": Infinity,
-            "no_show": false,
-            "completed_at_minute": 292.0
-          },
-          "a141": {
-            "lane": "HTN",
-            "kind": "booked",
-            "priority": "normal",
-            "arrival_minute": 216.0,
-            "called_at_minute": 292.0,
-            "wait_minutes": 76.0,
-            "slot_at_minute": 207.0,
-            "no_show": false,
-            "completed_at_minute": 312.0
-          },
-          "a087": {
-            "lane": "HTN",
-            "kind": "booked",
-            "priority": "normal",
-            "arrival_minute": 221.0,
-            "called_at_minute": 312.0,
-            "wait_minutes": 91.0,
-            "slot_at_minute": 152.0,
-            "no_show": false,
-            "completed_at_minute": 325.0
-          },
-          "a001": {
-            "lane": "HTN",
-            "kind": "walk_in",
-            "priority": "normal",
-            "arrival_minute": 310.0,
-            "called_at_minute": 325.0,
-            "wait_minutes": 15.0,
-            "slot_at_minute": Infinity,
-            "no_show": false,
-            "completed_at_minute": 343.0
-          },
-          "a137": {
-            "lane": "HTN",
-            "kind": "booked",
-            "priority": "normal",
-            "arrival_minute": 250.0,
-            "called_at_minute": 343.0,
-            "wait_minutes": 93.0,
-            "slot_at_minute": 196.0,
-            "no_show": false,
-            "completed_at_minute": 367.0
-          },
-          "a022": {
-            "lane": "HTN",
-            "kind": "booked",
-            "priority": "normal",
-            "arrival_minute": 350.0,
-            "called_at_minute": 367.0,
-            "wait_minutes": 17.0,
-            "slot_at_minute": 354.0,
-            "no_show": false,
-            "completed_at_minute": 377.0
-          },
-          "a059": {
-            "lane": "HTN",
-            "kind": "walk_in",
-            "priority": "normal",
-            "arrival_minute": 354.0,
-            "called_at_minute": 377.0,
-            "wait_minutes": 23.0,
-            "slot_at_minute": Infinity,
-            "no_show": false,
-            "completed_at_minute": 395.0
-          },
-          "a088": {
-            "lane": "HTN",
-            "kind": "booked",
-            "priority": "normal",
-            "arrival_minute": 318.0,
-            "called_at_minute": 395.0,
-            "wait_minutes": 77.0,
-            "slot_at_minute": 318.0,
-            "no_show": false,
-            "completed_at_minute": 407.0
-          },
-          "a020": {
-            "lane": "HTN",
-            "kind": "booked",
-            "priority": "priority",
-            "arrival_minute": 398.0,
-            "called_at_minute": 407.0,
-            "wait_minutes": 9.0,
-            "slot_at_minute": 403.0,
-            "no_show": false,
-            "completed_at_minute": 430.0
-          },
-          "a102": {
-            "lane": "HTN",
-            "kind": "walk_in",
-            "priority": "normal",
-            "arrival_minute": 426.0,
-            "called_at_minute": 430.0,
-            "wait_minutes": 4.0,
-            "slot_at_minute": Infinity,
-            "no_show": false,
-            "completed_at_minute": 447.0
-          },
-          "a082": {
-            "lane": "HTN",
-            "kind": "booked",
-            "priority": "normal",
-            "arrival_minute": 322.0,
-            "called_at_minute": 447.0,
-            "wait_minutes": 125.0,
-            "slot_at_minute": 290.0,
-            "no_show": false,
-            "completed_at_minute": 471.0
-          },
-          "a120": {
-            "lane": "HTN",
-            "kind": "booked",
-            "priority": "priority",
-            "arrival_minute": 461.0,
-            "called_at_minute": 471.0,
-            "wait_minutes": 10.0,
-            "slot_at_minute": 500.0,
-            "no_show": true,
-            "completed_at_minute": 474.0
-          },
-          "a012": {
-            "lane": "HTN",
-            "kind": "walk_in",
-            "priority": "normal",
-            "arrival_minute": 471.0,
-            "called_at_minute": 474.0,
-            "wait_minutes": 3.0,
-            "slot_at_minute": Infinity,
-            "no_show": false,
-            "completed_at_minute": 493.0
-          },
-          "a093": {
-            "lane": "HTN",
-            "kind": "booked",
-            "priority": "normal",
-            "arrival_minute": 479.0,
-            "called_at_minute": 493.0,
-            "wait_minutes": 14.0,
-            "slot_at_minute": 489.0,
-            "no_show": false,
-            "completed_at_minute": 514.0
-          },
-          "a132": {
-            "lane": "HTN",
-            "kind": "booked",
-            "priority": "normal",
-            "arrival_minute": 323.0,
-            "called_at_minute": 514.0,
-            "wait_minutes": 191.0,
-            "slot_at_minute": 284.0,
-            "no_show": false,
-            "completed_at_minute": 531.0
-          },
-          "a076": {
-            "lane": "HTN",
-            "kind": "walk_in",
-            "priority": "normal",
-            "arrival_minute": 419.0,
-            "called_at_minute": 531.0,
-            "wait_minutes": 112.0,
-            "slot_at_minute": Infinity,
-            "no_show": false,
-            "completed_at_minute": 542.0
-          },
-          "a133": {
-            "lane": "HTN",
-            "kind": "booked",
-            "priority": "normal",
-            "arrival_minute": 351.0,
-            "called_at_minute": 542.0,
-            "wait_minutes": 191.0,
-            "slot_at_minute": 344.0,
-            "no_show": false,
-            "completed_at_minute": 561.0
-          },
-          "a126": {
-            "lane": "HTN",
-            "kind": "booked",
-            "priority": "normal",
-            "arrival_minute": 465.0,
-            "called_at_minute": 561.0,
-            "wait_minutes": 96.0,
-            "slot_at_minute": 458.0,
-            "no_show": false,
-            "completed_at_minute": 572.0
-          },
-          "a035": {
-            "lane": "HTN",
-            "kind": "walk_in",
-            "priority": "normal",
-            "arrival_minute": 235.0,
-            "called_at_minute": 572.0,
-            "wait_minutes": 337.0,
-            "slot_at_minute": Infinity,
-            "no_show": false,
-            "completed_at_minute": 583.0
-          },
-          "a053": {
-            "lane": "HTN",
-            "kind": "booked",
-            "priority": "normal",
-            "arrival_minute": 467.0,
-            "called_at_minute": 583.0,
-            "wait_minutes": 116.0,
-            "slot_at_minute": 473.0,
-            "no_show": false,
-            "completed_at_minute": 605.0
+            "completed_at_minute": 285.0
           },
           "a026": {
             "lane": "HTN",
             "kind": "walk_in",
             "priority": "normal",
             "arrival_minute": 232.0,
-            "called_at_minute": 605.0,
-            "wait_minutes": 373.0,
+            "called_at_minute": 285.0,
+            "wait_minutes": 53.0,
             "slot_at_minute": Infinity,
             "no_show": false,
-            "completed_at_minute": 627.0
+            "completed_at_minute": 307.0
+          },
+          "a087": {
+            "lane": "HTN",
+            "kind": "booked",
+            "priority": "normal",
+            "arrival_minute": 221.0,
+            "called_at_minute": 307.0,
+            "wait_minutes": 86.0,
+            "slot_at_minute": 152.0,
+            "no_show": false,
+            "completed_at_minute": 320.0
+          },
+          "a088": {
+            "lane": "HTN",
+            "kind": "booked",
+            "priority": "normal",
+            "arrival_minute": 318.0,
+            "called_at_minute": 320.0,
+            "wait_minutes": 2.0,
+            "slot_at_minute": 318.0,
+            "no_show": false,
+            "completed_at_minute": 332.0
           },
           "a002": {
             "lane": "HTN",
             "kind": "walk_in",
             "priority": "normal",
             "arrival_minute": 235.0,
-            "called_at_minute": 627.0,
-            "wait_minutes": 392.0,
+            "called_at_minute": 332.0,
+            "wait_minutes": 97.0,
             "slot_at_minute": Infinity,
             "no_show": false,
-            "completed_at_minute": 651.0
+            "completed_at_minute": 356.0
+          },
+          "a133": {
+            "lane": "HTN",
+            "kind": "booked",
+            "priority": "normal",
+            "arrival_minute": 351.0,
+            "called_at_minute": 356.0,
+            "wait_minutes": 5.0,
+            "slot_at_minute": 344.0,
+            "no_show": false,
+            "completed_at_minute": 375.0
+          },
+          "a137": {
+            "lane": "HTN",
+            "kind": "booked",
+            "priority": "normal",
+            "arrival_minute": 250.0,
+            "called_at_minute": 375.0,
+            "wait_minutes": 125.0,
+            "slot_at_minute": 196.0,
+            "no_show": false,
+            "completed_at_minute": 399.0
+          },
+          "a035": {
+            "lane": "HTN",
+            "kind": "walk_in",
+            "priority": "normal",
+            "arrival_minute": 235.0,
+            "called_at_minute": 399.0,
+            "wait_minutes": 164.0,
+            "slot_at_minute": Infinity,
+            "no_show": false,
+            "completed_at_minute": 410.0
+          },
+          "a020": {
+            "lane": "HTN",
+            "kind": "booked",
+            "priority": "priority",
+            "arrival_minute": 398.0,
+            "called_at_minute": 410.0,
+            "wait_minutes": 12.0,
+            "slot_at_minute": 403.0,
+            "no_show": false,
+            "completed_at_minute": 433.0
+          },
+          "a082": {
+            "lane": "HTN",
+            "kind": "booked",
+            "priority": "normal",
+            "arrival_minute": 322.0,
+            "called_at_minute": 433.0,
+            "wait_minutes": 111.0,
+            "slot_at_minute": 290.0,
+            "no_show": false,
+            "completed_at_minute": 457.0
+          },
+          "a073": {
+            "lane": "HTN",
+            "kind": "walk_in",
+            "priority": "normal",
+            "arrival_minute": 262.0,
+            "called_at_minute": 457.0,
+            "wait_minutes": 195.0,
+            "slot_at_minute": Infinity,
+            "no_show": false,
+            "completed_at_minute": 474.0
+          },
+          "a120": {
+            "lane": "HTN",
+            "kind": "booked",
+            "priority": "priority",
+            "arrival_minute": 461.0,
+            "called_at_minute": 474.0,
+            "wait_minutes": 13.0,
+            "slot_at_minute": 500.0,
+            "no_show": true,
+            "completed_at_minute": 477.0
+          },
+          "a053": {
+            "lane": "HTN",
+            "kind": "booked",
+            "priority": "normal",
+            "arrival_minute": 467.0,
+            "called_at_minute": 477.0,
+            "wait_minutes": 10.0,
+            "slot_at_minute": 473.0,
+            "no_show": false,
+            "completed_at_minute": 499.0
+          },
+          "a001": {
+            "lane": "HTN",
+            "kind": "walk_in",
+            "priority": "normal",
+            "arrival_minute": 310.0,
+            "called_at_minute": 499.0,
+            "wait_minutes": 189.0,
+            "slot_at_minute": Infinity,
+            "no_show": false,
+            "completed_at_minute": 517.0
+          },
+          "a132": {
+            "lane": "HTN",
+            "kind": "booked",
+            "priority": "normal",
+            "arrival_minute": 323.0,
+            "called_at_minute": 517.0,
+            "wait_minutes": 194.0,
+            "slot_at_minute": 284.0,
+            "no_show": false,
+            "completed_at_minute": 534.0
+          },
+          "a022": {
+            "lane": "HTN",
+            "kind": "booked",
+            "priority": "normal",
+            "arrival_minute": 350.0,
+            "called_at_minute": 534.0,
+            "wait_minutes": 184.0,
+            "slot_at_minute": 354.0,
+            "no_show": false,
+            "completed_at_minute": 544.0
+          },
+          "a059": {
+            "lane": "HTN",
+            "kind": "walk_in",
+            "priority": "normal",
+            "arrival_minute": 354.0,
+            "called_at_minute": 544.0,
+            "wait_minutes": 190.0,
+            "slot_at_minute": Infinity,
+            "no_show": false,
+            "completed_at_minute": 562.0
+          },
+          "a126": {
+            "lane": "HTN",
+            "kind": "booked",
+            "priority": "normal",
+            "arrival_minute": 465.0,
+            "called_at_minute": 562.0,
+            "wait_minutes": 97.0,
+            "slot_at_minute": 458.0,
+            "no_show": false,
+            "completed_at_minute": 573.0
+          },
+          "a093": {
+            "lane": "HTN",
+            "kind": "booked",
+            "priority": "normal",
+            "arrival_minute": 479.0,
+            "called_at_minute": 573.0,
+            "wait_minutes": 94.0,
+            "slot_at_minute": 489.0,
+            "no_show": false,
+            "completed_at_minute": 594.0
+          },
+          "a076": {
+            "lane": "HTN",
+            "kind": "walk_in",
+            "priority": "normal",
+            "arrival_minute": 419.0,
+            "called_at_minute": 594.0,
+            "wait_minutes": 175.0,
+            "slot_at_minute": Infinity,
+            "no_show": false,
+            "completed_at_minute": 605.0
+          },
+          "a102": {
+            "lane": "HTN",
+            "kind": "walk_in",
+            "priority": "normal",
+            "arrival_minute": 426.0,
+            "called_at_minute": 605.0,
+            "wait_minutes": 179.0,
+            "slot_at_minute": Infinity,
+            "no_show": false,
+            "completed_at_minute": 622.0
+          },
+          "a012": {
+            "lane": "HTN",
+            "kind": "walk_in",
+            "priority": "normal",
+            "arrival_minute": 471.0,
+            "called_at_minute": 622.0,
+            "wait_minutes": 151.0,
+            "slot_at_minute": Infinity,
+            "no_show": false,
+            "completed_at_minute": 641.0
           }
         },
         "policy": "mapokezi"

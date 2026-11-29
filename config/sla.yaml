@@ -1,3 +1,3 @@
 # EXAMPLE VALUES - the hospital sets these. TODO(evans): read in services/sla.py
-amber_after_minutes: 60
-red_after_minutes: 120
+amber_minutes: 60
+red_minutes: 120

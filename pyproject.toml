@@ -5,7 +5,7 @@ requires-python = ">=3.11"
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
-testpaths = ["backend/tests"]
+testpaths = ["backend/tests", "database/seed", "eval"]
 addopts = "-q"
 
 [tool.pyright]

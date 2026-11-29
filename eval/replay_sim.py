@@ -6,6 +6,8 @@ import statistics
 from datetime import datetime
 from typing import Any, Mapping, Sequence
 
+from backend.app.services.queue_engine import choose_next
+
 def percentile(values: Sequence[float], percentile_value: float) -> float | None:
     if not values:
         return None
@@ -136,26 +138,18 @@ def _queue_choose(waiting: list[Mapping[str, Any]], now: float, policy: str,
         return None
     if policy == "fcfs":
         return min(waiting, key=lambda e: (float(e["_arrival_minute"]), str(e["id"])))
-    urgents = [e for e in waiting if e.get("priority") == "urgent"]
-    if urgents:
-        return min(urgents, key=lambda e: (float(e["_arrival_minute"]), str(e["id"])))
-    walkins = [e for e in waiting if e.get("kind") == "walk_in"]
-    if walkins and every_nth > 0 and (calls_since_walkin + 1) % every_nth == 0:
-        return max(walkins, key=lambda e: (float(e["_arrival_minute"]), str(e["id"])))
-    priorities = [e for e in waiting if e.get("priority") == "priority"]
-    if priorities:
-        return min(priorities, key=lambda e: (float(e["_arrival_minute"]), str(e["id"])))
-    booked = [e for e in waiting if e.get("kind") == "booked"]
-    eligible = [e for e in booked if abs(float(e["_slot_minute"]) - now) <= grace]
-    if eligible:
-        return min(eligible, key=lambda e: (float(e["_slot_minute"]), float(e["_arrival_minute"])))
-    late = [e for e in booked if float(e["_slot_minute"]) < now - grace]
-    if late:
-        # Late bookings enter the callable arrival-order fallback; they do not vanish.
-        return min(late, key=lambda e: (float(e["_arrival_minute"]), str(e["id"])))
-    if walkins:
-        return min(walkins, key=lambda e: (float(e["_arrival_minute"]), str(e["id"])))
-    return None
+    candidates = []
+    for event in waiting:
+        row = dict(event)
+        row["arrival_at"] = event.get("_arrival_minute", event.get("arrival_at"))
+        row["slot_at"] = event.get("_slot_minute", event.get("slot_at", math.inf))
+        candidates.append(row)
+    selected = choose_next(candidates, calls_since_walkin, now,
+                           walk_in_every_nth_call=every_nth,
+                           booked_grace_minutes=int(grace))
+    if selected is None:
+        return None
+    return next((event for event in waiting if str(event.get("id")) == str(selected.get("id"))), None)
 
 
 def simulate_queue(events: Sequence[Mapping[str, Any]], counters_by_lane: Mapping[str, int],
