@@ -136,7 +136,8 @@ class AuditOut(BaseModel):
 
 
 class HealthOut(BaseModel):
-    status: Literal["ok"]
+    status: Literal["ok", "degraded"]
+    database: Literal["available", "unavailable"]
     claude: Literal["enabled", "disabled", "unreachable"]
     sms: Literal["enabled", "disabled", "unreachable"]
     demo_mode: bool

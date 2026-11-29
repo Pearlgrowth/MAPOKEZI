@@ -46,7 +46,7 @@ def make_engine(url: str | None = None, *, echo: bool = False) -> Engine:
     kwargs: dict[str, Any] = {"echo": echo}
     if url.startswith("sqlite"):
         # FastAPI runs handlers in a thread pool.
-        kwargs["connect_args"] = {"check_same_thread": False}
+        kwargs["connect_args"] = {"check_same_thread": False, "timeout": 2}
     eng = create_engine(url, **kwargs)
     if eng.dialect.name == "sqlite":
         event.listen(eng, "connect", _set_sqlite_pragmas)
