@@ -2,8 +2,8 @@ name: CI
 
 on:
   pull_request:
-  push:
-    branches: [main]
+  # Pushes to staging/main run this via deploy-cloudflare.yml before deploying.
+  workflow_call:
 
 jobs:
   verify:

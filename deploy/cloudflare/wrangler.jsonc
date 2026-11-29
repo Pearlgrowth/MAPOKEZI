@@ -1,0 +1,40 @@
+// Owner: Evans. Deploy with: npx wrangler deploy --env staging | --env production
+// staging -> Worker "mapokezi-staging" (preview), production -> "mapokezi-production".
+// Bindings are not inherited by environments, so each env repeats them.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mapokezi",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "observability": { "enabled": true },
+
+  "env": {
+    "staging": {
+      "vars": { "DEMO_MODE": "true", "CLAUDE_ENABLED": "true", "SMS_ENABLED": "false", "TIMEZONE": "Africa/Nairobi" },
+      "containers": [
+        {
+          "class_name": "MapokeziContainer",
+          "image": "../Dockerfile",
+          "image_build_context": "../..",
+          "max_instances": 1
+        }
+      ],
+      "durable_objects": { "bindings": [{ "name": "MAPOKEZI", "class_name": "MapokeziContainer" }] },
+      "migrations": [{ "tag": "v1", "new_sqlite_classes": ["MapokeziContainer"] }]
+    },
+    "production": {
+      // Still the hackathon demo with fictional data, so demo mode stays on.
+      "vars": { "DEMO_MODE": "true", "CLAUDE_ENABLED": "true", "SMS_ENABLED": "false", "TIMEZONE": "Africa/Nairobi" },
+      "containers": [
+        {
+          "class_name": "MapokeziContainer",
+          "image": "../Dockerfile",
+          "image_build_context": "../..",
+          "max_instances": 1
+        }
+      ],
+      "durable_objects": { "bindings": [{ "name": "MAPOKEZI", "class_name": "MapokeziContainer" }] },
+      "migrations": [{ "tag": "v1", "new_sqlite_classes": ["MapokeziContainer"] }]
+    }
+  }
+}
