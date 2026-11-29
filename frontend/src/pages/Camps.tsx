@@ -44,8 +44,8 @@ export default function Camps() {
   });
 
   return (
-    <div className="mx-auto max-w-4xl space-y-4">
-      <h1 className="text-title font-semibold">{t("camps_title")}</h1>
+    <div className="max-w-4xl space-y-4">
+      <h1 className="text-title font-bold">{t("camps_title")}</h1>
       <p className="text-small text-ink-muted">{t("camps_hint")}</p>
 
       <div>

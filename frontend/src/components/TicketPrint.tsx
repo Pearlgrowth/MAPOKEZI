@@ -22,10 +22,10 @@ interface Props { ticket: Ticket; laneName: string; issuedAt: Date; lang: Lang; 
 export default function TicketPrint({ ticket, laneName, issuedAt, lang, paper }: Props) {
   const tx = TEXT[lang];
   return (
-    <div className="ticket-print mx-auto space-y-1 rounded-md border border-dashed border-line bg-white p-4 text-center text-black"
+    <div className="ticket-print mx-auto space-y-1 rounded-md border border-line bg-white p-4 text-center text-black shadow-lift"
       data-paper={paper} style={{ width: paper === "58" ? "48mm" : "72mm" }}>
       <div className="text-small font-semibold uppercase">{tx.hospital}</div>
-      <div className="py-1 font-mono text-[3.5rem] leading-none font-bold">{ticket.display_code}</div>
+      <div className="py-1 font-ticket text-[3.5rem] leading-none font-extrabold tabular-nums">{ticket.display_code}</div>
       <div className="font-medium">{laneName}</div>
       {ticket.position != null && <div>{tx.position}: {ticket.position}</div>}
       {ticket.wait_estimate_minutes != null && <div>{tx.wait.replace("{n}", String(ticket.wait_estimate_minutes))}</div>}

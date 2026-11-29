@@ -68,7 +68,7 @@ export default function RequestDetail() {
   if (error || !data) {
     return (
       <div className="space-y-3">
-        <Link to="/inbox" className="text-petrol underline">{t("detail_back")}</Link>
+        <Link to="/inbox" className="text-brand underline">{t("detail_back")}</Link>
         <p role="alert">{error instanceof ApiError && error.status === 404 ? t("not_found") : t("action_failed")}</p>
       </div>
     );
@@ -181,14 +181,14 @@ function DetailForm({ detail }: { detail: Detail }) {
   const declineReady = declineReason !== "" && (declineReason !== "other" || declineText.trim() !== "");
 
   return (
-    <div className="mx-auto max-w-6xl space-y-4">
-      <Link to="/inbox" className="text-petrol underline">{t("detail_back")}</Link>
+    <div className="max-w-6xl space-y-4">
+      <Link to="/inbox" className="text-brand underline">{t("detail_back")}</Link>
 
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-title font-semibold">{t("detail_title", { id: detail.id })}</h1>
+        <h1 className="text-title font-bold">{t("detail_title", { id: detail.id })}</h1>
         <PriorityPill priority={detail.priority} />
         <TimerBadge minutes={detail.age_minutes} colour={detail.sla_colour} />
-        <span className="text-small uppercase text-ink-muted">{t(`channel_${detail.channel}` as LabelKey)}</span>
+        <span className="text-small font-medium text-ink-muted">{t(`channel_${detail.channel}` as LabelKey)}</span>
         <StatusTag status={detail.status} />
       </div>
 
@@ -213,7 +213,7 @@ function DetailForm({ detail }: { detail: Detail }) {
       <div className="grid gap-4 lg:grid-cols-[1fr_22rem]">
         <div className="space-y-4">
           <Card>
-            <h2 className="mb-2 text-small font-semibold uppercase tracking-wide text-ink-muted">{t("detail_message")}</h2>
+            <h2 className="mb-2 text-small font-semibold text-ink-muted">{t("detail_message")}</h2>
             {/* Exactly as received. Plain text: React escapes it. */}
             <p className="whitespace-pre-wrap text-section leading-relaxed">{detail.raw_text}</p>
           </Card>

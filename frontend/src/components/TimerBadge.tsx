@@ -24,9 +24,10 @@ export default function TimerBadge({ minutes, colour }: { minutes: number; colou
   const age = minutes + Math.floor((now - mountedAt) / 60_000);
   return (
     <span
-      className={`inline-block rounded-md px-2 py-0.5 font-mono text-small font-semibold tabular-nums ${styles[colour]}`}
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 font-mono text-small font-semibold tabular-nums ${styles[colour]}`}
       title={`${age} ${t("minutes_waiting")}`}
     >
+      <span aria-hidden className="size-1.5 rounded-full bg-current" />
       {age} {t("minutes")}
     </span>
   );

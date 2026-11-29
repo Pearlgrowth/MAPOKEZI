@@ -6,6 +6,10 @@ import App from "./App";
 import { I18nProvider } from "./i18n";
 import { ToastProvider } from "./components/Toast";
 import { AuthProvider } from "./auth";
+import "@fontsource-variable/atkinson-hyperlegible-next";
+import "@fontsource-variable/atkinson-hyperlegible-mono";
+import "@fontsource-variable/overpass";
+import "./theme";
 import "./index.css";
 
 // One retry, not the default three: at a busy front desk a problem should show within a second or two.

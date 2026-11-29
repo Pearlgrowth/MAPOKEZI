@@ -5,7 +5,7 @@ import { useT, type LabelKey } from "../i18n";
 export default function StatusTag({ status }: { status: RequestStatus | Ticket["status"] }) {
   const { t } = useT();
   return (
-    <span className="inline-block rounded-md border border-line px-2 py-0.5 text-small text-ink-muted">
+    <span className="inline-block rounded-full bg-sunken px-2.5 py-0.5 text-small font-medium text-ink-muted">
       {t(`status_${status}` as LabelKey)}
     </span>
   );

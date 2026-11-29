@@ -10,9 +10,10 @@ export default function PriorityPill({ priority }: { priority: AnyPriority }) {
   const style =
     priority === "urgent" ? "bg-urgent text-white"
     : priority === "check" ? "bg-amber-tint text-amber"
-    : "bg-petrol-tint text-petrol";
+    : "bg-brand-tint text-brand";
   return (
-    <span className={`inline-block rounded-md px-2 py-0.5 text-small font-semibold uppercase tracking-wide ${style}`}>
+    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-small font-bold uppercase tracking-wide ${style}`}>
+      {priority === "urgent" && <span aria-hidden className="size-1.5 rounded-full bg-white motion-safe:animate-pulse" />}
       {t(priority)}
     </span>
   );

@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { ApiError } from "../api/client";
 import { useAuth } from "../auth";
+import { BrandMark } from "../components/Header";
 import LangToggle from "../components/LangToggle";
 import { useT } from "../i18n";
 import { canOpen, homeFor } from "../roles";
@@ -85,54 +86,69 @@ export default function Login() {
   }, [press, back, clear]);
 
   const keyClass =
-    "min-h-16 rounded-md border border-line bg-surface text-section font-semibold text-ink hover:bg-petrol-tint disabled:opacity-40";
+    "min-h-16 rounded-lg bg-surface text-section font-semibold text-ink shadow-[0_1px_0_var(--color-line-strong),0_0_0_1px_var(--color-line)] transition-[background-color,transform] hover:bg-brand-tint active:translate-y-px active:bg-brand-tint disabled:opacity-40";
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-8 bg-paper p-6">
-      <div className="absolute right-6 top-6"><LangToggle /></div>
-      <div className="text-center">
-        <div className="text-small font-medium uppercase tracking-wide text-ink-muted">{t("hospital")}</div>
-        <h1 className="mt-1 text-title font-semibold">Mapokezi</h1>
-      </div>
-
-      <div className="w-full max-w-xs space-y-6 rounded-md border border-line bg-surface p-6">
-        <div className="text-center">
-          <h2 className="text-section font-semibold">{t("login_title")}</h2>
-          <p className="text-ink-muted">{t("login_prompt")}</p>
+    <div className="grid min-h-screen bg-paper lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+      {/* Brand panel: the theme's colour and the product's one shape, nothing else. */}
+      <section className="relative flex flex-col justify-between gap-10 overflow-hidden bg-brand px-8 py-10 text-white sm:px-12 lg:py-14">
+        <div className="flex items-center gap-3">
+          <BrandMark />
+          <span className="text-small font-medium text-on-brand-muted">{t("hospital")}</span>
         </div>
-
-        <div
-          key={`dots-${fails}-${error}`} /* remount so the shake replays on every wrong PIN */
-          className={`flex justify-center gap-4 ${error === "wrong" ? "motion-safe:animate-shake" : ""}`}
-          role="status"
-          aria-label={t("pin_digits", { n: pin.length, total: PIN_LENGTH })}
-        >
-          {Array.from({ length: PIN_LENGTH }, (_, i) => (
-            <span
-              key={i}
-              data-filled={i < pin.length}
-              className={`size-4 rounded-full border-2 border-petrol ${i < pin.length ? "bg-petrol" : ""}`}
-            />
-          ))}
+        <div className="max-w-md">
+          <h1 className="text-[3.5rem] leading-none font-bold tracking-tight sm:text-[4.5rem]">Mapokezi</h1>
+          <p className="mt-4 text-section text-on-brand-muted">{t("login_tagline")}</p>
+          <p className="mt-6 text-small text-on-brand-muted">{t("login_meaning")}</p>
         </div>
+        {/* Oversized ticket outline bleeding off the panel edge: decoration that is still the product's shape. */}
+        <div aria-hidden className="ticket-stub pointer-events-none absolute -right-24 -bottom-20 hidden h-80 w-72 rotate-[-8deg] rounded-xl border-2 border-white/15 [--notch:18px] [--perf:62%] lg:block" />
+      </section>
 
-        <div className="min-h-6 text-center text-small font-medium" role="alert">
-          {locked ? <span className="text-red">{t("login_locked", { s: secondsLeft })}</span>
-            : busy ? <span className="text-ink-muted">{t("login_signing_in")}</span>
-            : error === "wrong" ? <span className="text-red">{t("login_wrong")}</span>
-            : error === "server" ? <span className="text-red">{t("login_error")}</span>
-            : null}
-        </div>
+      <section className="relative flex flex-col items-center justify-center gap-8 px-6 py-12">
+        <div className="absolute right-6 top-6"><LangToggle /></div>
+        <div className="w-full max-w-xs space-y-7">
+          <div>
+            <h2 className="text-title font-bold">{t("login_title")}</h2>
+            <p className="mt-1 text-ink-muted">{t("login_prompt")}</p>
+          </div>
 
-        <div className="grid grid-cols-3 gap-3">
-          {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => (
-            <button key={d} type="button" className={keyClass} disabled={busy || locked} onClick={() => press(d)}>{d}</button>
-          ))}
-          <button type="button" className={`${keyClass} text-body`} disabled={busy || locked} onClick={clear}>{t("pin_clear")}</button>
-          <button type="button" className={keyClass} disabled={busy || locked} onClick={() => press("0")}>0</button>
-          <button type="button" className={keyClass} disabled={busy || locked} onClick={back} aria-label={t("pin_backspace")}>⌫</button>
+          <div
+            key={`dots-${fails}-${error}`} /* remount so the shake replays on every wrong PIN */
+            className={`flex gap-3 ${error === "wrong" ? "motion-safe:animate-shake" : ""}`}
+            role="status"
+            aria-label={t("pin_digits", { n: pin.length, total: PIN_LENGTH })}
+          >
+            {Array.from({ length: PIN_LENGTH }, (_, i) => (
+              <span
+                key={i}
+                data-filled={i < pin.length}
+                className={`flex h-14 flex-1 items-center justify-center rounded-lg border-2 transition-colors ${
+                  error === "wrong" ? "border-red bg-red-tint" : i < pin.length ? "border-brand bg-brand-tint" : i === pin.length ? "border-brand bg-surface" : "border-line-strong bg-surface"}`}
+              >
+                {i < pin.length && <span className="size-3.5 rounded-full bg-brand" />}
+              </span>
+            ))}
+          </div>
+
+          <div className="-mt-3 min-h-6 text-small font-medium" role="alert">
+            {locked ? <span className="text-red">{t("login_locked", { s: secondsLeft })}</span>
+              : busy ? <span className="text-ink-muted">{t("login_signing_in")}</span>
+              : error === "wrong" ? <span className="text-red">{t("login_wrong")}</span>
+              : error === "server" ? <span className="text-red">{t("login_error")}</span>
+              : null}
+          </div>
+
+          <div className="grid grid-cols-3 gap-3 rounded-xl bg-sunken p-3">
+            {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => (
+              <button key={d} type="button" className={`${keyClass} font-ticket text-title`} disabled={busy || locked} onClick={() => press(d)}>{d}</button>
+            ))}
+            <button type="button" className={`${keyClass} text-body text-ink-muted`} disabled={busy || locked} onClick={clear}>{t("pin_clear")}</button>
+            <button type="button" className={`${keyClass} font-ticket text-title`} disabled={busy || locked} onClick={() => press("0")}>0</button>
+            <button type="button" className={`${keyClass} text-ink-muted`} disabled={busy || locked} onClick={back} aria-label={t("pin_backspace")}>⌫</button>
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

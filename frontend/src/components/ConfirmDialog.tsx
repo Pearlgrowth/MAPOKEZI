@@ -39,13 +39,13 @@ export default function ConfirmDialog({ open, title, children, confirmLabel, dan
     <dialog
       ref={ref}
       onCancel={(e) => { e.preventDefault(); onCancel(); }}
-      className="m-auto w-full max-w-md rounded-md border border-line bg-surface p-0 text-ink backdrop:bg-ink/40"
+      className="m-auto w-full max-w-md rounded-lg border border-line bg-surface p-0 text-ink shadow-lift backdrop:bg-ink/45 backdrop:backdrop-blur-[2px]"
       aria-labelledby={titleId}
     >
       <div className="space-y-4 p-6">
         <h2 id={titleId} className="text-section font-semibold">{title}</h2>
         <div className="text-body">{children}</div>
-        <div className="flex justify-end gap-3 pt-2">
+        <div className="-mx-6 -mb-6 mt-2 flex justify-end gap-3 rounded-b-lg border-t border-line bg-sunken px-6 py-4">
           <Button ref={cancelRef} variant="secondary" onClick={onCancel} disabled={busy}>{t("cancel")}</Button>
           <Button variant={danger ? "danger" : "primary"} onClick={onConfirm} disabled={busy || confirmDisabled} ref={confirmRef}>
             {confirmLabel ?? t("confirm")}

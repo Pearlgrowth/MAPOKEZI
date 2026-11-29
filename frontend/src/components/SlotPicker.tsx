@@ -46,7 +46,7 @@ export default function SlotPicker({ slots, selected, onSelect, preferredDate, p
           <div className="flex flex-wrap gap-2">
             {list.map((s) => (
               <label key={s.id}
-                className="cursor-pointer rounded-md border border-line bg-surface px-3 py-2 font-mono hover:bg-petrol-tint has-checked:border-petrol has-checked:bg-petrol has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-petrol has-disabled:cursor-not-allowed has-disabled:opacity-50">
+                className="cursor-pointer rounded-md border border-line-strong bg-surface px-3.5 py-2 font-ticket text-section font-bold tabular-nums transition-colors hover:border-brand hover:bg-brand-tint has-checked:border-brand has-checked:bg-brand has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand has-disabled:cursor-not-allowed has-disabled:opacity-50">
                 <input type="radio" name="slot" value={s.id} checked={selected === s.id} onChange={() => onSelect(s.id)} className="sr-only" />
                 {new Date(s.start_at).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", hour12: false })}
                 <span className="sr-only">, {s.doctor}</span>

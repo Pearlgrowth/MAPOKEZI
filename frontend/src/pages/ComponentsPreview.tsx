@@ -26,7 +26,7 @@ export default function ComponentsPreview() {
   const [notes, setNotes] = useState("");
   return (
     <div className="mx-auto max-w-4xl space-y-4">
-      <h1 className="text-title font-semibold">Building blocks</h1>
+      <h1 className="text-title font-bold">Building blocks</h1>
       <Section title="LangToggle"><LangToggle /></Section>
       <Section title="Button">
         <Button>Primary</Button>

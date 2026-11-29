@@ -28,7 +28,7 @@ function Guard({ children }: { children: ReactNode }) {
 
 function NoScreens() {
   const { t } = useT();
-  return <p className="text-ink-muted">{t("no_screens")}</p>;
+  return <p className="max-w-prose text-ink-muted">{t("no_screens")}</p>;
 }
 
 export default function App() {
@@ -49,9 +49,9 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen xl:flex">
       <Header />
-      <main className="p-6">
+      <main className="min-w-0 flex-1 px-4 py-6 sm:px-8 xl:px-10 xl:py-8">
         <Routes>
           <Route path="/" element={<Navigate to={homeFor(user.role)} replace />} />
           <Route path="/inbox" element={<Guard><Inbox /></Guard>} />

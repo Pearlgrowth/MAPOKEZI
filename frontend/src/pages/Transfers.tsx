@@ -9,7 +9,7 @@ import Card from "../components/Card";
 import { useToast } from "../components/Toast";
 import { useT } from "../i18n";
 
-const INPUT = "min-h-11 w-full rounded-md border border-line bg-surface px-3 text-body focus:border-petrol";
+const INPUT = "min-h-11 w-full rounded-md border border-line-strong bg-surface px-3 text-body transition-colors hover:border-ink-muted focus:border-brand focus:outline-none focus:ring-3 focus:ring-brand/20";
 
 export default function Transfers() {
   const { t } = useT();
@@ -56,8 +56,8 @@ export default function Transfers() {
   });
 
   return (
-    <div className="mx-auto max-w-4xl space-y-4">
-      <h1 className="text-title font-semibold">{t("transfers_title")}</h1>
+    <div className="max-w-4xl space-y-4">
+      <h1 className="text-title font-bold">{t("transfers_title")}</h1>
       <p className="text-small text-ink-muted">{t("transfers_hint")}</p>
 
       <div className="grid gap-4 md:grid-cols-2">
@@ -89,7 +89,7 @@ export default function Transfers() {
 
         <Card className="space-y-3">
           <h2 className="font-semibold">{t("transfers_receive")}</h2>
-          <textarea className="h-28 w-full rounded-md border border-line bg-surface p-2 font-mono text-xs"
+          <textarea className="h-28 w-full rounded-md border border-line-strong bg-surface p-2 font-mono text-xs"
             value={paste} onChange={(e) => setPaste(e.target.value)} placeholder={t("transfers_paste")} />
           <Button disabled={!paste.trim() || receive.isPending} onClick={() => receive.mutate()}>{t("transfers_verify")}</Button>
           {inbound?.verified && (

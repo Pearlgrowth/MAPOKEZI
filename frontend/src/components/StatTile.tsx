@@ -10,12 +10,12 @@ export default function StatTile({ label, value, unit, decimals = 0, alert }: Pr
   const text = value == null ? null : value.toLocaleString(lang === "sw" ? "sw-KE" : "en-KE", { maximumFractionDigits: decimals });
   return (
     <div role="group" aria-label={label} data-testid="stat-tile"
-      className={`flex flex-col gap-2 rounded-md border bg-surface p-5 ${alert ? "border-red bg-red-tint" : "border-line"}`}>
+      className={`flex flex-col gap-3 rounded-lg border p-5 shadow-panel ${alert ? "border-red/40 bg-red-tint" : "border-line bg-surface"}`}>
       <div className="text-small font-medium text-ink-muted">{label}</div>
       {text == null ? (
-        <div className="text-[2.5rem] leading-none font-semibold text-ink-muted" aria-label={t("dash_no_data")}>—</div>
+        <div className="font-ticket text-display font-extrabold tracking-tight text-ink-muted" aria-label={t("dash_no_data")}>—</div>
       ) : (
-        <div className="text-[2.5rem] leading-none font-semibold text-ink">
+        <div className="font-ticket text-display font-extrabold tracking-tight tabular-nums text-ink">
           {text}{unit && <> <span className="text-section font-medium text-ink-muted">{unit}</span></>}
         </div>
       )}

@@ -10,6 +10,7 @@ import Card from "../components/Card";
 import ConfirmDialog from "../components/ConfirmDialog";
 import EmptyState from "../components/EmptyState";
 import PriorityPill from "../components/PriorityPill";
+import TicketStub from "../components/TicketStub";
 import { useToast } from "../components/Toast";
 import { useT, type LabelKey } from "../i18n";
 
@@ -104,13 +105,13 @@ export default function Counter() {
   const chooseRoom = (id: number) => { setRoomId(id); setEmpty(false); localStorage.setItem(ROOM_KEY, String(id)); };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-4">
+    <div className="max-w-6xl space-y-6">
       <div className="flex flex-wrap items-center gap-4">
-        <h1 className="text-title font-semibold">{room ? `${room.name} · ${t(`clinic_${room.lane}` as LabelKey)}` : t("counter_title")}</h1>
+        <h1 className="text-title font-bold">{room ? `${room.name} · ${t(`clinic_${room.lane}` as LabelKey)}` : t("counter_title")}</h1>
         <label className="ml-auto flex items-center gap-2">
           <span className="text-small font-medium text-ink-muted">{t("counter_room")}</span>
           <select value={roomId ?? ""} onChange={(e) => chooseRoom(Number(e.target.value))}
-            className="min-h-11 rounded-md border border-line bg-surface px-3">
+            className="min-h-11 rounded-md border border-line-strong bg-surface px-3 font-medium">
             <option value="" disabled>{t("opt_choose")}</option>
             {rooms.data?.map((r) => (
               <option key={r.id} value={r.id} disabled={!r.is_open}>
@@ -121,39 +122,54 @@ export default function Counter() {
         </label>
       </div>
 
-      {!room ? <EmptyState message={t("counter_pick")} /> : (
+      {!room ? (
+        <EmptyState message={t("counter_pick")} action={
+          <div className="mt-2 flex flex-wrap justify-center gap-3">
+            {rooms.data?.filter((r) => r.is_open).map((r) => (
+              <button key={r.id} type="button" onClick={() => chooseRoom(r.id)}
+                className="min-h-14 rounded-lg border border-line-strong bg-surface px-5 text-left text-ink shadow-panel transition-colors hover:border-brand hover:bg-brand-tint">
+                <div className="font-semibold">{r.name}</div>
+                <div className="text-small text-ink-muted">{t(`clinic_${r.lane}` as LabelKey)}</div>
+              </button>
+            ))}
+          </div>
+        } />
+      ) : (
         <>
           {lane.isError && <p role="alert" className="text-red">{t("counter_load_failed")}</p>}
           <div className="grid gap-4 md:grid-cols-[1fr_18rem]">
-            <Card className="space-y-3" aria-live="polite" data-testid="current-ticket">
-              <div className="text-small font-semibold uppercase tracking-wide text-ink-muted">{t("counter_current")}</div>
+            <div aria-live="polite" data-testid="current-ticket" className="flex flex-col gap-4">
               {current ? (
-                <>
-                  <div className="flex items-center gap-4">
-                    <span className="font-mono text-[5rem] leading-none font-bold text-petrol">{current.display_code}</span>
-                    <PriorityPill priority={current.priority} />
-                  </div>
-                  <div className="text-section">
-                    {t(current.status === "serving" ? "counter_serving" : "counter_called")} · {t(`counter_kind_${current.kind}` as LabelKey)}
-                  </div>
-                  {current.status === "called" && (
-                    <div className={recalls >= MAX_RECALLS ? "font-semibold text-red" : "text-ink-muted"}>
-                      {t("counter_recalls", { n: recalls, max: MAX_RECALLS })}
+                <TicketStub tone="brand" size="lg" className="min-h-64"
+                  label={t("counter_current")}
+                  code={current.display_code}
+                  footer={
+                    <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-1">
+                      <span className="text-section font-semibold">{t(current.status === "serving" ? "counter_serving" : "counter_called")}</span>
+                      <span className="text-on-brand-muted">{t(`counter_kind_${current.kind}` as LabelKey)}</span>
+                      <PriorityPill priority={current.priority} />
+                      {current.status === "called" && (
+                        <span className={`ml-auto rounded-full px-2.5 py-0.5 text-small font-semibold ${recalls >= MAX_RECALLS ? "bg-red-tint text-red" : "bg-brand-dark text-white"}`}>
+                          {t("counter_recalls", { n: recalls, max: MAX_RECALLS })}
+                        </span>
+                      )}
                     </div>
-                  )}
-                </>
+                  } />
               ) : (
-                <p className="text-section text-ink-muted">{empty ? t("counter_empty") : t("counter_none")}</p>
+                <div className="flex min-h-64 flex-col justify-center rounded-xl border-2 border-dashed border-line-strong bg-surface/60 px-7">
+                  <div className="text-small font-medium text-ink-muted">{t("counter_current")}</div>
+                  <p className="mt-2 text-section text-ink-muted">{empty ? t("counter_empty") : t("counter_none")}</p>
+                </div>
               )}
-            </Card>
+            </div>
 
             <Card>
-              <h2 className="mb-2 font-semibold">{t("counter_next_list")}</h2>
+              <h2 className="mb-3 flex items-center justify-between font-bold">{t("counter_next_list")}<span className="rounded-full bg-sunken px-2.5 text-small font-semibold text-ink-muted tabular-nums">{waiting.length}</span></h2>
               {waiting.length === 0 ? <p className="text-ink-muted">{t("counter_empty")}</p> : (
                 <ol className="divide-y divide-line" data-testid="next-list">
                   {waiting.slice(0, 8).map((x: Ticket) => (
-                    <li key={x.id} className="flex items-center gap-3 py-2">
-                      <span className="font-mono font-semibold">{x.display_code}</span>
+                    <li key={x.id} className="flex items-center gap-3 py-2.5">
+                      <span className="font-ticket text-section font-extrabold tabular-nums text-brand">{x.display_code}</span>
                       <PriorityPill priority={x.priority} />
                       <span className="text-small text-ink-muted">{t(`counter_kind_${x.kind}` as LabelKey)}</span>
                       {x.wait_estimate_minutes != null && <span className="ml-auto font-mono text-small text-ink-muted">~{x.wait_estimate_minutes} {t("minutes")}</span>}
@@ -164,8 +180,8 @@ export default function Counter() {
             </Card>
           </div>
 
-          <div className="flex flex-wrap gap-3">
-            {/* The expected next step is the one petrol button; the rest stay plain and fade when unavailable. */}
+          <div className="flex flex-wrap gap-3 rounded-xl border border-line bg-surface p-3 shadow-panel">
+            {/* The expected next step is the one brand button; the rest stay plain and fade when unavailable. */}
             {([
               ["callNext", "act_call_next", "N", () => callNext.mutate()],
               ["recall", "act_recall", "R", recall],
@@ -179,7 +195,7 @@ export default function Counter() {
               </Button>
             ))}
           </div>
-          <p className="text-small text-ink-muted">{t("shortcuts_hint")}</p>
+          <p className="-mt-3 text-small text-ink-muted">{t("shortcuts_hint")}</p>
         </>
       )}
 

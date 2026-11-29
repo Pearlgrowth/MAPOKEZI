@@ -6,6 +6,7 @@ import { api } from "../api/client";
 import { useQueueLive } from "../api/ws";
 import { announce, unlockAudio } from "../announce";
 import NowServing from "../components/NowServing";
+import { useTheme } from "../theme";
 
 const FLASH_MS = 5_000;
 // Defence in depth: only text shaped like a ticket code is ever rendered, so a name can't reach
@@ -13,6 +14,7 @@ const FLASH_MS = 5_000;
 const CODE = /^[A-Z]{1,2}\d{1,4}$/;
 
 export default function DisplayBoard() {
+  useTheme(); // follow theme changes made at the desk (storage event)
   const live = useQueueLive();
   const { data } = useQuery({ queryKey: ["display"], queryFn: api.display, refetchInterval: live.refetchInterval });
   const [started, setStarted] = useState(false);
@@ -51,28 +53,31 @@ export default function DisplayBoard() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col gap-10 bg-board px-12 py-8 text-board-text">
-      <header className="flex items-center justify-between">
-        <div className="text-[2rem] font-semibold tracking-wide uppercase">Guru Nanak Ramgarhia Sikh Hospital</div>
-        <div className="font-mono text-[3rem] font-semibold tabular-nums" data-testid="clock">
+    <div className="flex min-h-screen flex-col gap-12 bg-board px-12 py-9 text-board-text">
+      <header className="flex items-center justify-between gap-8 border-b border-white/10 pb-7">
+        <div className="flex items-center gap-5">
+          <span aria-hidden className="ticket-mark inline-block h-12 w-[4.25rem] rounded-[6px] bg-board-code" />
+          <div className="text-[2.25rem] leading-tight font-bold">Guru Nanak Ramgarhia Sikh Hospital</div>
+        </div>
+        <div className="font-ticket text-[3.5rem] font-bold tabular-nums" data-testid="clock">
           {now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}
         </div>
       </header>
 
       <section aria-label="Now serving">
-        <h2 className="mb-6 text-[2.5rem] font-semibold">Now serving <span className="text-board-muted">/ Sasa ni zamu ya</span></h2>
+        <h2 className="mb-7 text-[2.75rem] leading-none font-bold">Now serving <span className="font-semibold text-board-muted">· Sasa ni zamu ya</span></h2>
         {serving.length === 0
-          ? <p className="text-[2.5rem] text-board-muted">Please wait for your number <span className="opacity-70">/ Tafadhali subiri nambari yako</span></p>
+          ? <p className="rounded-xl border-2 border-dashed border-white/15 px-10 py-14 text-[2.5rem] text-board-muted">Please wait for your number <span className="block opacity-80">Tafadhali subiri nambari yako</span></p>
           : (
-            <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+            <div className="grid gap-10 md:grid-cols-2 xl:grid-cols-3">
               {serving.map((n) => <NowServing key={`${n.code}-${n.counter}`} code={n.code} counter={n.counter} flash={flashing.has(n.code)} />)}
             </div>
           )}
       </section>
 
-      <section aria-label="Next" className="mt-auto">
-        <h2 className="mb-4 text-[2.5rem] font-semibold">Next <span className="text-board-muted">/ Wanaofuata</span></h2>
-        <div className="flex flex-wrap gap-x-14 gap-y-4 font-mono text-[5rem] leading-none font-semibold" data-testid="next-up">
+      <section aria-label="Next" className="mt-auto rounded-xl bg-black/20 px-10 py-8">
+        <h2 className="mb-5 text-[2.5rem] leading-none font-bold">Next <span className="font-semibold text-board-muted">· Wanaofuata</span></h2>
+        <div className="flex flex-wrap gap-x-16 gap-y-4 font-ticket text-[5.5rem] leading-none font-extrabold tabular-nums" data-testid="next-up">
           {next.map((c) => <span key={c}>{c}</span>)}
         </div>
       </section>
@@ -85,7 +90,7 @@ export default function DisplayBoard() {
       {!started && (
         <div className="fixed inset-0 flex items-center justify-center bg-board/90">
           <button type="button" onClick={start}
-            className="rounded-md bg-board-code px-12 py-8 text-[2.5rem] font-semibold text-board">
+            className="rounded-xl bg-board-code px-14 py-9 text-[2.5rem] font-bold text-board shadow-[0_20px_60px_-15px_var(--color-board-code)]">
             Start board / Washa ubao
           </button>
         </div>

@@ -11,9 +11,9 @@ export default function Dashboard() {
   const { data, isError, refetch, isFetching } = useQuery({ queryKey: ["dashboard"], queryFn: api.dashboard, refetchInterval: 30_000 });
 
   return (
-    <div className="mx-auto max-w-6xl space-y-4">
+    <div className="max-w-6xl space-y-4">
       <div className="flex items-center gap-4">
-        <h1 className="text-title font-semibold">{t("dash_title")}</h1>
+        <h1 className="text-title font-bold">{t("dash_title")}</h1>
         <Button variant="secondary" className="ml-auto" onClick={() => void refetch()} disabled={isFetching}>{t("dash_refresh")}</Button>
       </div>
       {isError && !data && <p role="alert" className="text-red">{t("dash_error")}</p>}

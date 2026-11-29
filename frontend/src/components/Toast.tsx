@@ -22,12 +22,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <Ctx.Provider value={show}>
       {children}
-      <div aria-live="polite" className="fixed bottom-4 left-4 z-50 flex flex-col gap-2">
+      <div aria-live="polite" className="fixed bottom-5 right-5 z-50 flex max-w-sm flex-col gap-2">
         {items.map((x) => (
           <div
             key={x.id}
             role={x.tone === "error" ? "alert" : "status"}
-            className={`rounded-md px-4 py-3 text-white ${x.tone === "error" ? "bg-urgent" : "bg-ink"}`}
+            className={`rounded-lg border-l-4 px-4 py-3 font-medium text-white shadow-lift motion-safe:animate-ticket-in ${x.tone === "error" ? "border-white/60 bg-urgent" : "border-ticket bg-ink"}`}
           >
             {x.text}
           </div>

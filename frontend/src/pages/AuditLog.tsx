@@ -20,22 +20,22 @@ export default function AuditLog() {
   });
 
   return (
-    <div className="mx-auto max-w-6xl space-y-4">
+    <div className="max-w-6xl space-y-4">
       <div>
-        <h1 className="text-title font-semibold">{t("audit_title")}</h1>
+        <h1 className="text-title font-bold">{t("audit_title")}</h1>
         <p className="text-small text-ink-muted">{t("audit_hint")}</p>
       </div>
       <div className="flex flex-wrap items-end gap-4">
         <label className="flex flex-col gap-1">
           <span className="text-small font-medium text-ink-muted">{t("audit_entity")}</span>
-          <select value={entity} onChange={(e) => setEntity(e.target.value)} className="min-h-11 rounded-md border border-line bg-surface px-3">
+          <select value={entity} onChange={(e) => setEntity(e.target.value)} className="min-h-11 rounded-md border border-line-strong bg-surface px-3">
             <option value="">{t("audit_all")}</option>
             {ENTITIES.map((x) => <option key={x} value={x}>{t(`entity_${x}`)}</option>)}
           </select>
         </label>
         <label className="flex flex-col gap-1">
           <span className="text-small font-medium text-ink-muted">{t("audit_from")}</span>
-          <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="min-h-11 rounded-md border border-line bg-surface px-3" />
+          <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="min-h-11 rounded-md border border-line-strong bg-surface px-3" />
         </label>
       </div>
       {isLoading ? <p className="text-ink-muted">{t("loading")}</p>

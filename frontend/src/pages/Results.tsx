@@ -44,13 +44,13 @@ export default function Results() {
   });
 
   return (
-    <div className="mx-auto max-w-4xl space-y-4">
-      <h1 className="text-title font-semibold">{t("results_title")}</h1>
+    <div className="max-w-4xl space-y-4">
+      <h1 className="text-title font-bold">{t("results_title")}</h1>
       <p className="text-small text-ink-muted">{t("results_hint")}</p>
 
       <form onSubmit={(e) => { e.preventDefault(); setSearch(query.trim()); }} className="flex gap-2">
         <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("results_search_ph")}
-          className="min-h-11 flex-1 rounded-md border border-line bg-surface px-3 text-body focus:border-petrol" />
+          className="min-h-11 flex-1 rounded-md border border-line-strong bg-surface px-3 text-body transition-colors hover:border-ink-muted focus:border-brand focus:outline-none focus:ring-3 focus:ring-brand/20" />
         <Button type="submit" disabled={!query.trim()}>{t("results_find")}</Button>
       </form>
 
@@ -70,7 +70,7 @@ export default function Results() {
               {STAGES.map((s) => {
                 const done = STAGES.indexOf(s) <= STAGES.indexOf(tst.current_stage);
                 return (
-                  <li key={s} className={`rounded-md px-2 py-1 ${done ? "bg-petrol-tint text-petrol-dark font-medium" : "text-ink-muted"}`}>
+                  <li key={s} className={`rounded-md px-2 py-1 ${done ? "bg-brand-tint text-brand-dark font-medium" : "text-ink-muted"}`}>
                     {t(`stage_${s}` as LabelKey)}
                   </li>
                 );

@@ -44,7 +44,7 @@ export default function SimulateSms() {
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-small text-ink-muted">{t("sim_samples")}:</span>
         {SAMPLES.map((s) => (
-          <button key={s.key} type="button" className="rounded-md border border-line px-3 py-1 text-small hover:bg-petrol-tint"
+          <button key={s.key} type="button" className="rounded-md border border-line px-3 py-1 text-small hover:bg-brand-tint"
             onClick={() => { setPhone(s.phone); setText(s.text); }}>
             {t(s.key)}
           </button>
@@ -54,7 +54,7 @@ export default function SimulateSms() {
         <label className="block">
           <span className="text-small font-medium text-ink-muted">{t("sim_from")}</span>
           <input value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" maxLength={16}
-            className="mt-1 block min-h-11 w-56 rounded-md border border-line px-3 font-mono" />
+            className="mt-1 block min-h-11 w-56 rounded-md border border-line-strong px-3 font-mono" />
         </label>
         <label className="block">
           <span className="text-small font-medium text-ink-muted">{t("sim_text")}</span>

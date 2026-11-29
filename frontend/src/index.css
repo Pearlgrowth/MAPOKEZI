@@ -1,45 +1,59 @@
 @import "tailwindcss";
 
 /*
-  Design tokens. Every text/background pair below passes WCAG AA (4.5:1); board pairs 7-14:1.
-  Rule: status colours (ok / amber / red) mean SLA or urgency ONLY. Never use them for decoration,
-  so staff learn that colour always means "act on this".
-  Fonts are system stacks on purpose: the core must work offline, so no CDN fonts.
+  Design tokens. Two brand themes share one structure; switch with <html data-theme="slate">.
+    Jacaranda (default): deep violet of Nairobi's jacaranda trees, on cool paper.
+    Slate & Marigold: wayfinding-sign slate blue with a marigold ticket accent.
+  Every text/background pair passes WCAG AA (4.5:1); TV board pairs pass AAA (7.6-10.2:1).
+  Rule: status colours (ok / amber / red / urgent) mean SLA or urgency ONLY and are identical in
+  both themes, so staff learn that colour always means "act on this". Brand colour is never a status.
+  Fonts are bundled (Atkinson Hyperlegible + Overpass, OFL) so the core works offline: no CDN.
 */
 @theme {
-  /* Neutrals: warm paper, not cold grey */
-  --color-paper: #f6f4ef;      /* page background */
-  --color-surface: #ffffff;    /* cards, panels */
-  --color-line: #ddd8cc;       /* borders, dividers */
-  --color-ink: #1b2422;        /* body text, 14.4:1 on paper */
-  --color-ink-muted: #5a6360;  /* secondary text, 5.6:1 on paper */
+  /* Neutrals */
+  --color-paper: #f5f6f8;       /* page background */
+  --color-surface: #ffffff;     /* panels */
+  --color-sunken: #eef0f4;      /* wells, table headers, inactive keys */
+  --color-line: #dcdee5;        /* borders, dividers */
+  --color-line-strong: #b9bdc9; /* inputs, ticket perforation */
+  --color-ink: #1a1c24;         /* body text, 15.7:1 on paper */
+  --color-ink-muted: #5b5f6e;   /* secondary text, 5.9:1 on paper */
 
-  /* Brand: one deep petrol ink. Buttons, links, focus, selected slot. */
-  --color-petrol: #0e5a5f;     /* white text on it 7.9:1 */
-  --color-petrol-dark: #0a4448;/* hover/pressed */
-  --color-petrol-tint: #e2edeb;/* selected rows, subtle fills */
+  /* Brand: buttons, links, focus, selected states */
+  --color-brand: #4b3a8c;       /* white text on it 9.2:1 */
+  --color-brand-dark: #382a6e;  /* hover/pressed */
+  --color-brand-tint: #ece8f6;  /* selected rows, subtle fills; brand text on it 7.6:1 */
+  --color-on-brand-muted: #d6d0ec; /* secondary text on the rail: 6.2:1 on brand, 8.2:1 on brand-dark */
+  --color-ticket: #f2c14e;      /* the ticket stub: codes on dark, the one warm accent */
 
-  /* Status (SLA + urgency). Text colour sits on its own tint. */
+  /* Status (SLA + urgency). Text colour sits on its own tint. Same in every theme. */
   --color-ok: #1d6638;      --color-ok-tint: #e3f0e5;
-  --color-amber: #7f4d00;   --color-amber-tint: #faeed3;  /* SLA amber, CHECK */
-  --color-red: #9e1f18;     --color-red-tint: #fae1de;    /* SLA red */
+  --color-amber: #7f4d00;   --color-amber-tint: #faeed3;
+  --color-red: #9e1f18;     --color-red-tint: #fae1de;
   --color-urgent: #b3261e;  /* solid URGENT pill, white text 6.5:1 */
 
   /* Waiting-room TV board (dark, reads from across the room) */
-  --color-board: #0b2326;
-  --color-board-text: #f3efe6;
-  --color-board-code: #f4c64e;  /* ticket codes, 10.2:1 */
-  --color-board-muted: #9db4b1;
+  --color-board: #1c1638;
+  --color-board-raised: #2a2250;
+  --color-board-text: #f4f2fa;
+  --color-board-code: #f2c14e;  /* ticket codes, 10.2:1 */
+  --color-board-muted: #b5add6; /* 8.1:1 */
 
-  /* Type scale: text-title, text-section, text-body, text-small, text-code-xl (TV board) */
-  --text-title: 1.75rem;    --text-title--line-height: 2.25rem;
-  --text-section: 1.25rem;  --text-section--line-height: 1.75rem;
+  /* Type scale (1.25 ratio from 17px body) */
+  --text-display: 2.5rem;   --text-display--line-height: 1.1;
+  --text-title: 1.75rem;    --text-title--line-height: 2.2rem;
+  --text-section: 1.25rem;  --text-section--line-height: 1.7rem;
   --text-body: 1.0625rem;   --text-body--line-height: 1.6rem;
   --text-small: 0.875rem;   --text-small--line-height: 1.25rem;
   --text-code-xl: 9rem;     --text-code-xl--line-height: 1;
 
-  /* One corner radius everywhere: use rounded-md */
-  --radius-md: 6px;
+  /* Radius follows hierarchy: controls < panels < tickets */
+  --radius-md: 8px;    /* buttons, inputs, pills */
+  --radius-lg: 12px;   /* panels, dialogs */
+  --radius-xl: 16px;   /* ticket stubs */
+
+  --shadow-panel: 0 1px 0 rgb(26 28 36 / 0.04), 0 1px 3px rgb(26 28 36 / 0.06);
+  --shadow-lift: 0 12px 32px -8px rgb(26 28 36 / 0.22);
 
   --animate-shake: shake 0.3s;
   @keyframes shake {
@@ -47,14 +61,71 @@
     25% { transform: translateX(-6px); }
     75% { transform: translateX(6px); }
   }
+  /* The one orchestrated motion: a newly called ticket drops onto the board. */
+  --animate-ticket-in: ticket-in 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  @keyframes ticket-in {
+    0% { transform: translateY(-24px) scale(0.96); opacity: 0; }
+    100% { transform: none; opacity: 1; }
+  }
 
-  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "Cascadia Mono", Consolas, ui-monospace, monospace; /* ticket codes, phone numbers */
+  --font-sans: "Atkinson Hyperlegible Next Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono Variable", ui-monospace, Consolas, monospace; /* phones, timers: slashed zero helps staff */
+  --font-ticket: "Overpass Variable", "Segoe UI", system-ui, sans-serif; /* ticket codes: road-sign lettering, plain zero for the public */
+}
+
+/* Theme 2: Slate & Marigold. Only brand and board change; status colours never do. */
+:root[data-theme="slate"] {
+  --color-paper: #f3f4f2;
+  --color-sunken: #eceeeb;
+  --color-line: #d9dcd8;
+  --color-line-strong: #b5bab4;
+  --color-ink: #15191f;
+  --color-ink-muted: #596170;   /* 5.7:1 on paper */
+  --color-brand: #1f3a5f;       /* white on it 11.5:1 */
+  --color-brand-dark: #152a46;
+  --color-brand-tint: #e4eaf2;  /* brand on it 9.5:1 */
+  --color-on-brand-muted: #c9d3e1; /* 7.6:1 on brand */
+  --color-ticket: #e8a33d;
+  --color-board: #0f1e33;
+  --color-board-raised: #1a2d48;
+  --color-board-text: #f2f4f7;
+  --color-board-code: #f5b83d;  /* 9.4:1 */
+  --color-board-muted: #9fb0c8; /* 7.6:1 */
 }
 
 @layer base {
-  body { @apply bg-paper text-ink text-body font-sans antialiased; }
-  :focus-visible { outline: 3px solid var(--color-petrol); outline-offset: 2px; }
+  body { @apply bg-paper text-ink text-body font-sans antialiased; font-feature-settings: "tnum" 0; }
+  :focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; }
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -0.01em; }
+  ::selection { background: var(--color-brand-tint); }
+}
+
+/* Ticket stub: the one memorable shape. Semicircle notches cut into both long edges at the
+   perforation line, like the paper tickets patients already hold. Pure CSS masks, prints fine. */
+.ticket-stub {
+  --notch: 11px;
+  --perf: 68%;
+  -webkit-mask: radial-gradient(circle var(--notch) at 0 var(--perf), #0000 98%, #000) left / 51% 100% no-repeat,
+                radial-gradient(circle var(--notch) at 100% var(--perf), #0000 98%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle var(--notch) at 0 var(--perf), #0000 98%, #000) left / 51% 100% no-repeat,
+                radial-gradient(circle var(--notch) at 100% var(--perf), #0000 98%, #000) right / 51% 100% no-repeat;
+}
+.ticket-stub > .perforation {
+  position: absolute; left: calc(var(--notch) + 6px); right: calc(var(--notch) + 6px); top: var(--perf);
+  border-top: 2px dashed currentColor; opacity: 0.35;
+}
+
+/* Logo mark: a small landscape ticket, notched top and bottom at the tear line. */
+.ticket-mark {
+  -webkit-mask: radial-gradient(circle 3.5px at 70% 0, #0000 98%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle 3.5px at 70% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+          mask: radial-gradient(circle 3.5px at 70% 0, #0000 98%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle 3.5px at 70% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  background-image: linear-gradient(90deg, transparent calc(70% - 1px), rgb(0 0 0 / 0.25) calc(70% - 1px), rgb(0 0 0 / 0.25) calc(70% + 1px), transparent calc(70% + 1px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
 /* Receipt printer tickets (58/80 mm). Printing swaps the whole app for the .print-area copy of the

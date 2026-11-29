@@ -30,10 +30,10 @@ export default function Field({ label, value, onChange, onBlur, state = "none", 
     disabled: readOnly,
     "aria-describedby": state !== "none" ? noteId : undefined,
     "aria-invalid": needsCheck || undefined,
-    className: "min-h-11 w-full rounded-md border border-line bg-surface px-3 text-body focus:border-petrol disabled:bg-paper disabled:text-ink-muted",
+    className: "min-h-11 w-full rounded-md border border-line-strong bg-surface px-3 text-body transition-colors hover:border-ink-muted focus:border-brand focus:outline-none focus:ring-3 focus:ring-brand/20 disabled:bg-sunken disabled:text-ink-muted",
   };
   return (
-    <div className={`grid grid-cols-[9rem_1fr_13rem] items-center gap-3 rounded-md px-3 py-2 ${needsCheck ? "bg-amber-tint" : ""} ${className}`}>
+    <div className={`grid grid-cols-[9rem_1fr_13rem] items-center gap-3 rounded-md px-3 py-2 ${needsCheck ? "bg-amber-tint ring-1 ring-amber/25" : ""} ${className}`}>
       <label htmlFor={id} className="text-small font-medium text-ink-muted">{label}</label>
       {options ? (
         <select {...control} onChange={(e) => onChange(e.target.value)}>

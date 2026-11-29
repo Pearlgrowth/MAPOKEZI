@@ -8,6 +8,7 @@ import type { RequestDetail, Ticket, TicketPriority } from "../api/types";
 import Button from "../components/Button";
 import Card from "../components/Card";
 import TicketPrint from "../components/TicketPrint";
+import TicketStub from "../components/TicketStub";
 import { useToast } from "../components/Toast";
 import { useT, type Lang, type LabelKey } from "../i18n";
 import { isKePhone, normalizeKePhone } from "../phone";
@@ -18,18 +19,22 @@ const PAPER_KEY = "mapokezi.paper"; // printer setting for this PC, not patient 
 
 interface Issued { ticket: Ticket; issuedAt: Date; lang: Lang }
 
-const inputClass = "min-h-11 rounded-md border border-line bg-surface px-3";
+const inputClass = "min-h-11 rounded-md border border-line-strong bg-surface px-3 transition-colors hover:border-ink-muted focus:border-brand focus:outline-none focus:ring-3 focus:ring-brand/20";
 
 function PriorityChoice({ value, onChange, name }: { value: TicketPriority; onChange: (p: TicketPriority) => void; name: string }) {
   const { t } = useT();
   return (
     <fieldset>
       <legend className="mb-1 text-small font-medium text-ink-muted">{t("checkin_priority")}</legend>
-      <div className="flex flex-wrap gap-x-5 gap-y-1">
+      <div className="flex flex-wrap gap-2">
         {(["normal", "priority", "urgent"] as const).map((p) => (
-          <label key={p} className="flex min-h-9 items-center gap-2">
-            <input type="radio" name={name} checked={value === p} onChange={() => onChange(p)} />
-            <span className={p === "urgent" ? "font-semibold text-red" : ""}>{t(`prio_${p}`)}</span>
+          <label key={p}
+            className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-md border px-4 font-medium transition-colors has-focus-visible:ring-3 has-focus-visible:ring-brand/30 ${
+              value !== p ? "border-line-strong bg-surface hover:border-ink-muted"
+              : p === "urgent" ? "border-urgent bg-red-tint text-red"
+              : "border-brand bg-brand-tint text-brand"}`}>
+            <input type="radio" name={name} checked={value === p} onChange={() => onChange(p)} className="accent-current" />
+            <span className={p === "urgent" ? "font-semibold" : ""}>{t(`prio_${p}`)}</span>
           </label>
         ))}
       </div>
@@ -91,12 +96,12 @@ export default function CheckIn() {
   if (issued) return <IssuedTicket issued={issued} onLang={(l) => setIssued({ ...issued, lang: l })} onNext={next} />;
 
   return (
-    <div className="mx-auto max-w-3xl space-y-4">
-      <h1 className="text-title font-semibold">{t("checkin_title")}</h1>
-      <div role="tablist" className="inline-flex overflow-hidden rounded-md border border-line">
+    <div className="max-w-3xl space-y-5">
+      <h1 className="text-title font-bold">{t("checkin_title")}</h1>
+      <div role="tablist" className="inline-flex gap-1 rounded-lg bg-sunken p-1 ring-1 ring-line">
         {(["booked", "walkin"] as const).map((k) => (
           <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)}
-            className={`min-h-11 px-5 font-medium ${tab === k ? "bg-petrol text-white" : "bg-surface hover:bg-petrol-tint"}`}>
+            className={`min-h-10 rounded-md px-5 font-semibold transition-colors ${tab === k ? "bg-surface text-brand shadow-panel" : "text-ink-muted hover:text-ink"}`}>
             {t(k === "booked" ? "checkin_booked" : "checkin_walkin")}
           </button>
         ))}
@@ -131,7 +136,7 @@ function BookedForm({ busy, onCheckin }: { busy: boolean; onCheckin: (b: Request
 
       {bookings.isFetching ? <p className="text-ink-muted">{t("loading")}</p>
         : bookings.isError ? <p role="alert" className="text-red">{t("checkin_find_failed")}</p>
-        : bookings.data?.length === 0 ? <p className="rounded-md border border-dashed border-line px-4 py-3 text-ink-muted">{t("checkin_none")}</p>
+        : bookings.data?.length === 0 ? <p className="rounded-lg border border-dashed border-line-strong bg-surface/60 px-4 py-4 text-ink-muted">{t("checkin_none")}</p>
         : bookings.data?.map((b) => <BookingCard key={b.id} booking={b} busy={busy} onCheckin={onCheckin} />)}
     </div>
   );
@@ -151,9 +156,9 @@ function BookingCard({ booking, busy, onCheckin }: { booking: RequestDetail; bus
   return (
     <Card className="space-y-4" data-testid="booking-card">
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-        <span className="text-section font-semibold">{booking.parsed?.patient_name}</span>
-        <span>{clinic && t(`clinic_${clinic}` as LabelKey)}</span>
-        <span className="font-mono">{when}</span>
+        <span className="text-section font-bold">{booking.parsed?.patient_name}</span>
+        <span className="rounded-full bg-brand-tint px-2.5 py-0.5 text-small font-semibold text-brand">{clinic && t(`clinic_${clinic}` as LabelKey)}</span>
+        <span className="font-ticket font-bold tabular-nums">{when}</span>
         {booking.slot && <span className="text-small text-ink-muted">{booking.slot.doctor}</span>}
       </div>
       <div className="flex flex-col gap-1">
@@ -213,33 +218,40 @@ function IssuedTicket({ issued, onLang, onNext }: { issued: Issued; onLang: (l: 
   };
 
   return (
-    <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-[1fr_auto]">
-      <Card className="space-y-4">
-        <div className="text-small font-semibold uppercase tracking-wide text-ink-muted">{t("ticket_issued")}</div>
-        <div className="font-mono text-[5rem] leading-none font-bold text-petrol" data-testid="ticket-code">{ticket.display_code}</div>
-        <div className="space-y-1 text-section">
-          <div>{laneName(lang)}</div>
-          {ticket.position != null && <div>{t("ticket_position", { n: ticket.position })}</div>}
-          {ticket.wait_estimate_minutes != null && <div>{t("ticket_wait", { n: ticket.wait_estimate_minutes })}</div>}
-          {ticket.priority !== "normal" && <div className={ticket.priority === "urgent" ? "font-semibold text-red" : "text-petrol"}>{t(`prio_${ticket.priority}`)}</div>}
-        </div>
-        <p className="rounded-md bg-petrol-tint px-3 py-2 text-small text-petrol">{t("ticket_read_aloud")}</p>
-        <div className="flex flex-wrap gap-3 pt-2">
+    <div className="grid max-w-5xl gap-8 md:grid-cols-[1fr_auto]">
+      <div className="space-y-5">
+        <TicketStub tone="brand" size="lg" codeTestId="ticket-code" className="motion-safe:animate-ticket-in"
+          label={t("ticket_issued")}
+          code={ticket.display_code}
+          footer={
+            <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-1">
+              <span className="text-section font-semibold">{laneName(lang)}</span>
+              {ticket.priority !== "normal" && <span className={`rounded-full px-2.5 py-0.5 text-small font-bold ${ticket.priority === "urgent" ? "bg-urgent text-white" : "bg-brand-dark"}`}>{t(`prio_${ticket.priority}`)}</span>}
+            </div>
+          } />
+        {(ticket.position != null || ticket.wait_estimate_minutes != null) && (
+          <div className="flex flex-wrap gap-x-8 gap-y-1 text-section">
+            {ticket.position != null && <div>{t("ticket_position", { n: ticket.position })}</div>}
+            {ticket.wait_estimate_minutes != null && <div>{t("ticket_wait", { n: ticket.wait_estimate_minutes })}</div>}
+          </div>
+        )}
+        <p className="rounded-md border-l-4 border-brand bg-brand-tint px-4 py-2.5 text-small font-medium text-brand">{t("ticket_read_aloud")}</p>
+        <div className="flex flex-wrap gap-3">
           <Button onClick={() => window.print()}>{t("ticket_print")}</Button>
           <Button variant="secondary" onClick={onNext}>{t("ticket_next")}</Button>
         </div>
-      </Card>
+      </div>
 
       <div className="space-y-3">
         <div className="flex flex-wrap items-center gap-4 text-small">
           <label className="flex items-center gap-2">{t("ticket_paper")}
             <select value={paper} onChange={(e) => { const p = e.target.value as "58" | "80"; setPaper(p); localStorage.setItem(PAPER_KEY, p); }}
-              className="min-h-9 rounded-md border border-line bg-surface px-2">
+              className="min-h-9 rounded-md border border-line-strong bg-surface px-2">
               <option value="80">80 mm</option><option value="58">58 mm</option>
             </select>
           </label>
           <label className="flex items-center gap-2">{t("ticket_lang")}
-            <select value={issued.lang} onChange={(e) => onLang(e.target.value as Lang)} className="min-h-9 rounded-md border border-line bg-surface px-2">
+            <select value={issued.lang} onChange={(e) => onLang(e.target.value as Lang)} className="min-h-9 rounded-md border border-line-strong bg-surface px-2">
               <option value="sw">Kiswahili</option><option value="en">English</option>
             </select>
           </label>
