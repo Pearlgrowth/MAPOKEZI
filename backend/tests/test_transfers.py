@@ -105,6 +105,19 @@ def test_outbound_create_and_download(client: TestClient) -> None:
 
 # --- inbound -----------------------------------------------------------------
 
+def test_outbound_round_trips_to_inbound_same_instance(client: TestClient) -> None:
+    # The demo runs on one machine holding both facilities' keys: a package sent to PARTNER
+    # must be receivable and importable here (the bug the user hit), and re-paste is blocked.
+    rec = _tok(client, "1111")
+    tid = client.post("/api/v1/transfers", json={"facility_registry_code": "PARTNER", "patient_id": 1,
+                                                 "consent_by": "Nurse Jane"}, headers=rec).json()["id"]
+    pkg = client.get(f"/api/v1/transfers/{tid}/file", headers=rec).json()["package"]
+    inb = client.post("/api/v1/transfers/inbound", json={"package": pkg}, headers=rec)
+    assert inb.status_code == 200 and inb.json()["verified"] is True
+    assert client.post(f"/api/v1/transfers/{tid}/import", json={"patient_id": 1}, headers=rec).json()["status"] == "imported"
+    assert client.post("/api/v1/transfers/inbound", json={"package": pkg}, headers=rec).status_code == 409
+
+
 def test_inbound_verify_and_import(client: TestClient) -> None:
     rec = _tok(client, "1111")
     pkg = _inbound_package(datetime.now(UTC) + timedelta(days=3))

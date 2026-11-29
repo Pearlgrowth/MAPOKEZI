@@ -32,6 +32,11 @@ def private_keys(registry_code: str) -> dict[str, str] | None:
     return _load().get(registry_code)
 
 
+def all_keys() -> dict[str, dict[str, str]]:
+    """Every key pair this instance holds (self in production; self + demo partner in the demo)."""
+    return _load()
+
+
 def ensure_keys(registry_code: str) -> dict[str, str]:
     """Return this facility's keys, generating + persisting them on first use (demo)."""
     store = _load()

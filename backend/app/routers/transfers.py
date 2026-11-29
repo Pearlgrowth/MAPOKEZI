@@ -154,15 +154,31 @@ def inbound(
     staff: dict = Depends(require_role("reception", "admin")),
 ) -> TransferInboundOut:
     """Decrypt, verify sender signature, enforce expiry + one-time use."""
-    _self_fac, self_keys = _self_keys(db)
+    _self_fac, _ = _self_keys(db)  # ensures self keys exist + DB public keys are in sync
+    # Try each private box key this instance holds (production: just self; demo: self + the
+    # fictional partner, so a package addressed to the partner is received on one machine).
+    envelope = None
+    for keys in keystore.all_keys().values():
+        try:
+            envelope = transfer.open_package(body.package, keys["box_sk"])
+            break
+        except TransferVerifyError:
+            continue
     try:
-        envelope = transfer.open_package(body.package, self_keys["box_sk"])
+        if envelope is None:
+            raise TransferVerifyError("no key could decrypt this package")
         payload = envelope["payload"]
         sender_code, tid, expires_at = payload["sender"], payload["id"], payload["expires_at"]
     except (TransferVerifyError, KeyError, TypeError) as exc:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, f"malformed package: {exc}") from None
 
-    if db.get(Transfer, tid) is not None:  # one-time use
+    # One-time use: block a package that was already received/imported/rejected here. An existing
+    # OUTBOUND row with this id is this same machine's own send (the single-instance demo loopback) —
+    # that is allowed, and the row is reused as the received record.
+    existing = db.get(Transfer, tid)
+    if existing is not None and existing.status in (
+        TransferStatus.RECEIVED, TransferStatus.IMPORTED, TransferStatus.REJECTED
+    ):
         raise HTTPException(status.HTTP_409_CONFLICT, "package already received")
     if _aware(datetime.fromisoformat(expires_at)) < datetime.now(UTC):
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "package expired")
@@ -174,11 +190,17 @@ def inbound(
     except TransferVerifyError:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "signature verification failed") from None
 
-    t = Transfer(
-        id=tid, direction=TransferDirection.INBOUND, facility_id=sender.id,
-        status=TransferStatus.RECEIVED, expires_at=_aware(datetime.fromisoformat(expires_at)),
-    )
-    db.add(t)
+    expiry = _aware(datetime.fromisoformat(expires_at))
+    if existing is not None:  # demo loopback: reuse our own outbound row as the received record
+        existing.direction = TransferDirection.INBOUND
+        existing.facility_id = sender.id
+        existing.status = TransferStatus.RECEIVED
+        existing.patient_id = None
+        t = existing
+    else:
+        t = Transfer(id=tid, direction=TransferDirection.INBOUND, facility_id=sender.id,
+                     status=TransferStatus.RECEIVED, expires_at=expiry)
+        db.add(t)
     db.flush()
     keystore.save_package(tid, body.package)  # kept so import can read the bundle
     write_audit(db, staff_id=staff["id"], action="transfer", entity="transfer", entity_id=tid,

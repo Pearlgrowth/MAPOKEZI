@@ -8,7 +8,7 @@ and two facilities with Ed25519/X25519 key pairs (hospital transfer). Idempotent
 from __future__ import annotations
 
 import sys
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, date, datetime, time, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # repo root, so `backend` imports
@@ -58,9 +58,34 @@ def main() -> None:
             s.add(m.Facility(registry_code="PARTNER", name="Partner Hospital (demo)", is_self=False,
                              sign_public_key=partner_keys["sign_pk"], box_public_key=partner_keys["box_pk"]))
 
+        # --- A confirmed booking so the "Booked" check-in tab works out of the box.
+        # Wanjiru (patient 1, +254712345678) also has lab tests above, so one patient demos
+        # the whole arc: booking -> check-in -> queue -> results. Her drafted inbox request
+        # (slot 10) is left untouched for the inbox demo. ---
+        diab = s.scalars(select(m.Clinic).where(m.Clinic.code == "DIAB")).first()
+        already = s.scalars(select(m.BookingRequest).where(m.BookingRequest.status == m.RequestStatus.CONFIRMED)).first()
+        if diab is not None and already is None:
+            free = s.scalars(
+                select(m.Slot).where(m.Slot.clinic_id == diab.id, m.Slot.is_booked.is_(False), m.Slot.id != 10)
+                .order_by(m.Slot.start_at)
+            ).first()
+            if free is not None:
+                created = datetime.combine(date(2026, 11, 29), time(8, 0), tzinfo=UTC)
+                parsed = {
+                    "patient_name": "Wanjiru Njeri", "phone": "+254712345678", "language": "sw",
+                    "service": "DIAB", "preferred_date": None, "preferred_time_window": "morning",
+                    "is_returning_patient": True, "reason_summary": "Diabetes clinic follow-up",
+                    "urgency_hint": "none", "field_confidence": {}, "missing_fields": [],
+                }
+                s.add(m.BookingRequest(
+                    patient_id=1, channel=m.Channel.PHONE, from_phone="+254712345678", parsed_json=parsed,
+                    confidence=0.95, status=m.RequestStatus.CONFIRMED, slot_id=free.id,
+                    created_at=created, updated_at=created, confirmed_at=created + timedelta(minutes=20),
+                ))
+
         s.commit()
     engine.dispose()
-    print("stretch demo data seeded: lab tests, camp #1, facilities GN-SELF + PARTNER")
+    print("stretch demo data seeded: lab tests, camp #1, facilities, a confirmed booking")
 
 
 if __name__ == "__main__":
