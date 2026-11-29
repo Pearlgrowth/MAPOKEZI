@@ -324,7 +324,7 @@ def waiting_list(
     median, open_counters = _lane_metrics(db, lane_row.id)  # fetched once, not per ticket
     # The view only holds waiting tickets, so status is 'waiting' and counter is None;
     # build straight from the view rows — no per-ticket re-fetch.
-    return [
+    waiting = [
         TicketOut(
             id=row["id"], display_code=row["display_code"], lane=lane,
             kind=row["kind"], priority=row["priority"], status="waiting",
@@ -333,6 +333,18 @@ def waiting_list(
         )
         for row in rows
     ]
+    # Today's called/serving tickets follow, with their room: the counter screen finds the
+    # ticket it is working on here (frontend Counter.tsx filters by status + counter).
+    active = db.scalars(
+        select(QueueTicket)
+        .where(
+            QueueTicket.lane_id == lane_row.id,
+            QueueTicket.status.in_([TicketStatus.CALLED, TicketStatus.SERVING]),
+            text("date(issued_at, '+3 hours') = date('now', '+3 hours')"),
+        )
+        .order_by(QueueTicket.called_at, QueueTicket.id)
+    ).all()
+    return waiting + [_ticket_out(t, lane) for t in active]
 
 
 @router.post("/counters/{counter_id}/call-next", response_model=TicketOut | None)

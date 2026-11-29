@@ -1,0 +1,91 @@
+Id,START,STOP,PATIENT,ENCOUNTERCLASS,CODE,DESCRIPTION,REASONCODE,REASONDESCRIPTION
+56c72bfc-f95b-a94f-8a22-fb2fd1dd22c2,2025-07-12T11:24:46Z,2025-07-12T12:21:39Z,56c72bfc-f95b-a94f-a144-1a7303e5d3b4,wellness,162673000,General examination of patient (procedure),,
+56c72bfc-f95b-a94f-1cb9-dc11a6f259e2,2026-04-09T12:37:07Z,2026-04-09T13:19:05Z,56c72bfc-f95b-a94f-a144-1a7303e5d3b4,ambulatory,185349003,Encounter for check up (procedure),275978004,Screening for malignant neoplasm of colon (procedure)
+56c72bfc-f95b-a94f-2090-a4fb568b3f5a,2026-07-18T11:24:46Z,2026-07-18T12:22:14Z,56c72bfc-f95b-a94f-a144-1a7303e5d3b4,wellness,162673000,General examination of patient (procedure),,
+a46f1644-55f9-9e9e-cda9-81f2bf988a0a,2026-08-05T16:30:03Z,2026-08-05T17:14:03Z,a46f1644-55f9-9e9e-440d-9246e698386c,ambulatory,36228007,Ophthalmic examination and evaluation (procedure),,
+a46f1644-55f9-9e9e-8e3d-30d2385946e2,2026-10-11T16:12:51Z,2026-10-11T16:48:11Z,a46f1644-55f9-9e9e-440d-9246e698386c,wellness,162673000,General examination of patient (procedure),,
+a46f1644-55f9-9e9e-6763-553e38434a11,2026-10-25T16:12:51Z,2026-10-25T19:54:57Z,a46f1644-55f9-9e9e-440d-9246e698386c,ambulatory,185349003,Encounter for check up (procedure),66383009,Gingivitis (disorder)
+3b0a8273-a6e8-08a5-66fb-246cf84b3d39,2024-07-28T06:26:58Z,2024-07-28T10:16:31Z,3b0a8273-a6e8-08a5-17bd-57046e308097,ambulatory,185349003,Encounter for check up (procedure),66383009,Gingivitis (disorder)
+3b0a8273-a6e8-08a5-ec63-b8c7deb68648,2025-07-20T06:26:58Z,2025-07-20T06:41:58Z,3b0a8273-a6e8-08a5-17bd-57046e308097,wellness,410620009,Well child visit (procedure),,
+3b0a8273-a6e8-08a5-3d14-680156482125,2026-07-26T06:26:58Z,2026-07-26T07:09:09Z,3b0a8273-a6e8-08a5-17bd-57046e308097,wellness,162673000,General examination of patient (procedure),,
+e27945b6-1301-8368-6b0c-e23097b149d7,2026-02-02T06:14:47Z,2026-02-02T06:29:47Z,e27945b6-1301-8368-791e-af7e499e077f,wellness,410620009,Well child visit (procedure),,
+e27945b6-1301-8368-07c7-b0ea6514b17a,2026-02-16T06:14:47Z,2026-02-16T09:25:13Z,e27945b6-1301-8368-791e-af7e499e077f,ambulatory,185349003,Encounter for check up (procedure),103697008,Patient referral for dental care (procedure)
+e27945b6-1301-8368-d1b1-7e9e8534c39c,2026-08-21T18:14:47Z,2026-08-21T18:29:47Z,e27945b6-1301-8368-791e-af7e499e077f,ambulatory,185345009,Encounter for symptom (procedure),195662009,Acute viral pharyngitis (disorder)
+777845b9-bf5c-76cb-b9f0-0fceb39a9931,2025-05-10T19:18:23Z,2025-05-10T19:55:18Z,777845b9-bf5c-76cb-ac22-55c196a9a685,wellness,162673000,General examination of patient (procedure),,
+777845b9-bf5c-76cb-726b-b7f77374421a,2026-05-16T19:18:23Z,2026-05-16T20:11:47Z,777845b9-bf5c-76cb-ac22-55c196a9a685,wellness,162673000,General examination of patient (procedure),,
+777845b9-bf5c-76cb-03d0-d873bd7567f2,2026-05-30T19:18:23Z,2026-05-30T22:28:40Z,777845b9-bf5c-76cb-ac22-55c196a9a685,ambulatory,185349003,Encounter for check up (procedure),103697008,Patient referral for dental care (procedure)
+b0458bbc-1aba-98fb-1ad9-cf40f683ba5f,2025-08-15T01:16:01Z,2025-08-15T01:42:36Z,b0458bbc-1aba-98fb-10c7-01622ae8e61a,ambulatory,185349003,Encounter for check up (procedure),275978004,Screening for malignant neoplasm of colon (procedure)
+b0458bbc-1aba-98fb-da57-84411fa541d3,2025-12-01T22:58:59Z,2025-12-01T23:32:27Z,b0458bbc-1aba-98fb-10c7-01622ae8e61a,wellness,162673000,General examination of patient (procedure),,
+b0458bbc-1aba-98fb-25dd-ecc03c44da8f,2025-12-15T22:58:59Z,2025-12-16T02:31:41Z,b0458bbc-1aba-98fb-10c7-01622ae8e61a,ambulatory,185349003,Encounter for check up (procedure),103697008,Patient referral for dental care (procedure)
+867dd685-52f3-ac4b-3666-fbaeaee82625,2026-01-26T17:03:26Z,2026-01-26T17:45:52Z,867dd685-52f3-ac4b-990d-e3feb97c506e,outpatient,185349003,Encounter for check up (procedure),,
+867dd685-52f3-ac4b-1735-d2ae5a85dd1a,2026-09-14T17:03:26Z,2026-09-14T17:38:14Z,867dd685-52f3-ac4b-990d-e3feb97c506e,wellness,162673000,General examination of patient (procedure),,
+867dd685-52f3-ac4b-a1d9-803738fe23d9,2026-10-26T17:03:26Z,2026-10-26T17:50:25Z,867dd685-52f3-ac4b-990d-e3feb97c506e,outpatient,185349003,Encounter for check up (procedure),,
+185bac72-df51-5270-cb3b-b0b2b6f2cbfe,2025-06-10T16:32:22Z,2025-06-10T16:47:22Z,185bac72-df51-5270-a4b9-82150092bfe1,wellness,410620009,Well child visit (procedure),,
+185bac72-df51-5270-23ee-869b8c54f33e,2025-12-09T16:32:22Z,2025-12-09T16:47:22Z,185bac72-df51-5270-a4b9-82150092bfe1,wellness,410620009,Well child visit (procedure),,
+185bac72-df51-5270-ecd3-4c962edd1ac7,2026-06-09T16:32:22Z,2026-06-09T16:47:22Z,185bac72-df51-5270-a4b9-82150092bfe1,wellness,410620009,Well child visit (procedure),,
+85a09be1-8cdb-22ec-c9d5-747495371e2c,2026-09-06T19:59:20Z,2026-09-06T20:31:47Z,85a09be1-8cdb-22ec-2239-a729b51bca70,wellness,162673000,General examination of patient (procedure),,
+85a09be1-8cdb-22ec-0fc0-cd7efa683a90,2026-09-20T19:59:20Z,2026-09-21T01:51:49Z,85a09be1-8cdb-22ec-2239-a729b51bca70,ambulatory,185349003,Encounter for check up (procedure),66383009,Gingivitis (disorder)
+85a09be1-8cdb-22ec-c578-734b843dd7d7,2026-10-04T19:59:20Z,2026-10-04T20:15:00Z,85a09be1-8cdb-22ec-2239-a729b51bca70,outpatient,308335008,Patient encounter procedure (procedure),389095005,Contraception care (regime/therapy)
+40d21d8c-1b90-731e-f0fb-5fc94fe1617f,2025-11-02T05:45:32Z,2025-11-02T06:26:52Z,40d21d8c-1b90-731e-ff08-b28e2da96950,wellness,162673000,General examination of patient (procedure),,
+40d21d8c-1b90-731e-c96d-88dad51cb2b4,2025-11-16T05:45:32Z,2025-11-16T09:08:13Z,40d21d8c-1b90-731e-ff08-b28e2da96950,ambulatory,185349003,Encounter for check up (procedure),66383009,Gingivitis (disorder)
+40d21d8c-1b90-731e-c4d4-0492b9d967e2,2026-03-04T05:45:32Z,2026-03-04T06:00:32Z,40d21d8c-1b90-731e-ff08-b28e2da96950,outpatient,698314001,Consultation for treatment (procedure),389095005,Contraception care (regime/therapy)
+843db947-4ffd-6f60-ec01-eba9dc73bef6,2026-08-06T21:28:16Z,2026-08-06T22:10:34Z,843db947-4ffd-6f60-2ed0-8c1bbb286070,outpatient,185349003,Encounter for check up (procedure),,
+843db947-4ffd-6f60-49cd-ff83be2bb956,2026-08-13T21:28:16Z,2026-08-14T03:22:50Z,843db947-4ffd-6f60-2ed0-8c1bbb286070,ambulatory,185349003,Encounter for check up (procedure),66383009,Gingivitis (disorder)
+843db947-4ffd-6f60-b899-508a7cc295a6,2026-09-03T21:28:16Z,2026-09-03T22:21:09Z,843db947-4ffd-6f60-2ed0-8c1bbb286070,outpatient,185349003,Encounter for check up (procedure),,
+dbc21b51-df90-6c9a-74b7-30749fff212c,2026-01-25T01:17:03Z,2026-01-25T01:48:25Z,dbc21b51-df90-6c9a-dd09-294eb04171aa,ambulatory,185349003,Encounter for check up (procedure),275978004,Screening for malignant neoplasm of colon (procedure)
+dbc21b51-df90-6c9a-f960-da8c74d130a1,2026-04-27T00:42:59Z,2026-04-27T01:23:59Z,dbc21b51-df90-6c9a-dd09-294eb04171aa,wellness,162673000,General examination of patient (procedure),,
+dbc21b51-df90-6c9a-0edc-213f4814b53a,2026-05-11T00:42:59Z,2026-05-11T04:06:27Z,dbc21b51-df90-6c9a-dd09-294eb04171aa,ambulatory,185349003,Encounter for check up (procedure),66383009,Gingivitis (disorder)
+383d3d0a-ae73-0904-701e-122aaa105ed7,2026-08-28T15:12:19Z,2026-08-28T15:27:19Z,383d3d0a-ae73-0904-9305-7faed49d61fc,urgentcare,702927004,Urgent care clinic (environment),,
+383d3d0a-ae73-0904-4553-c9a7465bd9ae,2026-11-06T15:12:19Z,2026-11-06T15:47:50Z,383d3d0a-ae73-0904-9305-7faed49d61fc,wellness,162673000,General examination of patient (procedure),,
+383d3d0a-ae73-0904-c665-ca25e745c434,2026-11-20T15:12:19Z,2026-11-20T15:50:37Z,383d3d0a-ae73-0904-9305-7faed49d61fc,ambulatory,185349003,Encounter for check up (procedure),66383009,Gingivitis (disorder)
+bc28ad42-d284-4cc5-2867-df2053301893,2026-09-12T09:49:10Z,2026-09-12T10:26:16Z,bc28ad42-d284-4cc5-e079-e86fbc180953,outpatient,185349003,Encounter for check up (procedure),,
+bc28ad42-d284-4cc5-4f2f-e27d8194ff88,2026-09-19T09:49:10Z,2026-09-19T10:04:10Z,bc28ad42-d284-4cc5-e079-e86fbc180953,outpatient,185349003,Encounter for check up (procedure),,
+bc28ad42-d284-4cc5-62fc-217b6a284ec2,2026-09-26T09:49:10Z,2026-09-26T10:04:10Z,bc28ad42-d284-4cc5-e079-e86fbc180953,ambulatory,185345009,Encounter for symptom (procedure),195662009,Acute viral pharyngitis (disorder)
+723fc86c-78db-4cda-f70a-e6fd421eeaf9,2025-10-03T15:08:00Z,2025-10-03T15:23:00Z,723fc86c-78db-4cda-e3c6-a7ff781ef547,wellness,410620009,Well child visit (procedure),,
+723fc86c-78db-4cda-7ffd-e4b58d752658,2025-10-10T15:08:00Z,2025-10-10T15:23:00Z,723fc86c-78db-4cda-e3c6-a7ff781ef547,ambulatory,185347001,Encounter for problem (procedure),3718001,Cow's milk (substance)
+723fc86c-78db-4cda-533c-fba40d04c0ef,2026-10-09T15:08:00Z,2026-10-09T15:23:00Z,723fc86c-78db-4cda-e3c6-a7ff781ef547,wellness,410620009,Well child visit (procedure),,
+5023649c-df68-3e03-dc1d-6a2ad8d918c3,2026-03-12T11:24:39Z,2026-03-12T12:13:43Z,5023649c-df68-3e03-8b3a-a6836cc42c39,wellness,162673000,General examination of patient (procedure),,
+5023649c-df68-3e03-bc74-dc31d80c8b82,2026-03-26T11:24:39Z,2026-03-26T14:49:38Z,5023649c-df68-3e03-8b3a-a6836cc42c39,ambulatory,185349003,Encounter for check up (procedure),103697008,Patient referral for dental care (procedure)
+5023649c-df68-3e03-d496-ced520d4e130,2026-04-07T11:24:39Z,2026-04-07T11:39:39Z,5023649c-df68-3e03-8b3a-a6836cc42c39,ambulatory,390906007,Follow-up encounter (procedure),55822004,Hyperlipidemia (disorder)
+48752431-2be8-4af8-8ac0-190528f57cca,2026-02-15T16:02:30Z,2026-02-15T17:31:59Z,48752431-2be8-4af8-964b-0b1220989498,ambulatory,185345009,Encounter for symptom (procedure),307426000,Acute infective cystitis (disorder)
+48752431-2be8-4af8-5a56-a50548dde5ba,2026-09-02T16:02:30Z,2026-09-02T17:15:43Z,48752431-2be8-4af8-964b-0b1220989498,outpatient,308335008,Patient encounter procedure (procedure),389095005,Contraception care (regime/therapy)
+48752431-2be8-4af8-b6aa-8100d8021937,2026-11-04T16:02:30Z,2026-11-04T16:44:50Z,48752431-2be8-4af8-964b-0b1220989498,wellness,162673000,General examination of patient (procedure),,
+a9c3221c-0bbf-4761-370f-441efb4235b2,2026-01-14T13:03:42Z,2026-01-14T13:18:42Z,a9c3221c-0bbf-4761-7c81-ace59deb2c5e,ambulatory,185349003,Encounter for check up (procedure),403190006,Epidermal burn of skin (disorder)
+a9c3221c-0bbf-4761-c9b7-1dc0c3040658,2026-03-05T11:28:19Z,2026-03-05T12:22:38Z,a9c3221c-0bbf-4761-7c81-ace59deb2c5e,wellness,162673000,General examination of patient (procedure),,
+a9c3221c-0bbf-4761-7e63-ac256ea2ad8e,2026-03-19T11:28:19Z,2026-03-19T14:31:38Z,a9c3221c-0bbf-4761-7c81-ace59deb2c5e,ambulatory,185349003,Encounter for check up (procedure),103697008,Patient referral for dental care (procedure)
+2a56f430-d46f-53d0-7b14-795c36854269,2026-08-17T15:21:09Z,2026-08-17T16:21:09Z,2a56f430-d46f-53d0-7ce4-1c14fc3eaa1a,emergency,183452005,Emergency hospital admission (procedure),82423001,Chronic pain (finding)
+2a56f430-d46f-53d0-77ab-6dc184656ff2,2026-10-01T17:46:25Z,2026-10-01T18:30:25Z,2a56f430-d46f-53d0-7ce4-1c14fc3eaa1a,ambulatory,36228007,Ophthalmic examination and evaluation (procedure),,
+2a56f430-d46f-53d0-6547-81356c24d4c9,2026-11-22T15:21:09Z,2026-11-22T16:21:09Z,2a56f430-d46f-53d0-7ce4-1c14fc3eaa1a,emergency,50849002,Emergency room admission (procedure),196416002,Impacted molars (disorder)
+5be8161e-cfc3-295b-a046-ed863b06aa73,2026-01-07T22:25:54Z,2026-01-07T22:40:54Z,5be8161e-cfc3-295b-adf7-ece4d0a5d035,ambulatory,424441002,Prenatal initial visit (regime/therapy),72892002,Normal pregnancy (finding)
+5be8161e-cfc3-295b-5e94-b5a848642316,2026-01-25T22:25:54Z,2026-01-25T22:40:54Z,5be8161e-cfc3-295b-adf7-ece4d0a5d035,ambulatory,270427003,Patient-initiated encounter (procedure),72892002,Normal pregnancy (finding)
+5be8161e-cfc3-295b-6bd3-d12ab6b886b8,2026-02-08T22:25:54Z,2026-02-08T22:40:54Z,5be8161e-cfc3-295b-adf7-ece4d0a5d035,ambulatory,424619006,Prenatal visit (regime/therapy),72892002,Normal pregnancy (finding)
+21d38ce9-19dc-4cc9-3220-a4af8c5805fd,2026-10-04T06:10:29Z,2026-10-04T06:42:18Z,21d38ce9-19dc-4cc9-b9c3-fdf567e268b8,outpatient,185349003,Encounter for check up (procedure),,
+21d38ce9-19dc-4cc9-46e8-248b1aae4ee6,2026-10-18T06:10:29Z,2026-10-18T09:47:27Z,21d38ce9-19dc-4cc9-b9c3-fdf567e268b8,ambulatory,185349003,Encounter for check up (procedure),103697008,Patient referral for dental care (procedure)
+21d38ce9-19dc-4cc9-b8ae-c171d63147e8,2026-11-01T06:10:29Z,2026-11-01T07:08:36Z,21d38ce9-19dc-4cc9-b9c3-fdf567e268b8,outpatient,185349003,Encounter for check up (procedure),,
+ea724e3b-d4d0-cba3-f2b7-1df25ac6cce1,2025-09-27T13:40:41Z,2025-09-27T14:39:33Z,ea724e3b-d4d0-cba3-4813-5469a5b779ae,wellness,162673000,General examination of patient (procedure),,
+ea724e3b-d4d0-cba3-bc6f-1cb91026c181,2026-10-24T13:40:41Z,2026-10-24T13:55:41Z,ea724e3b-d4d0-cba3-4813-5469a5b779ae,ambulatory,424441002,Prenatal initial visit (regime/therapy),72892002,Normal pregnancy (finding)
+ea724e3b-d4d0-cba3-6bcd-184943b0a878,2026-11-21T13:40:41Z,2026-11-21T13:55:41Z,ea724e3b-d4d0-cba3-4813-5469a5b779ae,ambulatory,424619006,Prenatal visit (regime/therapy),72892002,Normal pregnancy (finding)
+808eba10-ea91-2718-2ca4-1fa29be1239a,2025-11-03T01:46:24Z,2025-11-03T05:00:01Z,808eba10-ea91-2718-a034-e56bfba4acbb,ambulatory,185349003,Encounter for check up (procedure),66383009,Gingivitis (disorder)
+808eba10-ea91-2718-9b0d-9979485aed74,2026-10-26T01:46:24Z,2026-10-26T02:45:22Z,808eba10-ea91-2718-a034-e56bfba4acbb,wellness,162673000,General examination of patient (procedure),,
+808eba10-ea91-2718-5f1e-33950f5ff3a9,2026-11-09T01:46:24Z,2026-11-09T04:37:54Z,808eba10-ea91-2718-a034-e56bfba4acbb,ambulatory,185349003,Encounter for check up (procedure),66383009,Gingivitis (disorder)
+8cc9a0a4-2cfe-6168-750d-2c4ec4c2737c,2025-04-19T17:50:04Z,2025-04-19T18:28:53Z,8cc9a0a4-2cfe-6168-4e83-d81dee208e3a,wellness,162673000,General examination of patient (procedure),,
+8cc9a0a4-2cfe-6168-2716-3cbb234eee2c,2025-05-03T17:50:04Z,2025-05-03T21:20:21Z,8cc9a0a4-2cfe-6168-4e83-d81dee208e3a,ambulatory,185349003,Encounter for check up (procedure),66383009,Gingivitis (disorder)
+8cc9a0a4-2cfe-6168-58ee-3e33318be8cd,2026-04-25T17:50:04Z,2026-04-25T18:28:03Z,8cc9a0a4-2cfe-6168-4e83-d81dee208e3a,wellness,162673000,General examination of patient (procedure),,
+023d1fdc-faa0-dd49-2ed5-64c031ee5cbf,2026-09-25T14:21:09Z,2026-09-25T15:09:44Z,023d1fdc-faa0-dd49-bb75-95de866a3c67,wellness,162673000,General examination of patient (procedure),,
+023d1fdc-faa0-dd49-d04b-3442493263b5,2026-10-09T14:21:09Z,2026-10-09T17:17:09Z,023d1fdc-faa0-dd49-bb75-95de866a3c67,ambulatory,185349003,Encounter for check up (procedure),103697008,Patient referral for dental care (procedure)
+023d1fdc-faa0-dd49-02e3-8e0296827480,2026-10-16T14:21:09Z,2026-10-16T14:36:09Z,023d1fdc-faa0-dd49-bb75-95de866a3c67,ambulatory,390906007,Follow-up encounter (procedure),55822004,Hyperlipidemia (disorder)
+dd1b90e8-cd5d-474e-904c-340e6988f994,2026-06-01T11:54:21Z,2026-06-01T12:37:43Z,dd1b90e8-cd5d-474e-d66a-e7b4f89f8977,wellness,162673000,General examination of patient (procedure),,
+dd1b90e8-cd5d-474e-2a0b-b16241bde7a6,2026-06-08T11:54:21Z,2026-06-08T12:09:21Z,dd1b90e8-cd5d-474e-d66a-e7b4f89f8977,outpatient,185349003,Encounter for check up (procedure),,
+dd1b90e8-cd5d-474e-ef2f-d05a538fb33d,2026-08-10T11:54:21Z,2026-08-10T12:49:56Z,dd1b90e8-cd5d-474e-d66a-e7b4f89f8977,outpatient,185349003,Encounter for check up (procedure),,
+43dbb5e5-26a4-168d-8338-c30b433e6ae8,2026-10-03T14:21:00Z,2026-10-03T14:54:13Z,43dbb5e5-26a4-168d-69b3-b0775bc0048e,outpatient,185349003,Encounter for check up (procedure),,
+43dbb5e5-26a4-168d-a942-39cb70e7615d,2026-11-07T14:21:00Z,2026-11-07T15:16:51Z,43dbb5e5-26a4-168d-69b3-b0775bc0048e,outpatient,185349003,Encounter for check up (procedure),,
+43dbb5e5-26a4-168d-6fb7-3d1fa0780265,2026-11-21T14:21:00Z,2026-11-21T14:36:00Z,43dbb5e5-26a4-168d-69b3-b0775bc0048e,ambulatory,185349003,Encounter for check up (procedure),66383009,Gingivitis (disorder)
+0d32465b-60be-ea03-47f6-f2e612321cdd,2022-06-23T20:18:14Z,2022-06-23T23:39:31Z,0d32465b-60be-ea03-7f52-6cdd2d4769c0,ambulatory,185349003,Encounter for check up (procedure),103697008,Patient referral for dental care (procedure)
+0d32465b-60be-ea03-b63b-99db4a300491,2025-06-12T20:18:14Z,2025-06-12T21:16:37Z,0d32465b-60be-ea03-7f52-6cdd2d4769c0,wellness,162673000,General examination of patient (procedure),,
+0d32465b-60be-ea03-f96c-df85658ca549,2025-06-26T20:18:14Z,2025-06-26T23:13:46Z,0d32465b-60be-ea03-7f52-6cdd2d4769c0,ambulatory,185349003,Encounter for check up (procedure),66383009,Gingivitis (disorder)
+93389bb2-7868-761f-c631-eb8b542f344e,2026-08-10T18:52:52Z,2026-08-12T21:08:02Z,93389bb2-7868-761f-51cd-169e6e52a78f,inpatient,397821002,Patient transfer to intensive care unit (procedure),399261000,History of coronary artery bypass grafting (situation)
+93389bb2-7868-761f-c5ef-7325b5791715,2026-08-12T20:53:02Z,2026-08-13T20:53:02Z,93389bb2-7868-761f-51cd-169e6e52a78f,inpatient,305342007,Admission to ward (procedure),399261000,History of coronary artery bypass grafting (situation)
+93389bb2-7868-761f-2bad-f616d07752d0,2026-09-18T00:56:25Z,2026-09-18T01:40:25Z,93389bb2-7868-761f-51cd-169e6e52a78f,ambulatory,36228007,Ophthalmic examination and evaluation (procedure),,
+d7505dab-cdcb-921e-6025-cb8db8a94c2a,2026-03-05T06:42:55Z,2026-03-05T12:16:00Z,d7505dab-cdcb-921e-2531-ecc435dfe435,ambulatory,185349003,Encounter for check up (procedure),66383009,Gingivitis (disorder)
+d7505dab-cdcb-921e-0afd-b06d0c6bba13,2026-07-31T06:42:55Z,2026-07-31T07:42:55Z,d7505dab-cdcb-921e-2531-ecc435dfe435,emergency,50849002,Emergency room admission (procedure),22298006,Myocardial infarction (disorder)
+d7505dab-cdcb-921e-b9dc-d166b81ecc60,2026-07-31T07:12:07Z,2026-08-01T07:12:07Z,d7505dab-cdcb-921e-2531-ecc435dfe435,inpatient,32485007,Hospital admission (procedure),401303003,Acute ST segment elevation myocardial infarction (disorder)

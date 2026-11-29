@@ -13,6 +13,8 @@ case "$(printf '%s' "${DEMO_MODE:-false}" | tr '[:upper:]' '[:lower:]')" in
     if [ ! -f "$SEED_MARKER" ]; then
       echo "DEMO_MODE=true: seeding fictional demo data (first start only)"
       python database/seed/generate_fixtures.py --seed 42
+      python database/seed/seed_stretch.py
+      python database/seed/import_synthea.py
       touch "$SEED_MARKER"
     fi
     ;;
