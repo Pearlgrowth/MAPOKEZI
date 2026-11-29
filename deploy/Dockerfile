@@ -2,7 +2,7 @@
 FROM node:20-alpine AS web
 WORKDIR /app/frontend
 COPY frontend/package*.json ./
-RUN npm install
+RUN npm ci
 COPY frontend/ ./
 RUN npm run build
 
@@ -14,6 +14,6 @@ COPY backend/ backend/
 COPY config/ config/
 COPY database/ database/
 COPY --from=web /app/frontend/dist frontend/dist
+VOLUME ["/data"]
 EXPOSE 8000
-# TODO(evans): init_db + seed only when DEMO_MODE=true; persist DB on a volume.
-CMD ["sh", "-c", "python -m backend.app.init_db && uvicorn backend.app.main:app --host 0.0.0.0 --port 8000"]
+CMD ["python", "-m", "backend.app.startup"]
