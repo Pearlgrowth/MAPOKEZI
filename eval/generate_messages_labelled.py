@@ -327,6 +327,23 @@ def main() -> None:
     records = build_records()
     if len(records) != 150 or len({" ".join(row["text"].split()).casefold() for row in records}) != 150:
         raise SystemExit("Dataset construction failed: expected 150 unique records and messages")
+    if OUT.exists():
+        existing = [json.loads(line) for line in OUT.read_text(encoding="utf-8").splitlines() if line.strip()]
+        reviewed = {}
+        for row in existing:
+            review = row.get("review", {})
+            if (review.get("status") == "reviewed" and isinstance(review.get("reviewer"), str)
+                    and review["reviewer"].strip() and isinstance(review.get("reviewed_at"), str)):
+                try:
+                    from datetime import datetime
+                    datetime.fromisoformat(review["reviewed_at"].replace("Z", "+00:00"))
+                except ValueError:
+                    continue
+                reviewed[row["id"]] = row
+        generated_by_id = {row["id"]: row for row in records}
+        if any(record_id not in generated_by_id for record_id in reviewed):
+            raise SystemExit("Refusing to regenerate: reviewed labels exist outside generated record IDs")
+        records = [reviewed.get(row["id"], row) for row in records]
     OUT.write_text("".join(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n" for row in records),
                     encoding="utf-8")
     print(f"Wrote {len(records)} pending-review synthetic messages to {OUT}")

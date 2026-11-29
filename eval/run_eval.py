@@ -10,6 +10,7 @@ import hashlib
 import json
 import math
 import re
+import subprocess
 import sys
 from collections import Counter
 from dataclasses import dataclass
@@ -205,8 +206,8 @@ def normalize_prediction(prediction: Any) -> dict[str, Any]:
     phone = values["phone"]
     if isinstance(phone, str):
         try:
-            from backend.app.phone import to_e164
-            normalized_phone = to_e164(phone)
+            from backend.app.phone import try_normalise_phone
+            normalized_phone = try_normalise_phone(phone)
             if normalized_phone is not None and PHONE_RE.fullmatch(normalized_phone):
                 values["phone"] = normalized_phone
         except (ImportError, NotImplementedError, ValueError):
@@ -412,7 +413,7 @@ def score_message_set(records: Sequence[Mapping[str, Any]],
 
     scan_fn, combine_fn = _danger_functions(scan_fn, combine_fn)
     matrix = {gold: {predicted: 0 for predicted in DANGERS} for gold in DANGERS}
-    safety_predictions: list[str] = []
+    safety_predictions: list[str | None] = []
     safety_errors: list[str | None] = []
     for i, record in enumerate(records):
         try:
@@ -430,10 +431,12 @@ def score_message_set(records: Sequence[Mapping[str, Any]],
             safety_predictions.append(final_level)
             safety_errors.append(None)
         except Exception as exc:
-            # A broken safety stage is scored as normal, preserving unsafe-normal errors.
-            safety_predictions.append("normal")
+            # Missing safety output is not a normal prediction and is excluded
+            # from accuracy denominators; the failure remains visible.
+            safety_predictions.append(None)
             safety_errors.append(f"danger_exception:{type(exc).__name__}")
-        matrix[record["expected"]["danger"]][safety_predictions[-1]] += 1
+        if safety_predictions[-1] is not None:
+            matrix[record["expected"]["danger"]][safety_predictions[-1]] += 1
 
     urgent_total = sum(matrix["urgent"].values())
     escalation_total = sum(matrix["urgent"].values()) + sum(matrix["check"].values())
@@ -444,15 +447,18 @@ def score_message_set(records: Sequence[Mapping[str, Any]],
     false_urgent = matrix["normal"]["urgent"]
     false_escalation = matrix["normal"]["urgent"] + matrix["normal"]["check"]
     negated_indices = [i for i, record in enumerate(records) if "negated_danger" in _slices(record)]
-    negated_retained = sum(safety_predictions[i] == "check" for i in negated_indices)
+    valid_safety = len(records) - sum(error is not None for error in safety_errors)
+    valid_negated = [i for i in negated_indices if safety_predictions[i] is not None]
+    negated_retained = sum(safety_predictions[i] == "check" for i in valid_negated)
     return {
         "record_count": len(records),
         "parser_unavailable_count": sum(error == "parser_unavailable" for error in errors),
         "parser_exception_count": sum(error is not None and error != "parser_unavailable" for error in errors),
         "danger_exception_count": sum(error is not None for error in safety_errors),
+        "safety_coverage": _ratio(valid_safety, len(records)),
         "field_metrics": fields,
         "whole_record_exact_match": _ratio(exact_count, len(records)),
-        "safety_exact_match": _ratio(sum(matrix[g][g] for g in DANGERS), len(records)),
+        "safety_exact_match": _ratio(sum(matrix[g][g] for g in DANGERS), valid_safety),
         "safety_confusion_matrix": matrix,
         "safety_metrics": {
             "urgent_recall": _ratio(urgent_recall, urgent_total),
@@ -460,7 +466,7 @@ def score_message_set(records: Sequence[Mapping[str, Any]],
             "unsafe_normal_rate": _ratio(unsafe_normal, escalation_total),
             "false_urgent_rate": _ratio(false_urgent, normal_total),
             "false_escalation_rate": _ratio(false_escalation, normal_total),
-            "negated_danger_retention": _ratio(negated_retained, len(negated_indices)),
+            "negated_danger_retention": _ratio(negated_retained, len(valid_negated)),
             "negated_danger_cases": len(negated_indices),
         },
         "normalized_predictions": normalized_preds,
@@ -598,7 +604,7 @@ def render_message_report(result: Mapping[str, Any], parser_name: str,
               "| Gold \\ predicted | normal | check | urgent |", "|---|---:|---:|---:|"]
     for gold in DANGERS:
         parts.append(f"| {gold} | " + " | ".join(str(result["safety_confusion_matrix"][gold][p]) for p in DANGERS) + " |")
-    parts += ["", f"Danger-stage exceptions: **{result['danger_exception_count']} / {result['record_count']}**; failed safety stages are represented as normal in the matrix so unsafe-normal cases remain visible.",
+    parts += ["", f"Safety coverage: **{result['safety_coverage']['numerator']} / {result['safety_coverage']['denominator']}**; danger-stage exceptions: **{result['danger_exception_count']}**. Failed safety stages are excluded from the confusion matrix and safety accuracy denominators, and are never counted as normal.",
               "", "## Limitations", "",
               "Fictional, team-authored examples are a small development sample. Rates and Wilson intervals describe only this sample; they do not establish clinical safety, real-world accuracy, fairness, time saved, or hospital impact.",
               "Reason summaries need semantic human review. Gold language labels are richer than the current runtime enum for Sheng. A `check` or `urgent` result routes a message for staff inspection; it is not a diagnosis or triage recommendation.", ""]
@@ -658,6 +664,27 @@ def render_replay_report(result: Mapping[str, Any]) -> str:
     return "\n".join(parts)
 
 
+def _run_provenance(dataset: Path, parser_name: str) -> dict[str, Any]:
+    model_id = "deterministic-regex-baseline"
+    prompt_hash = hashlib.sha256(b"regex-baseline-v1").hexdigest()
+    if parser_name == "claude":
+        try:
+            from backend.app.config import get_settings
+            from backend.app.services.parser import prompt_sha256
+            model_id = get_settings().anthropic_model
+            prompt_hash = prompt_sha256()
+        except Exception:
+            model_id = "unavailable"
+    try:
+        commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, check=True,
+                                capture_output=True, text=True, timeout=2).stdout.strip()
+    except Exception:
+        commit = None
+    return {"dataset_sha256": hashlib.sha256(dataset.read_bytes()).hexdigest(),
+            "model_id": model_id, "prompt_sha256": prompt_hash,
+            "code_commit": commit, "utc_run_timestamp": datetime.now(timezone.utc).isoformat()}
+
+
 def export_errors(path: str | Path, records: Sequence[Mapping[str, Any]],
                   score: Mapping[str, Any], predictions: Sequence[Mapping[str, Any] | None]) -> None:
     with Path(path).open("w", encoding="utf-8") as handle:
@@ -707,6 +734,19 @@ def _holdout_lock(path: Path, dataset_hash: str, allow_rerun: bool) -> bool:
     return rerun
 
 
+def _holdout_rerun_state(path: Path, dataset_hash: str, allow_rerun: bool) -> bool:
+    """Validate lock state without consuming the first run."""
+    lock_path = path.parent / ".holdout_run.lock"
+    if not lock_path.exists():
+        return False
+    previous = json.loads(lock_path.read_text(encoding="utf-8"))
+    if previous.get("dataset_sha256") != dataset_hash:
+        raise ValueError("Holdout content changed after its first run; refusing to score a modified holdout.")
+    if not allow_rerun:
+        raise ValueError("Holdout was already scored; pass --allow-holdout-rerun to mark an explicit rerun.")
+    return True
+
+
 def main(argv: Sequence[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--set", choices=SETS, required=True)
@@ -743,26 +783,37 @@ def main(argv: Sequence[str] | None = None) -> None:
             raise SystemExit(f"Official report blocked: {len(pending)} labels are pending human review. "
                              "Use --allow-unreviewed for a watermarked development report.")
         rerun = False
+        holdout_hash = hashlib.sha256(path.read_bytes()).hexdigest() if args.set == "holdout" else None
         if args.set == "holdout":
-            dataset_hash = hashlib.sha256(path.read_bytes()).hexdigest()
-            rerun = _holdout_lock(path, dataset_hash, args.allow_holdout_rerun)
+            rerun = _holdout_rerun_state(path, holdout_hash, args.allow_holdout_rerun)
         parser_names = ("regex", "claude") if args.parser == "both" else (args.parser,)
         reports: list[str] = []
         for parser_name in parser_names:
             run = run_single_parser(records, parser_name)
+            if args.set == "holdout" and any(error is not None for error in run.errors):
+                raise SystemExit(f"Holdout run blocked: {parser_name} parser had errors; no holdout lock was written.")
             result = score_message_set(records, run.predictions, run.errors)
+            if result["danger_exception_count"] and not pending:
+                raise SystemExit(f"Official run blocked: safety stage failed on {result['danger_exception_count']} records.")
             error_path = out.parent / f"{args.set}_{parser_name}_errors.jsonl"
             export_errors(error_path, records, result, run.predictions)
-            reports.append(render_message_report(
+            message_report = render_message_report(
                 result, parser_name, development_watermark=bool(pending),
                 set_name=args.set, rerun=rerun,
-            ))
+            )
+            provenance = _run_provenance(path, parser_name)
+            message_report += "\n## Run provenance\n\n" + "\n".join(
+                f"- {key}: `{value if value is not None else 'unavailable'}`"
+                for key, value in provenance.items()) + "\n"
+            reports.append(message_report)
         report = "\n\n---\n\n".join(reports)
     if args.append and out.exists():
         out.write_text(out.read_text(encoding="utf-8").rstrip() + "\n\n---\n\n" + report,
                        encoding="utf-8")
     else:
         out.write_text(report, encoding="utf-8")
+    if args.set == "holdout" and holdout_hash is not None:
+        _holdout_lock(SETS["holdout"], holdout_hash, args.allow_holdout_rerun)
     print(f"Wrote evaluation report: {out}")
 
 

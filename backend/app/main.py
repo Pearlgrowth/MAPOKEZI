@@ -33,5 +33,11 @@ app.add_api_websocket_route("/ws/queue", queue_socket)
 # Single-machine deploy: serve the built frontend if present (npm --prefix frontend run build).
 _dist: Path = ROOT / "frontend" / "dist"
 if _dist.exists():
-    # TODO(evans): SPA fallback so /display etc. load index.html on refresh.
-    app.mount("/", StaticFiles(directory=_dist, html=True), name="frontend")
+    class SPAStaticFiles(StaticFiles):
+        async def get_response(self, path: str, scope):
+            response = await super().get_response(path, scope)
+            if response.status_code == 404:
+                return await super().get_response("index.html", scope)
+            return response
+
+    app.mount("/", SPAStaticFiles(directory=_dist, html=True), name="frontend")

@@ -1,11 +1,18 @@
-import { useQuery } from "@tanstack/react-query";
+import { useEffect } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../api/client";
 import NowServing from "../components/NowServing";
+import { connectQueue } from "../api/ws";
 
 // Full-screen waiting-room TV. Ticket codes ONLY.
 // TODO(pearl): live updates via api/ws.ts instead of polling; chime + spoken announcement.
 export default function DisplayBoard() {
+  const client = useQueryClient();
   const { data } = useQuery({ queryKey: ["display"], queryFn: api.display, refetchInterval: 3000 });
+  useEffect(() => {
+    const close = connectQueue(() => { void client.invalidateQueries({ queryKey: ["display"] }); });
+    return close;
+  }, [client]);
   return (
     <div className="flex min-h-screen flex-col gap-8 bg-slate-900 p-10 text-white">
       <div className="grid gap-6 md:grid-cols-2">

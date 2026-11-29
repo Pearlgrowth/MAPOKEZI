@@ -1,0 +1,14 @@
+[project]
+name = "mapokezi"
+version = "0.1.0"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["backend/tests", "database/seed", "eval"]
+addopts = "-q"
+
+[tool.pyright]
+include = ["backend"]
+pythonVersion = "3.11"
+typeCheckingMode = "standard"

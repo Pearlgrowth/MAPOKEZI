@@ -1,5 +1,6 @@
 """Settings from .env and hospital rules from config/*.yaml."""
 from functools import lru_cache
+from datetime import date
 from pathlib import Path
 
 import yaml
@@ -19,12 +20,14 @@ class Settings(BaseSettings):
     at_username: str = "sandbox"
     at_api_key: str = ""
     at_sender_id: str = ""
-    sms_enabled: bool = True
+    sms_enabled: bool = False
 
     demo_mode: bool = True
     database_url: str = "sqlite:///./mapokezi.db"
     secret_key: str = "change-me"
     timezone: str = "Africa/Nairobi"
+    demo_date: date = date(2026, 12, 1)
+    demo_time: str = "08:20"
     allowed_origins: str = "http://localhost:5173"
 
     @property

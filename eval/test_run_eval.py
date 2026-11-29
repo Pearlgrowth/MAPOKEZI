@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 from datetime import date
 
 import pytest
@@ -230,3 +231,30 @@ def test_committed_replay_counts_and_notice():
     assert "Not an observed outcome at Guru Nanak Hospital" in scored["simulation_notice"]
     assert scored["request_outcomes"]["mapokezi"]["unresolved_at_cutoff"]["denominator"] == 200
     assert "FCFS" in run_eval.render_replay_report(scored)
+
+
+def test_safety_exceptions_are_not_counted_as_normal():
+    records = [_record("m1", "broken scan", "normal"), _record("m2", "danger", "urgent")]
+    result = run_eval.score_message_set(
+        records, [None, None], ["parser_unavailable", "parser_unavailable"],
+        scan_fn=lambda _text: (_ for _ in ()).throw(RuntimeError("offline")),
+        combine_fn=lambda rule, _hint: rule,
+    )
+    assert result["danger_exception_count"] == 2
+    assert result["safety_coverage"]["numerator"] == 0
+    assert result["safety_predictions"] == [None, None]
+    assert sum(sum(row.values()) for row in result["safety_confusion_matrix"].values()) == 0
+    assert result["safety_metrics"]["urgent_recall"]["denominator"] == 0
+
+
+def test_parser_failure_does_not_create_holdout_lock(tmp_path, monkeypatch):
+    holdout = tmp_path / "fixture.jsonl"
+    holdout.write_text("".join(json.dumps({"id": f"x{i}"}) + "\n" for i in range(30)))
+    monkeypatch.setitem(run_eval.SETS, "holdout", holdout)
+    monkeypatch.setattr(run_eval, "validate_messages", lambda *args, **kwargs: {})
+    monkeypatch.setattr(run_eval, "_review_is_complete", lambda _review: True)
+    monkeypatch.setattr(run_eval, "run_single_parser", lambda records, parser_name: run_eval.ParserRun(
+        [None] * len(records), ["parser_unavailable"] * len(records), len(records), 0))
+    with pytest.raises(SystemExit, match="no holdout lock was written"):
+        run_eval.main(["--set", "holdout", "--parser", "regex", "--out", str(tmp_path / "out.md")])
+    assert not (tmp_path / ".holdout_run.lock").exists()

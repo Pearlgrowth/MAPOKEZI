@@ -2,7 +2,7 @@
 en: ["chest pain", "cant breathe", "can not breathe", "difficulty breathing",
      "heavy bleeding", "bleeding", "unconscious", "fainted", "seizure", "convulsion",
      "severe pain"]
-sw: ["maumivu ya kifua", "siwezi kupumua", "kupumua kwa shida", "kutokwa na damu",
+sw: ["maumivu ya kifua", "siwezi kupumua", "kupumua kwa shida", "kutokwa na damu", "damu",
      "damu nyingi", "amezimia", "amezirai", "degedege", "maumivu makali"]
 negations: ["no", "not", "never", "hakuna", "sina", "bila", "hana", "si"]
 negation_window_words: 3

@@ -1,19 +1,38 @@
-# Secrets and local env
+# Secrets - never commit
 .env
+.env.*
+!.env.example
 *.pem
-keys/
+*.key
+config/keys/
+secrets/
+
+# Databases and backups - contain patient data even in demo
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+backups/
 
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
 venv/
 .venv/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
 
 # Node / frontend
 node_modules/
-frontend/dist/
+dist/
 build/
+*.tsbuildinfo
 
 # Data (never commit real data; the demo DB is regenerated from the seed)
 *.db
@@ -21,10 +40,17 @@ build/
 backups/
 eval/messages_holdout.jsonl
 eval/.holdout_run.lock
+.vite/
+playwright-report/
+test-results/
 
 # Editors / OS
 .vscode/
 .idea/
 .DS_Store
-Thumbs.db
 .dart_tool/
+
+# Claude Code personal settings
+.claude/settings.local.json
+Thumbs.db
+keys/

@@ -22,6 +22,14 @@ Read README sections 6, 12, 13 and 20 before changing code. Keep changes small.
 - Prefer the standard library and existing code over new dependencies.
 - Branch per task (db/, data/, feat/, deploy/, api/, ui/). PR to main. Evans merges.
 
+## Database (Solomon)
+- `database/schema.sql` is the source of truth; `backend/app/models.py` mirrors it.
+  Change both in the same PR; `backend/tests/test_database.py` fails if they drift.
+- Build the DB with `python -m backend.app.init_db` (never `Base.metadata.create_all`).
+- Timestamps: aware UTC datetimes. "Today" is the Nairobi day: `date(ts, '+3 hours')`.
+- Normalise phones with `backend.app.phone.normalise_phone` before writing.
+- `audit_log` is insert-only. `slot.is_booked` is set by DB triggers: read it, don't write it.
+
 ## Scaffold state
 - This repo starts as a thin skeleton. Look for `TODO(<owner>)` markers; each maps to a
   GitHub issue. Owners: solomon (db), abdi (data/eval), evans (engines/deploy),
