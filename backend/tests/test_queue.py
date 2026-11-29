@@ -187,6 +187,20 @@ def test_waiting_list_positions(client: TestClient, rec: dict) -> None:
     assert [r["position"] for r in rows] == [1, 2]
 
 
+def test_lane_list_includes_the_counters_current_ticket(client: TestClient, rec: dict, cnt: dict) -> None:
+    client.post("/api/v1/queue/checkin", json={"lane": "DIAB", "walk_in_name": "A"}, headers=rec)
+    client.post("/api/v1/queue/checkin", json={"lane": "DIAB", "walk_in_name": "B"}, headers=rec)
+    called = client.post("/api/v1/queue/counters/1/call-next", headers=cnt).json()
+    rows = client.get("/api/v1/queue/DIAB", headers=cnt).json()
+    waiting = [r for r in rows if r["status"] == "waiting"]
+    current = [r for r in rows if r["status"] in ("called", "serving")]
+    assert [r["position"] for r in waiting] == [1]
+    assert [(r["id"], r["counter"]) for r in current] == [(called["id"], "Room 3")]
+    client.post(f"/api/v1/queue/tickets/{called['id']}/start", headers=cnt)
+    rows = client.get("/api/v1/queue/DIAB", headers=cnt).json()
+    assert any(r["id"] == called["id"] and r["status"] == "serving" for r in rows)
+
+
 def test_display_is_codes_only(client: TestClient, rec: dict, cnt: dict) -> None:
     client.post("/api/v1/queue/checkin", json={"lane": "DIAB", "booking_request_id": 1}, headers=rec)
     client.post("/api/v1/queue/counters/1/call-next", headers=cnt)
