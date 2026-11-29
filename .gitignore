@@ -28,3 +28,6 @@ eval/.holdout_run.lock
 .DS_Store
 Thumbs.db
 .dart_tool/
+
+# Demo seed marker (run_offline.sh)
+.demo-seeded

@@ -1,16 +1,30 @@
-# Owner: Evans. Run from repo root: docker compose -f deploy/docker-compose.yml up --build
+# Owner: Evans. Run from the repo root:
+#   cp .env.example .env    # fill in keys; never commit .env
+#   docker compose -f deploy/docker-compose.yml up --build
+# Then open http://<this-pc-ip>:8000 from any PC on the hospital network,
+# and http://<this-pc-ip>:8000/display on the waiting-room TV.
 services:
   mapokezi:
     build:
       context: ..
       dockerfile: deploy/Dockerfile
+    image: mapokezi:latest
+    restart: unless-stopped
     ports:
       - "8000:8000"
     env_file:
       - ../.env
     environment:
       DATABASE_URL: sqlite:////data/mapokezi.db
+      DATA_DIR: /data
     volumes:
-      - mapokezi-data:/data
+      - mapokezi-data:/data          # the database survives restarts and rebuilds
+    read_only: true                  # only /data and /tmp are writable
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
 volumes:
   mapokezi-data:

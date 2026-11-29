@@ -1,8 +1,38 @@
-# config/danger_words.yaml (starter list, the hospital extends it)
-en: ["chest pain", "cant breathe", "can not breathe", "difficulty breathing",
-     "heavy bleeding", "bleeding", "unconscious", "fainted", "seizure", "convulsion",
-     "severe pain"]
-sw: ["maumivu ya kifua", "siwezi kupumua", "kupumua kwa shida", "kutokwa na damu",
-     "damu nyingi", "amezimia", "amezirai", "degedege", "maumivu makali"]
-negations: ["no", "not", "never", "hakuna", "sina", "bila", "hana", "si"]
+# config/danger_words.yaml - the hospital extends these lists. Owner: Evans. README 14.5.
+# A SAFETY NET for staff, not a medical classifier. Matching is on whole words/phrases
+# after normalisation (lower-case, punctuation removed, repeated letters collapsed),
+# so write phrases plainly: "cant breathe" also matches "can't breathe!!!" and "cant breatheee".
+#
+# Levels: urgent (red, call now) > check (amber, staff look) > normal.
+# Downgrade rules below can only turn URGENT into CHECK. Nothing here ever drops a
+# matched phrase to normal: a missed emergency is worse than an extra check.
+
+en: ["chest pain", "cant breathe", "can not breathe", "cannot breathe", "difficulty breathing",
+     "breathing difficulty", "breathing is difficult", "breathing is getting difficult",
+     "heavy bleeding", "bleeding heavily", "bleeding", "unconscious", "fainted", "passed out",
+     "seizure", "convulsion", "convulsions", "fitting", "severe pain", "not breathing"]
+sw: ["maumivu ya kifua", "siwezi kupumua", "kupumua kwa shida", "napumua kwa shida",
+     "shida ya kupumua", "kutokwa na damu", "damu nyingi", "damu inatoka", "amezimia",
+     "amezirai", "amepoteza fahamu", "hana fahamu", "degedege", "maumivu makali"]
+# Sheng / mixed phrasing seen at the front desk
+sheng: ["siwezi breathe", "blood inatoka", "niko na chest pain"]
+
+# Phrases that describe something that already happened (Kiswahili past tense).
+# They always raise CHECK, never URGENT.
+check_only: ["alizimia", "alizirai", "alipoteza fahamu"]
+
+# Negation within N words BEFORE the phrase -> CHECK ("no bleeding", "sina maumivu ya kifua").
+negations: ["no", "not", "never", "none", "without", "dont", "doesnt", "didnt", "isnt",
+            "hakuna", "sina", "bila", "hana", "si", "sijawa", "hakuwa"]
 negation_window_words: 3
+
+# The phrase is only being mentioned (a form, a leaflet, "the word ...") -> CHECK.
+# Looked for within N words BEFORE the phrase; a "?" right after the phrase counts too.
+mention_markers: ["word", "phrase", "mentions", "mention", "example", "leaflet", "note",
+                  "form", "fomu", "neno", "imeandikwa", "says"]
+mention_window_words: 4
+
+# Something that happened in the past, near the phrase (before or after) -> CHECK.
+past_markers: ["last week", "yesterday", "last month", "last year", "jana", "wiki iliyopita",
+               "mwezi uliopita", "ilikuwa", "iliyopita"]
+past_window_words: 5
