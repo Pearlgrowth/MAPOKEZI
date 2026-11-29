@@ -1,9 +1,9 @@
 // Seva Desk brand mark: a reception figure in the two brand colours (teal tile, gold figure).
 // Used in the header, on the login screen and on the TV board. `tone="light"` is for dark backgrounds.
-export default function Logo({ size = 36, wordmark = true, tone = "dark" }: { size?: number; wordmark?: boolean; tone?: "dark" | "light" }) {
+export default function Logo({ size = 36, wordmark = true, tone = "dark", className = "" }: { size?: number; wordmark?: boolean; tone?: "dark" | "light"; className?: string }) {
   const light = tone === "light";
   return (
-    <span className="inline-flex items-center gap-2.5">
+    <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <svg width={size} height={size} viewBox="0 0 40 40" role="img" aria-label="Seva Desk" className="shrink-0">
         <rect width="40" height="40" rx="10" fill="var(--color-petrol)" />
         {light && <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="9.25" fill="none" stroke="rgb(255 255 255 / 0.18)" strokeWidth="1.5" />}
