@@ -56,8 +56,8 @@ export default function DisplayBoard() {
     <div className="flex min-h-screen flex-col bg-board text-board-text">
       <header className="flex flex-col gap-3 border-b border-white/10 bg-black/15 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6 lg:gap-8 lg:px-12 lg:py-5">
         <div className="flex items-center gap-3 lg:gap-5">
-          <Logo size={42} wordmark={false} tone="light" className="lg:hidden" />
-          <Logo size={60} wordmark={false} tone="light" className="hidden lg:inline-flex" />
+          <span className="lg:hidden"><Logo size={42} wordmark={false} tone="light" /></span>
+          <span className="hidden lg:inline-flex"><Logo size={60} wordmark={false} tone="light" /></span>
           <div className="min-w-0">
             <div className="text-base leading-tight font-semibold tracking-wide uppercase sm:text-xl lg:text-[2rem]">Guru Nanak Ramgarhia Sikh Hospital</div>
             <div className="text-small text-board-muted lg:text-[1.25rem]">Seva Desk</div>
