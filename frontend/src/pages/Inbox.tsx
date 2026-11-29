@@ -78,7 +78,7 @@ export default function Inbox() {
 
       <div role="group" aria-label={t("inbox_filters")} className="flex flex-wrap gap-2">
         {VIEWS.map((v) => <Chip key={v.id} active={view === v.id} onClick={() => setView(v.id)}>{t(v.label)}</Chip>)}
-        <span className="mx-2 w-px self-stretch bg-line" aria-hidden />
+        <span className="mx-2 hidden w-px self-stretch bg-line sm:block" aria-hidden />
         {CHANNELS.map((c) => (
           <Chip key={c} active={channel === c} onClick={() => setChannel(c)}>{t(`channel_${c}` as LabelKey)}</Chip>
         ))}
@@ -92,7 +92,7 @@ export default function Inbox() {
             {rows.map((r) => (
               <li key={r.id}>
                 <Link to={`/requests/${r.id}`} data-testid="inbox-row"
-                  className={`grid grid-cols-[7rem_5.5rem_7rem_1fr_auto] items-center gap-3 border-l-4 px-4 py-3.5 transition-colors hover:bg-petrol-tint/50 focus-visible:bg-petrol-tint/50 ${edge[r.priority]}`}>
+                  className={`flex flex-wrap items-center gap-x-2.5 gap-y-1.5 border-l-4 px-3.5 py-3 transition-colors hover:bg-petrol-tint/50 focus-visible:bg-petrol-tint/50 md:grid md:grid-cols-[7rem_5.5rem_7rem_1fr_auto] md:gap-3 md:px-4 md:py-3.5 ${edge[r.priority]}`}>
                   <span><PriorityPill priority={r.priority} /></span>
                   <TimerBadge minutes={r.age_minutes} colour={r.sla_colour} />
                   <span className="flex min-w-0 items-center gap-1.5 text-small uppercase text-ink-muted">
@@ -100,8 +100,8 @@ export default function Inbox() {
                     <span className="truncate">{t(`channel_${r.channel}` as LabelKey)}</span>
                   </span>
                   {/* Patient text rendered as plain text (React escapes it). */}
-                  <span className="truncate">{r.raw_text}</span>
-                  <StatusTag status={r.status} />
+                  <span className="order-last basis-full text-body line-clamp-2 md:order-none md:basis-auto md:line-clamp-none md:truncate">{r.raw_text}</span>
+                  <span className="ml-auto md:ml-0"><StatusTag status={r.status} /></span>
                 </Link>
               </li>
             ))}

@@ -48,7 +48,7 @@ export default function Results() {
       <h1 className="text-title font-semibold">{t("results_title")}</h1>
       <p className="text-small text-ink-muted">{t("results_hint")}</p>
 
-      <form onSubmit={(e) => { e.preventDefault(); setSearch(query.trim()); }} className="flex gap-2">
+      <form onSubmit={(e) => { e.preventDefault(); setSearch(query.trim()); }} className="flex flex-col gap-2 sm:flex-row">
         <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("results_search_ph")}
           className="min-h-11 flex-1 rounded-md border border-line bg-surface px-3 text-body focus:border-petrol" />
         <Button type="submit" disabled={!query.trim()}>{t("results_find")}</Button>

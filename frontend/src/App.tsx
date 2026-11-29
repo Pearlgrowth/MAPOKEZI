@@ -51,7 +51,7 @@ export default function App() {
   return (
     <div className="min-h-screen">
       <Header />
-      <main className="px-6 py-8">
+      <main className="px-4 py-5 sm:px-6 sm:py-8">
         <Routes>
           <Route path="/" element={<Navigate to={homeFor(user.role)} replace />} />
           <Route path="/inbox" element={<Guard><Inbox /></Guard>} />

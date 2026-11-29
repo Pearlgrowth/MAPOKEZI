@@ -106,12 +106,12 @@ export default function Counter() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-4">
-      <div className="flex flex-wrap items-center gap-4">
+      <div className="flex flex-wrap items-center gap-3 sm:gap-4">
         <h1 className="text-title font-semibold">{room ? `${room.name} · ${t(`clinic_${room.lane}` as LabelKey)}` : t("counter_title")}</h1>
-        <label className="ml-auto flex items-center gap-2">
-          <span className="text-small font-medium text-ink-muted">{t("counter_room")}</span>
+        <label className="flex w-full items-center gap-2 sm:ml-auto sm:w-auto">
+          <span className="shrink-0 text-small font-medium text-ink-muted">{t("counter_room")}</span>
           <select value={roomId ?? ""} onChange={(e) => chooseRoom(Number(e.target.value))}
-            className="min-h-11 rounded-md border border-line bg-surface px-3">
+            className="min-h-11 w-full rounded-md border border-line bg-surface px-3 sm:w-auto">
             <option value="" disabled>{t("opt_choose")}</option>
             {rooms.data?.map((r) => (
               <option key={r.id} value={r.id} disabled={!r.is_open}>
@@ -132,8 +132,8 @@ export default function Counter() {
               </div>
               {current ? (
                 <>
-                  <div className="flex items-center gap-4">
-                    <span className="rounded-md bg-petrol-tint px-5 py-3 font-mono text-[5rem] leading-none font-bold text-petrol">{current.display_code}</span>
+                  <div className="flex flex-wrap items-center gap-4">
+                    <span className="rounded-md bg-petrol-tint px-4 py-2.5 font-mono text-[3.5rem] leading-none font-bold text-petrol sm:px-5 sm:py-3 sm:text-[5rem]">{current.display_code}</span>
                     <PriorityPill priority={current.priority} />
                   </div>
                   <div className="text-section">
@@ -168,7 +168,7 @@ export default function Counter() {
             </Card>
           </div>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
             {/* The expected next step is the one petrol button; the rest stay plain and fade when unavailable. */}
             {([
               ["callNext", "act_call_next", "N", () => callNext.mutate()],
@@ -178,12 +178,12 @@ export default function Counter() {
               ["done", "act_done", "D", () => run("done")],
             ] as const).map(([key, label, sc, onClick]) => (
               <Button key={key} variant={key === nextStep ? "primary" : "secondary"} shortcut={sc} onClick={onClick}
-                disabled={!can[key]} className="min-h-14 px-6 text-section disabled:opacity-40">
+                disabled={!can[key]} className="min-h-12 px-4 text-body disabled:opacity-40 sm:min-h-14 sm:px-6 sm:text-section">
                 {t(label)}
               </Button>
             ))}
           </div>
-          <p className="text-small text-ink-muted">{t("shortcuts_hint")}</p>
+          <p className="hidden text-small text-ink-muted sm:block">{t("shortcuts_hint")}</p>
         </>
       )}
 
