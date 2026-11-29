@@ -7,29 +7,41 @@
   Fonts are system stacks on purpose: the core must work offline, so no CDN fonts.
 */
 @theme {
-  /* Neutrals: warm paper, not cold grey */
-  --color-paper: #f6f4ef;      /* page background */
-  --color-surface: #ffffff;    /* cards, panels */
-  --color-line: #ddd8cc;       /* borders, dividers */
-  --color-ink: #1b2422;        /* body text, 14.4:1 on paper */
-  --color-ink-muted: #5a6360;  /* secondary text, 5.6:1 on paper */
+  /* Seva Desk — two brand colours that complement each other: deep teal (calm,
+     clinical trust) + warm saffron/gold (service, "seva"). Cool neutrals, not cream. */
 
-  /* Brand: one deep petrol ink. Buttons, links, focus, selected slot. */
-  --color-petrol: #0e5a5f;     /* white text on it 7.9:1 */
-  --color-petrol-dark: #0a4448;/* hover/pressed */
-  --color-petrol-tint: #e2edeb;/* selected rows, subtle fills */
+  /* Neutrals: cool off-white with a faint teal cast */
+  --color-paper: #f2f6f5;      /* page background */
+  --color-surface: #ffffff;    /* cards, panels */
+  --color-line: #e0e7e5;       /* borders, dividers */
+  --color-ink: #15211f;        /* body text, ~15:1 on paper */
+  --color-ink-muted: #586662;  /* secondary text, ~5:1 on paper */
+
+  /* Brand primary: deep teal. Buttons, links, focus, selected slot. */
+  --color-petrol: #0b5b57;     /* white text on it ~7:1 */
+  --color-petrol-dark: #073f3c;/* hover/pressed */
+  --color-petrol-tint: #e0eeec;/* selected rows, subtle fills */
+
+  /* Brand accent: warm saffron/gold. Brand mark, active nav, highlights — used sparingly. */
+  --color-accent: #c77d1a;
+  --color-accent-dark: #a5660f;
+  --color-accent-tint: #f7ebd6;
 
   /* Status (SLA + urgency). Text colour sits on its own tint. */
-  --color-ok: #1d6638;      --color-ok-tint: #e3f0e5;
-  --color-amber: #7f4d00;   --color-amber-tint: #faeed3;  /* SLA amber, CHECK */
-  --color-red: #9e1f18;     --color-red-tint: #fae1de;    /* SLA red */
+  --color-ok: #1d6b3b;      --color-ok-tint: #e4f1e7;
+  --color-amber: #8a5a00;   --color-amber-tint: #f6ead2;  /* SLA amber, CHECK */
+  --color-red: #a32019;     --color-red-tint: #fbe3e0;    /* SLA red */
   --color-urgent: #b3261e;  /* solid URGENT pill, white text 6.5:1 */
 
   /* Waiting-room TV board (dark, reads from across the room) */
-  --color-board: #0b2326;
-  --color-board-text: #f3efe6;
+  --color-board: #0a2422;
+  --color-board-text: #f1efe8;
   --color-board-code: #f4c64e;  /* ticket codes, 10.2:1 */
   --color-board-muted: #9db4b1;
+
+  /* Subtle elevation for the few surfaces that earn depth (login card, primary buttons) */
+  --shadow-card: 0 1px 2px rgb(7 63 60 / 0.05), 0 6px 20px -8px rgb(7 63 60 / 0.12);
+  --shadow-key: 0 1px 2px rgb(7 63 60 / 0.10);
 
   /* Type scale: text-title, text-section, text-body, text-small, text-code-xl (TV board) */
   --text-title: 1.75rem;    --text-title--line-height: 2.25rem;

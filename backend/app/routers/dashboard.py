@@ -38,7 +38,7 @@ def dashboard(
     confirm_mins = db.execute(
         text(
             "SELECT (julianday(confirmed_at) - julianday(created_at)) * 1440 "
-            "FROM booking_request WHERE confirmed_at IS NOT NULL"
+            "FROM booking_request WHERE confirmed_at IS NOT NULL AND confirmed_at >= created_at"
         )
     ).scalars().all()
     wait_mins = db.execute(

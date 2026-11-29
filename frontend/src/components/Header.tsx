@@ -3,6 +3,7 @@ import { useAuth } from "../auth";
 import { useT, type LabelKey } from "../i18n";
 import { DISPLAY_LINK_ROLES, navFor } from "../roles";
 import LangToggle from "./LangToggle";
+import Logo from "./Logo";
 import { useToast } from "./Toast";
 
 export default function Header() {
@@ -13,16 +14,21 @@ export default function Header() {
   if (!user) return null;
   // Go to the login page first, so the next person isn't sent back to the previous user's screen.
   const signOut = () => { navigate("/", { replace: true }); toast.clear(); logout(); };
+  // Active tab marked by a gold accent rule under it (the only accent in the chrome).
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `flex min-h-11 items-center border-b-2 px-1 ${isActive ? "border-petrol font-semibold text-petrol" : "border-transparent text-ink hover:text-petrol"}`;
+    `relative flex min-h-14 items-center px-1 text-small font-medium transition-colors ${
+      isActive
+        ? "text-petrol after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:rounded-full after:bg-accent"
+        : "text-ink-muted hover:text-ink"
+    }`;
 
   return (
-    <header className="flex flex-wrap items-center gap-x-8 gap-y-2 border-b border-line bg-surface px-6">
-      <div className="py-2 leading-tight">
-        <div className="font-semibold">Mapokezi</div>
-        <div className="text-small text-ink-muted">{t("hospital")}</div>
+    <header className="sticky top-0 z-20 flex flex-wrap items-center gap-x-8 gap-y-1 border-b border-line bg-surface/95 px-6 backdrop-blur">
+      <div className="flex items-center gap-3 py-2.5">
+        <Logo />
+        <span className="hidden border-l border-line pl-3 text-small text-ink-muted lg:block">{t("hospital")}</span>
       </div>
-      <nav aria-label={t("nav_main")} className="flex gap-6">
+      <nav aria-label={t("nav_main")} className="flex flex-wrap gap-6">
         {navFor(user.role).map((n) => (
           <NavLink key={n.to} to={n.to} className={linkClass}>{t(n.label)}</NavLink>
         ))}
@@ -35,10 +41,14 @@ export default function Header() {
       <div className="ml-auto flex items-center gap-4 py-2">
         <LangToggle />
         <div className="text-right leading-tight">
-          <div className="font-medium">{user.name}</div>
+          <div className="text-small font-semibold text-ink">{user.name}</div>
           <div className="text-small text-ink-muted">{t(`role_${user.role}` as LabelKey)}</div>
         </div>
-        <button type="button" onClick={signOut} className="min-h-11 rounded-md border border-line px-3 hover:bg-petrol-tint">
+        <button
+          type="button"
+          onClick={signOut}
+          className="min-h-10 rounded-md border border-line px-3 text-small font-medium text-ink-muted transition-colors hover:border-petrol hover:text-petrol"
+        >
           {t("logout")}
         </button>
       </div>

@@ -27,7 +27,7 @@ from .routers import (
 from .ws import queue_socket
 
 settings = get_settings()
-app = FastAPI(title="Mapokezi API", version="0.1.0")
+app = FastAPI(title="Seva Desk API", version="0.1.0")
 
 app.add_middleware(
     CORSMiddleware,

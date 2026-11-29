@@ -6,6 +6,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { ApiError } from "../api/client";
 import { useAuth } from "../auth";
 import LangToggle from "../components/LangToggle";
+import Logo from "../components/Logo";
 import { useT } from "../i18n";
 import { canOpen, homeFor } from "../roles";
 
@@ -85,17 +86,21 @@ export default function Login() {
   }, [press, back, clear]);
 
   const keyClass =
-    "min-h-16 rounded-md border border-line bg-surface text-section font-semibold text-ink hover:bg-petrol-tint disabled:opacity-40";
+    "min-h-16 rounded-md border border-line bg-surface text-section font-semibold text-ink shadow-key transition-colors hover:border-petrol hover:bg-petrol-tint active:bg-petrol-tint disabled:opacity-40 disabled:shadow-none";
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-8 bg-paper p-6">
+    <div className="flex min-h-screen flex-col items-center justify-center gap-7 bg-paper p-6">
       <div className="absolute right-6 top-6"><LangToggle /></div>
-      <div className="text-center">
-        <div className="text-small font-medium uppercase tracking-wide text-ink-muted">{t("hospital")}</div>
-        <h1 className="mt-1 text-title font-semibold">Mapokezi</h1>
+
+      <div className="flex flex-col items-center gap-3 text-center">
+        <Logo size={56} wordmark={false} />
+        <div>
+          <h1 className="text-title font-semibold tracking-tight text-ink">Seva Desk</h1>
+          <p className="mt-1 text-small text-ink-muted">{t("hospital")}</p>
+        </div>
       </div>
 
-      <div className="w-full max-w-xs space-y-6 rounded-md border border-line bg-surface p-6">
+      <div className="w-full max-w-xs space-y-6 rounded-md border border-line bg-surface p-6 shadow-card">
         <div className="text-center">
           <h2 className="text-section font-semibold">{t("login_title")}</h2>
           <p className="text-ink-muted">{t("login_prompt")}</p>
@@ -133,6 +138,8 @@ export default function Login() {
           <button type="button" className={keyClass} disabled={busy || locked} onClick={back} aria-label={t("pin_backspace")}>⌫</button>
         </div>
       </div>
+
+      <p className="text-small text-ink-muted">{t("login_tagline")}</p>
     </div>
   );
 }

@@ -48,6 +48,7 @@ const labels = {
   login_locked: { en: "Too many tries. Wait {s} seconds.", sw: "Umejaribu mara nyingi. Subiri sekunde {s}." },
   login_error: { en: "Could not sign in. Check the server and try again.", sw: "Imeshindikana kuingia. Kagua seva ujaribu tena." },
   login_signing_in: { en: "Signing in…", sw: "Inaingia…" },
+  login_tagline: { en: "One front desk. Nothing slips.", sw: "Mapokezi moja. Hakuna anayesahaulika." },
   pin_digits: { en: "{n} of {total} digits entered", sw: "Tarakimu {n} kati ya {total}" },
   pin_clear: { en: "Clear", sw: "Futa" },
   pin_backspace: { en: "Delete last digit", sw: "Futa tarakimu ya mwisho" },
