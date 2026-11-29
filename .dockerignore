@@ -1,0 +1,20 @@
+# Keep secrets, data and local junk out of the Docker build context.
+.env
+.env.*
+!.env.example
+*.pem
+keys/
+*.db
+*.db-*
+backups/
+.demo-seeded
+eval/messages_holdout.jsonl
+.git
+.venv
+venv
+**/__pycache__
+**/.pytest_cache
+frontend/node_modules
+frontend/dist
+reports
+docs/screenshots

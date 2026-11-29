@@ -53,3 +53,6 @@ Thumbs.db
 
 # Claude Code personal settings
 .claude/settings.local.json
+
+# Demo seed marker (run_offline.sh)
+.demo-seeded

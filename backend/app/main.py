@@ -3,8 +3,10 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.responses import Response
+from starlette.types import Scope
 
 from .config import ROOT, get_settings
 from .routers import (
@@ -48,18 +50,18 @@ for r in (results, camps, transfers):
 app.add_api_websocket_route("/ws/queue", queue_socket)
 
 # Single-machine deploy: serve the built frontend if present (npm --prefix frontend run build).
-# Static assets are served directly; any other non-API path returns index.html so the
-# client-side router handles /display, /inbox, etc. (and page refreshes) correctly.
+class SPAStaticFiles(StaticFiles):
+    """Serve the React app; unknown non-API paths (e.g. /display on refresh) get index.html."""
+
+    async def get_response(self, path: str, scope: Scope) -> Response:
+        try:
+            return await super().get_response(path, scope)
+        except (HTTPException, StarletteHTTPException) as exc:
+            if exc.status_code != 404 or path.startswith(("api/", "ws/")):
+                raise
+            return await super().get_response("index.html", scope)
+
+
 _dist: Path = ROOT / "frontend" / "dist"
 if _dist.exists():
-    if (_dist / "assets").is_dir():
-        app.mount("/assets", StaticFiles(directory=_dist / "assets"), name="assets")
-
-    @app.get("/{full_path:path}", include_in_schema=False)
-    def spa(full_path: str) -> FileResponse:
-        if full_path.startswith(("api/", "ws/")):
-            raise HTTPException(status_code=404)
-        candidate = _dist / full_path
-        if full_path and candidate.is_file():
-            return FileResponse(candidate)
-        return FileResponse(_dist / "index.html")
+    app.mount("/", SPAStaticFiles(directory=_dist, html=True), name="frontend")
