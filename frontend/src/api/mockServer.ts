@@ -205,4 +205,18 @@ export const mockApi: Api = {
   audit: (params: { entity?: string; from?: string }) => mockAct(() => auditLog
     .filter((a) => (!params.entity || a.entity === params.entity) && (!params.from || a.at >= params.from))
     .slice().reverse()),
+
+  // Stretch modules have no mock data: they are demoed against the real backend only.
+  searchResults: () => Promise.reject(new Error("stretch: run against the real backend")),
+  recordStage: () => Promise.reject(new Error("stretch: real backend")),
+  escalate: () => Promise.reject(new Error("stretch: real backend")),
+  escalations: () => Promise.reject(new Error("stretch: real backend")),
+  importCamp: () => Promise.reject(new Error("stretch: real backend")),
+  referrals: () => Promise.reject(new Error("stretch: real backend")),
+  logCall: () => Promise.reject(new Error("stretch: real backend")),
+  funnel: () => Promise.reject(new Error("stretch: real backend")),
+  createTransfer: () => Promise.reject(new Error("stretch: real backend")),
+  transferFile: () => Promise.reject(new Error("stretch: real backend")),
+  inboundTransfer: () => Promise.reject(new Error("stretch: real backend")),
+  importTransfer: () => Promise.reject(new Error("stretch: real backend")),
 };

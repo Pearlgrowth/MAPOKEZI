@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 
-__all__ = ["InvalidPhone", "normalise_phone", "try_normalise_phone", "mask_phone"]
+__all__ = ["InvalidPhone", "mask_phone", "normalise_phone", "try_normalise_phone"]
 
 _E164_KE_MOBILE = re.compile(r"^\+254[17]\d{8}$")
 _STRIP = re.compile(r"[\s\-().]")

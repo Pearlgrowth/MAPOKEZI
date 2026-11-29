@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections import Counter
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 
 import pytest
 from passlib.context import CryptContext
@@ -87,7 +87,7 @@ def test_core_seed_invariants_and_wanjiru_story(tmp_path):
         assert request.parsed_json["urgency_hint"] == "none"
         assert "is_returning_patient" in request.parsed_json["missing_fields"]
         slot = session.scalar(select(models.Slot).join(models.Clinic).where(
-            models.Clinic.code == "DIAB", models.Slot.start_at == datetime(2026, 12, 1, 9, 0)))
+            models.Clinic.code == "DIAB", models.Slot.start_at == datetime(2026, 12, 1, 9, 0, tzinfo=UTC)))
         assert slot is not None and slot.is_booked is False
         assert session.get(models.BookingRequest, 2).priority == "urgent"
         assert session.get(models.BookingRequest, 3).priority == "check"

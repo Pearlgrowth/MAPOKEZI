@@ -109,3 +109,63 @@ export interface AuditEntry {
   details: Record<string, unknown> | null;
   at: string;
 }
+
+// ===========================================================================
+// STRETCH (README 13.2) — result status, camp tracker, hospital transfer
+// ===========================================================================
+
+// --- Module C: result status (status only, never values) ---
+export type LabStage = "ordered" | "sample_collected" | "received_in_lab" | "processing" | "verified" | "ready";
+export type TestFlag = "ok" | "overdue" | "missing";
+export interface StageEntry { stage: LabStage; at: string }
+export interface TestStatus {
+  lab_test_id: number;
+  patient_id: number;
+  patient_name: string;
+  test_code: string;
+  test_name: string;
+  current_stage: LabStage;
+  flag: TestFlag;
+  ordered_at: string;
+  stages: StageEntry[];
+}
+export interface EscalationOut {
+  id: number;
+  lab_test_id: number;
+  test_code: string;
+  reason: "overdue" | "missing";
+  status: "open" | "resolved";
+  note: string | null;
+  raised_at: string;
+}
+
+// --- Module D: camp tracker ---
+export type RiskLevel = "high" | "medium" | "low";
+export type ReferralStage = "not_called" | "no_answer" | "sms_reminder" | "booked" | "attended" | "no_show" | "declined" | "lost";
+export type CallOutcome = "no_answer" | "booked" | "declined" | "wrong_number" | "call_back";
+export interface Referral {
+  id: number;
+  name: string;
+  phone: string | null;
+  risk_level: RiskLevel | null;
+  stage: ReferralStage;
+  attempts: number;
+  readings: Record<string, number> | null;
+  patient_id: number | null;
+  suggested_patient_id: number | null;
+}
+export interface ImportSummary { imported: number; suggested_matches: number }
+export interface Funnel { screened: number; called: number; booked: number; attended: number }
+
+// --- Module E: hospital-to-hospital transfer ---
+export type TransferStatus = "created" | "sent" | "received" | "imported" | "rejected" | "expired";
+export interface Transfer {
+  id: string;
+  direction: "outbound" | "inbound";
+  facility: string;
+  patient_id: number | null;
+  status: TransferStatus;
+  created_at: string;
+  expires_at: string;
+}
+export interface TransferInbound { id: string; status: TransferStatus; sender: string; verified: boolean }

@@ -1,6 +1,6 @@
 // API client. Owner: Pearl. Set VITE_USE_MOCKS=true to build UI before the API is ready:
 // calls then go to the in-memory mock backend in mockServer.ts instead of FastAPI.
-import type { AuditEntry, CheckinIn, Counter, Dashboard, DisplayData, Health, LoginOut, ParsedFields, RequestDetail, RequestSummary, Role, Slot, Ticket, TicketPriority } from "./types";
+import type { AuditEntry, CallOutcome, CheckinIn, Counter, Dashboard, DisplayData, EscalationOut, Funnel, Health, ImportSummary, LabStage, LoginOut, ParsedFields, Referral, RequestDetail, RequestSummary, Role, Slot, TestStatus, Ticket, TicketPriority, Transfer, TransferInbound } from "./types";
 
 const BASE = "/api/v1";
 const USE_MOCKS = import.meta.env.VITE_USE_MOCKS === "true";
@@ -28,6 +28,14 @@ async function http<T>(path: string, init?: RequestInit): Promise<T> {
     if (res.status === 401 && path !== "/auth/login") onUnauthorized();
     throw new ApiError(res.status, await res.text());
   }
+  return res.json() as Promise<T>;
+}
+
+// Multipart upload (camp CSV/Excel). No JSON content-type: the browser sets the boundary.
+async function upload<T>(path: string, body: FormData): Promise<T> {
+  const token = sessionToken();
+  const res = await fetch(`${BASE}${path}`, { method: "POST", body, headers: token ? { Authorization: `Bearer ${token}` } : {} });
+  if (!res.ok) { if (res.status === 401) onUnauthorized(); throw new ApiError(res.status, await res.text()); }
   return res.json() as Promise<T>;
 }
 
@@ -73,6 +81,34 @@ const realApi = {
     const q = new URLSearchParams(Object.entries(params).filter(([, v]) => v) as [string, string][]);
     return http<AuditEntry[]>(`/audit${q.size ? `?${q}` : ""}`);
   },
+
+  // --- stretch: result status (Module C) ---
+  searchResults: (q: string) => http<TestStatus[]>(`/results/search?q=${encodeURIComponent(q)}`),
+  recordStage: (testId: number, stage: LabStage) =>
+    http<TestStatus>(`/tests/${testId}/events`, { method: "POST", body: JSON.stringify({ stage }) }),
+  escalate: (testId: number, reason: "overdue" | "missing", note?: string) =>
+    http<EscalationOut>(`/tests/${testId}/escalate`, { method: "POST", body: JSON.stringify({ reason, note: note ?? null }) }),
+  escalations: (status = "open") => http<EscalationOut[]>(`/escalations?status=${status}`),
+
+  // --- stretch: camp tracker (Module D) ---
+  importCamp: (campId: number, file: File) => {
+    const fd = new FormData();
+    fd.append("file", file);
+    return upload<ImportSummary>(`/camps/${campId}/import`, fd);
+  },
+  referrals: (campId: number, stage?: string) =>
+    http<Referral[]>(`/camps/${campId}/referrals${stage ? `?stage=${encodeURIComponent(stage)}` : ""}`),
+  logCall: (referralId: number, outcome: CallOutcome, note?: string) =>
+    http<Referral>(`/referrals/${referralId}/attempts`, { method: "POST", body: JSON.stringify({ outcome, note: note ?? null }) }),
+  funnel: (campId: number) => http<Funnel>(`/camps/${campId}/funnel`),
+
+  // --- stretch: hospital-to-hospital transfer (Module E) ---
+  createTransfer: (facility_registry_code: string, patient_id: number, consent_by: string, reason?: string) =>
+    http<Transfer>("/transfers", { method: "POST", body: JSON.stringify({ facility_registry_code, patient_id, consent_by, reason: reason ?? null }) }),
+  transferFile: (id: string) => http<{ id: string; package: string }>(`/transfers/${id}/file`),
+  inboundTransfer: (pkg: string) => http<TransferInbound>("/transfers/inbound", { method: "POST", body: JSON.stringify({ package: pkg }) }),
+  importTransfer: (id: string, patient_id: number) =>
+    http<Transfer>(`/transfers/${id}/import`, { method: "POST", body: JSON.stringify({ patient_id }) }),
 };
 
 export type Api = typeof realApi;

@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import enum
 from datetime import UTC, date, datetime
-from typing import Any
+from typing import Any, ClassVar
 
 from sqlalchemy import (
     JSON,
@@ -215,7 +215,7 @@ class TransferStatus(enum.StrEnum):
 
 
 class Base(DeclarativeBase):
-    type_annotation_map = {datetime: UtcDateTime(), date: Date(), dict[str, Any]: JSON()}
+    type_annotation_map: ClassVar = {datetime: UtcDateTime(), date: Date(), dict[str, Any]: JSON()}
 
 
 # ---------------------------------------------------------------------

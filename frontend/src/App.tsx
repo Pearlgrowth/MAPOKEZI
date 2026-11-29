@@ -5,6 +5,7 @@ import Header from "./components/Header";
 import { useT } from "./i18n";
 import { canOpen, homeFor } from "./roles";
 import AuditLog from "./pages/AuditLog";
+import Camps from "./pages/Camps";
 import CheckIn from "./pages/CheckIn";
 import ComponentsPreview from "./pages/ComponentsPreview";
 import Counter from "./pages/Counter";
@@ -13,6 +14,8 @@ import DisplayBoard from "./pages/DisplayBoard";
 import Inbox from "./pages/Inbox";
 import Login from "./pages/Login";
 import RequestDetail from "./pages/RequestDetail";
+import Results from "./pages/Results";
+import Transfers from "./pages/Transfers";
 
 /** Not logged in -> login (remembering where they were going). Wrong role -> their own home. */
 function Guard({ children }: { children: ReactNode }) {
@@ -57,6 +60,9 @@ export default function App() {
           <Route path="/counter" element={<Guard><Counter /></Guard>} />
           <Route path="/dashboard" element={<Guard><Dashboard /></Guard>} />
           <Route path="/audit" element={<Guard><AuditLog /></Guard>} />
+          <Route path="/results" element={<Guard><Results /></Guard>} />
+          <Route path="/camps" element={<Guard><Camps /></Guard>} />
+          <Route path="/transfers" element={<Guard><Transfers /></Guard>} />
           <Route path="/no-screens" element={<NoScreens />} />
           {import.meta.env.DEV && <Route path="/dev/components" element={<ComponentsPreview />} />}
           <Route path="*" element={<Navigate to={homeFor(user.role)} replace />} />

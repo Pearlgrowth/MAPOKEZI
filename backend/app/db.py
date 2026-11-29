@@ -82,3 +82,8 @@ def session_scope() -> Iterator[Session]:
         raise
     finally:
         session.close()
+
+
+# Re-export so `from backend.app.db import Base` resolves. The ORM Base lives in
+# models.py; seed/eval scripts (database/seed/generate_fixtures.py) import it from here.
+from .models import Base as Base  # noqa: E402

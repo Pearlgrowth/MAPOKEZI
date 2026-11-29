@@ -19,7 +19,8 @@ from sqlalchemy import Engine, select
 from sqlalchemy.exc import StatementError
 from sqlalchemy.orm import Session
 
-from backend.app import init_db, models as m
+from backend.app import init_db
+from backend.app import models as m
 from backend.app.db import make_engine
 from backend.app.phone import InvalidPhone, mask_phone, normalise_phone, try_normalise_phone
 
@@ -80,6 +81,23 @@ def seeded(conn: sqlite3.Connection) -> sqlite3.Connection:
         """
     )
     return conn
+
+
+# The queue views compute "today (Nairobi)" and ticket ages from SQLite's `'now'`,
+# which is always the real wall clock. To make the time-sensitive view tests
+# deterministic (otherwise they flake in the first ~25 min after Nairobi midnight,
+# exactly when this hackathon runs), rebuild the views with `'now'` pinned to a
+# fixed reference instant. The SQL under test is identical apart from that literal.
+VIEWS_SQL = (ROOT / "database" / "views.sql").read_text(encoding="utf-8")
+REF = "2026-06-15 09:00:00"  # fixed UTC reference (noon Nairobi — safely mid-day)
+REF_DT = datetime(2026, 6, 15, 9, 0, 0, tzinfo=UTC)
+
+
+def pin_views_to(c: sqlite3.Connection, ref: str = REF) -> None:
+    """Recreate the three views with `'now'` replaced by a fixed timestamp `ref`."""
+    for v in ("v_inbox", "v_queue_waiting", "v_queue_metrics"):
+        c.execute(f"DROP VIEW IF EXISTS {v}")
+    c.executescript(VIEWS_SQL.replace("'now'", f"'{ref}'"))
 
 
 def confirm_request(c: sqlite3.Connection, slot_id: int = 1) -> int:
@@ -257,7 +275,8 @@ def test_v_inbox_uses_config_thresholds(seeded: sqlite3.Connection) -> None:
 
 
 def test_v_queue_waiting_positions(seeded: sqlite3.Connection) -> None:
-    now = datetime.now(UTC)
+    pin_views_to(seeded)
+    now = REF_DT
     for n, pri, mins in [(1, "normal", 30), (2, "normal", 20), (3, "urgent", 5), (4, "priority", 10)]:
         seeded.execute(
             "INSERT INTO queue_ticket(lane_id, number, display_code, kind, priority, issued_at) VALUES (1, ?, ?, 'walk_in', ?, ?)",
@@ -268,7 +287,8 @@ def test_v_queue_waiting_positions(seeded: sqlite3.Connection) -> None:
 
 
 def test_v_queue_metrics(seeded: sqlite3.Connection) -> None:
-    now = datetime.now(UTC)
+    pin_views_to(seeded)
+    now = REF_DT
     # Two finished tickets: waits 10 and 20 min, services 4 and 6 min. One waiting.
     for n, wait, svc in [(1, 10, 4), (2, 20, 6)]:
         issued = now - timedelta(minutes=50)
@@ -279,9 +299,11 @@ def test_v_queue_metrics(seeded: sqlite3.Connection) -> None:
             "VALUES (1, ?, ?, 'walk_in', 'done', 1, ?, ?, ?, ?)",
             (n, f"D00{n}", ts(issued), ts(called), ts(called), ts(done)),
         )
+    # 15m30s so the view's CAST(... AS INTEGER) floors cleanly to 15 (an exact
+    # 15.000 min gap can underflow to 14 in float julianday arithmetic).
     seeded.execute(
         "INSERT INTO queue_ticket(lane_id, number, display_code, kind, issued_at) VALUES (1, 3, 'D003', 'walk_in', ?)",
-        (ts(now - timedelta(minutes=15)),),
+        (ts(now - timedelta(minutes=15, seconds=30)),),
     )
     row = seeded.execute(
         "SELECT waiting, served, open_counters, median_wait_minutes, median_service_minutes, "

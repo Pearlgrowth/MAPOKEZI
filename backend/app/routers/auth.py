@@ -1,13 +1,18 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends, HTTPException, status
+from sqlalchemy.orm import Session
 
+from ..audit import write_audit
+from ..auth import authenticate, issue_token
+from ..db import get_session
 from ..schemas import LoginIn, LoginOut
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 
 @router.post("/login", response_model=LoginOut)
-def login(body: LoginIn):
-    # TODO(phidel): look up staff by hashed PIN; return a real signed token.
-    roles = {"1111": "reception", "2222": "counter", "3333": "nurse", "4444": "lab", "5555": "admin"}
-    role = roles.get(body.pin, "reception")
-    return LoginOut(token="mock-token", role=role, name=f"Demo {role}")
+def login(body: LoginIn, db: Session = Depends(get_session)) -> LoginOut:
+    staff = authenticate(db, body.pin)
+    if staff is None:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "invalid PIN")
+    write_audit(db, staff_id=staff.id, action="login", entity="staff", entity_id=staff.id)
+    return LoginOut(token=issue_token(staff), role=str(staff.role), name=staff.name)

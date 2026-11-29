@@ -1,6 +1,8 @@
-"""API contract v1 (README section 13). Owner: Phidel - DRAFT until Phidel freezes it.
+"""API contract v1 (README section 13). Owner: Phidel.
 Keep in sync with frontend/src/api/types.ts.
 """
+from __future__ import annotations
+
 from datetime import datetime
 from typing import Literal
 
@@ -54,6 +56,7 @@ class RequestSummary(BaseModel):
 
 class RequestDetail(RequestSummary):
     parsed: ParsedFields | None = None
+    slot: SlotOut | None = None  # the booked slot once confirmed (used by check-in)
 
 
 class RequestCreate(BaseModel):
@@ -105,6 +108,14 @@ class TicketOut(BaseModel):
     position: int | None = None
     wait_estimate_minutes: int | None = None
     counter: str | None = None
+    recall_count: int = 0
+
+
+class CounterOut(BaseModel):
+    id: int
+    name: str
+    lane: str  # lane code, e.g. "DIAB"
+    is_open: bool
 
 
 class PriorityIn(BaseModel):
@@ -140,3 +151,120 @@ class HealthOut(BaseModel):
     claude: Literal["enabled", "disabled", "unreachable"]
     sms: Literal["enabled", "disabled", "unreachable"]
     demo_mode: bool
+
+
+# =========================================================================
+# STRETCH (README 13.2) - built only after the scope gate
+# =========================================================================
+
+LabStageT = Literal[
+    "ordered", "sample_collected", "received_in_lab", "processing", "verified", "ready"
+]
+TestFlag = Literal["ok", "overdue", "missing"]
+
+
+# --- module C: result status (status only, never values) ---
+class StageEntry(BaseModel):
+    stage: LabStageT
+    at: datetime
+
+
+class TestStatusOut(BaseModel):
+    lab_test_id: int
+    patient_id: int
+    patient_name: str
+    test_code: str
+    test_name: str
+    current_stage: LabStageT
+    flag: TestFlag
+    ordered_at: datetime
+    stages: list[StageEntry]
+
+
+class StageEventIn(BaseModel):
+    stage: LabStageT
+    at: datetime | None = None
+
+
+class EscalateIn(BaseModel):
+    reason: Literal["overdue", "missing"]
+    note: str | None = None
+
+
+class EscalationOut(BaseModel):
+    id: int
+    lab_test_id: int
+    test_code: str
+    reason: Literal["overdue", "missing"]
+    status: Literal["open", "resolved"]
+    note: str | None
+    raised_at: datetime
+
+
+# --- module D: camp tracker ---
+RiskLevelT = Literal["high", "medium", "low"]
+ReferralStageT = Literal[
+    "not_called", "no_answer", "sms_reminder", "booked", "attended", "no_show", "declined", "lost"
+]
+CallOutcomeT = Literal["no_answer", "booked", "declined", "wrong_number", "call_back"]
+
+
+class ReferralOut(BaseModel):
+    id: int
+    name: str
+    phone: str | None
+    risk_level: RiskLevelT | None
+    stage: ReferralStageT
+    attempts: int
+    readings: dict | None
+    patient_id: int | None
+    suggested_patient_id: int | None = None  # fuzzy match for staff to confirm
+
+
+class CallAttemptIn(BaseModel):
+    outcome: CallOutcomeT
+    note: str | None = None
+
+
+class ImportSummary(BaseModel):
+    imported: int
+    suggested_matches: int
+
+
+class FunnelOut(BaseModel):
+    screened: int
+    called: int
+    booked: int
+    attended: int
+
+
+# --- module E: hospital-to-hospital transfer ---
+TransferStatusT = Literal["created", "sent", "received", "imported", "rejected", "expired"]
+
+
+class TransferCreateIn(BaseModel):
+    facility_registry_code: str
+    patient_id: int
+    consent_by: str
+    reason: str | None = None
+
+
+class TransferOut(BaseModel):
+    id: str
+    direction: Literal["outbound", "inbound"]
+    facility: str
+    patient_id: int | None
+    status: TransferStatusT
+    created_at: datetime
+    expires_at: datetime
+
+
+class TransferInboundOut(BaseModel):
+    id: str
+    status: TransferStatusT
+    sender: str
+    verified: bool
+
+
+class TransferImportIn(BaseModel):
+    patient_id: int

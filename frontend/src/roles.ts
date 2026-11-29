@@ -11,6 +11,10 @@ export const NAV: NavItem[] = [
   { to: "/counter", label: "nav_counter", roles: ["counter", "nurse", "admin"] },
   { to: "/dashboard", label: "nav_dashboard", roles: ["admin"] },
   { to: "/audit", label: "nav_audit", roles: ["admin"] },
+  // Stretch modules (scope gate passed)
+  { to: "/results", label: "nav_results", roles: ["reception", "lab", "admin"] },
+  { to: "/camps", label: "nav_camps", roles: ["nurse", "admin"] },
+  { to: "/transfers", label: "nav_transfers", roles: ["reception", "admin"] },
 ];
 
 /** Roles allowed on each protected route (detail pages included). */

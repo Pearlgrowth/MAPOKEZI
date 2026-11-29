@@ -13,7 +13,7 @@ import random
 import re
 import sys
 from collections import Counter
-from datetime import date, datetime, time, timedelta
+from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -128,10 +128,13 @@ def _is_empty(engine: Engine) -> bool:
     from backend.app import models  # noqa: F401 - registers metadata
     from backend.app.db import Base
 
+    # app_setting is a config table that init_db populates from schema.sql (SLA thresholds);
+    # it is not fixture data, so it must not count as "non-empty" for the seed guard.
+    config_tables = {"app_setting"}
     inspector = inspect(engine)
     with engine.connect() as connection:
         for table_name in inspector.get_table_names():
-            if table_name.startswith("sqlite_"):
+            if table_name.startswith("sqlite_") or table_name in config_tables:
                 continue
             if connection.exec_driver_sql(
                 f'SELECT COUNT(*) FROM "{table_name}"'
@@ -250,7 +253,8 @@ def _build_seed(session: Session, seed: int) -> dict[str, int]:
 
     for staff_id, name, role, pin in STAFF:
         session.add(models.Staff(id=staff_id, name=name, role=role,
-                                 pin_hash=pwd_context.hash(pin)))
+                                 pin_hash=pwd_context.hash(pin),
+                                 created_at=datetime.combine(DEMO_TODAY, time(7, 0), timezone.utc)))
     clinics_by_code: dict[str, models.Clinic] = {}
     lanes_by_code: dict[str, models.QueueLane] = {}
     for index, item in enumerate(lanes_cfg, start=1):
@@ -271,7 +275,7 @@ def _build_seed(session: Session, seed: int) -> dict[str, int]:
 
     for patient_id, phone in enumerate(_phone_numbers(rng, 300), start=1):
         session.add(models.Patient(id=patient_id, **_patient_data(rng, phone, patient_id - 1),
-                                   created_at=datetime.combine(DEMO_TODAY, time(7, 0))))
+                                   created_at=datetime.combine(DEMO_TODAY, time(7, 0), timezone.utc)))
     session.flush()
 
     days = _weekdays(WEEK_START, 10)
@@ -281,8 +285,8 @@ def _build_seed(session: Session, seed: int) -> dict[str, int]:
         for clinic_index, clinic_code in enumerate(("GOPD", "DIAB", "HTN", "ANC")):
             doctor = DOCTORS[(clinic_index + rng.randrange(len(DOCTORS))) % len(DOCTORS)]
             for slot_number in range(9):
-                starts = datetime.combine(day, time(9, 0)) + timedelta(minutes=20 * slot_number)
-                must_be_free = clinic_code == "DIAB" and starts == datetime(2026, 12, 1, 9, 0)
+                starts = datetime.combine(day, time(9, 0), timezone.utc) + timedelta(minutes=20 * slot_number)
+                must_be_free = clinic_code == "DIAB" and starts == datetime(2026, 12, 1, 9, 0, tzinfo=timezone.utc)
                 is_booked = False if must_be_free else rng.random() < 0.22
                 session.add(models.Slot(
                     id=slot_id, clinic_id=clinics_by_code[clinic_code].id,
@@ -313,7 +317,7 @@ def _build_seed(session: Session, seed: int) -> dict[str, int]:
         id=1, patient_id=wanjiru.id, channel="simulated", raw_text=wanjiru_text,
         parsed_json=wanjiru_parsed, confidence=0.92, priority="normal", status="drafted",
         owner_staff_id=1, slot_id=None,
-        created_at=datetime.combine(DEMO_TODAY, time(8, 0)), confirmed_at=None,
+        created_at=datetime.combine(DEMO_TODAY, time(8, 0), timezone.utc), updated_at=datetime.combine(DEMO_TODAY, time(8, 0), timezone.utc), confirmed_at=None,
     ))
 
     urgent_text = "Nina maumivu ya kifua sasa, naomba msaada kutoka reception."
@@ -323,7 +327,8 @@ def _build_seed(session: Session, seed: int) -> dict[str, int]:
                                     "Reports chest pain; staff review requested",
                                     urgency_hint="possible"),
         confidence=0.61, priority="urgent", status="urgent", owner_staff_id=None,
-        slot_id=None, created_at=datetime.combine(DEMO_TODAY, time(8, 5)),
+        slot_id=None, created_at=datetime.combine(DEMO_TODAY, time(8, 5), timezone.utc),
+        updated_at=datetime.combine(DEMO_TODAY, time(8, 5), timezone.utc),
         confirmed_at=None,
     ))
     check_text = "No bleeding now, but I want to ask about an antenatal appointment."
@@ -333,13 +338,14 @@ def _build_seed(session: Session, seed: int) -> dict[str, int]:
                                     "Asks about an antenatal appointment",
                                     urgency_hint="none"),
         confidence=0.74, priority="check", status="new", owner_staff_id=None,
-        slot_id=None, created_at=datetime.combine(DEMO_TODAY, time(8, 10)),
+        slot_id=None, created_at=datetime.combine(DEMO_TODAY, time(8, 10), timezone.utc),
+        updated_at=datetime.combine(DEMO_TODAY, time(8, 10), timezone.utc),
         confirmed_at=None,
     ))
 
     session.flush()
     for number in range(1, 7):
-        issued_at = datetime.combine(DEMO_TODAY, time(8, 15)) + timedelta(minutes=number)
+        issued_at = datetime.combine(DEMO_TODAY, time(8, 15), timezone.utc) + timedelta(minutes=number)
         session.add(models.QueueTicket(
             id=number, lane_id=lanes_by_code["DIAB"].id, number=number,
             display_code=f"D{number:03d}", patient_id=number + 3,
@@ -394,7 +400,7 @@ def seed_database(database_url: str, seed: int, reset: bool,
             session.add(models.AuditLog(
                 id=marker_id, staff_id=None, action="fixture_seed", entity=GENERATOR_VERSION,
                 entity_id=str(seed), details={"seed": seed, "baseline_sha256": baseline_hash},
-                at=datetime.combine(DEMO_TODAY, time(7, 0)),
+                at=datetime.combine(DEMO_TODAY, time(7, 0), timezone.utc),
             ))
             session.flush()
             manifest["audit_log"] = 1
@@ -453,7 +459,7 @@ def _validate_seed(session: Session, manifest: dict[str, int]) -> None:
     if not wanjiru or wanjiru.status != "drafted" or wanjiru.slot_id is not None:
         raise RuntimeError("Fixture validation failed: Wanjiru request must begin as a draft.")
     slot = session.scalar(select(models.Slot).join(models.Clinic).where(
-        models.Clinic.code == "DIAB", models.Slot.start_at == datetime(2026, 12, 1, 9, 0)))
+        models.Clinic.code == "DIAB", models.Slot.start_at == datetime(2026, 12, 1, 9, 0, tzinfo=timezone.utc)))
     if not slot or slot.is_booked:
         raise RuntimeError("Fixture validation failed: required DIAB 09:00 slot is not free.")
     if session.get(models.BookingRequest, 2).priority != "urgent" or session.get(models.BookingRequest, 3).priority != "check":

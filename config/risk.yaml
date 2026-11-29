@@ -1,3 +1,12 @@
-# STRETCH. PLACEHOLDER thresholds for the demo only. Real values set by hospital clinicians.
-# The tool orders a call list. It never diagnoses.
-# TODO(evans): define once scope gate allows the camp tracker.
+# STRETCH. config/risk.yaml
+# PLACEHOLDER thresholds for the demo only. Real values MUST be set by the hospital's
+# clinicians. The tool only orders a call list by reading band; it never diagnoses.
+# A reading >= 'high' is high risk, >= 'medium' is medium, otherwise low.
+glucose_mmol:
+  high: 11.1
+  medium: 7.8
+  low: 0
+systolic:
+  high: 180
+  medium: 140
+  low: 0
