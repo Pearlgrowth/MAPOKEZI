@@ -13,7 +13,8 @@ import anthropic
 import httpx2
 import pytest
 
-from backend.app.services import danger, parser, queue_engine as qe, sla
+from backend.app.services import danger, parser, sla
+from backend.app.services import queue_engine as qe
 
 TODAY = date(2026, 11, 28)  # a Saturday
 NOW = datetime(2026, 12, 1, 6, 0, tzinfo=UTC)  # 09:00 Nairobi

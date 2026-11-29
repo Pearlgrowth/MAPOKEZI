@@ -51,6 +51,10 @@ def _now() -> datetime:
     return datetime.now(UTC)
 
 
+def _aware(dt: datetime) -> datetime:
+    return dt if dt.tzinfo else dt.replace(tzinfo=UTC)
+
+
 # --- shaping -----------------------------------------------------------------
 
 def _ticket_out(t: QueueTicket, lane_code: str, position: int | None = None, wait: int | None = None) -> TicketOut:
@@ -153,12 +157,17 @@ def _pick_next(db: Session, lane_id: int) -> QueueTicket | None:
 
     # Evans's pure engine first; if it is not implemented OR returns nothing for a
     # non-empty queue, fall through to the DB-aware rule below (never skip a waiting queue).
+    # It reads issued_at (ordering) and slot_start_at (booked-due), so pass the full shape.
+    def _engine_dict(t: QueueTicket) -> dict:
+        slot = t.booking_request.slot if t.booking_request and t.booking_request.slot else None
+        return {
+            "id": t.id, "kind": str(t.kind), "priority": str(t.priority),
+            "issued_at": _aware(t.issued_at),
+            "slot_start_at": _aware(slot.start_at) if slot else None,
+        }
+
     try:
-        chosen = queue_engine.choose_next(
-            [{"id": t.id, "kind": str(t.kind), "priority": str(t.priority)} for t in waiting],
-            calls_since_walk_in,
-            now,
-        )
+        chosen = queue_engine.choose_next([_engine_dict(t) for t in waiting], calls_since_walk_in, now)
         if chosen is not None:
             return db.get(QueueTicket, chosen["id"])
     except NotImplementedError:

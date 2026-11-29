@@ -27,7 +27,7 @@ from backend.app.config import load_rules
 Level = Literal["normal", "check", "urgent"]
 _RANK: dict[str, int] = {"normal": 0, "check": 1, "urgent": 2}
 
-_APOSTROPHES = re.compile(r"[’‘'`´]")
+_APOSTROPHES = re.compile(r"[’‘'`´]")  # noqa: RUF001 - intentional apostrophe variants
 _NON_WORD = re.compile(r"[^\w?]+", re.UNICODE)
 _REPEATS = re.compile(r"([a-z])\1+")
 
