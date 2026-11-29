@@ -1,4 +1,5 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import Icon from "./Icon";
 
 // Short confirmation after a staff action ("Booked, SMS sent"). Announced to screen readers.
 // Keep messages free of patient names: other people can see the screen.
@@ -27,8 +28,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div
             key={x.id}
             role={x.tone === "error" ? "alert" : "status"}
-            className={`rounded-md px-4 py-3 text-white ${x.tone === "error" ? "bg-urgent" : "bg-ink"}`}
+            className={`flex items-center gap-3 rounded-md px-4 py-3 text-white shadow-lift ${x.tone === "error" ? "bg-urgent" : "bg-ink"}`}
           >
+            <Icon name={x.tone === "error" ? "alert" : "check"} size={18} className={x.tone === "error" ? "" : "text-board-code"} />
             {x.text}
           </div>
         ))}

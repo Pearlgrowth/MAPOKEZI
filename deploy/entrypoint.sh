@@ -1,6 +1,6 @@
 #!/bin/sh
 # Owner: Evans. Container start: create the DB once, seed fictional data only in demo mode,
-# then serve API + frontend on 0.0.0.0:8000.
+# then serve API + frontend on 0.0.0.0:$PORT (8000 unless the host sets PORT, e.g. Render).
 set -eu
 
 DATA_DIR="${DATA_DIR:-/data}"
@@ -21,4 +21,4 @@ case "$(printf '%s' "${DEMO_MODE:-false}" | tr '[:upper:]' '[:lower:]')" in
     ;;
 esac
 
-exec uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --proxy-headers
+exec uvicorn backend.app.main:app --host 0.0.0.0 --port "${PORT:-8000}" --proxy-headers

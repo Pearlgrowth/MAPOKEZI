@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { api } from "../api/client";
 import type { RequestStatus, RequestSummary } from "../api/types";
 import EmptyState from "../components/EmptyState";
+import Icon, { type IconName } from "../components/Icon";
 import PriorityPill from "../components/PriorityPill";
 import SimulateSms from "../components/SimulateSms";
 import StatusTag from "../components/StatusTag";
@@ -30,6 +31,7 @@ const byPinnedThenOldest = (a: RequestSummary, b: RequestSummary) =>
   rank[a.priority] - rank[b.priority] || b.age_minutes - a.age_minutes;
 
 const edge = { urgent: "border-l-urgent", check: "border-l-amber", normal: "border-l-transparent" } as const;
+const CHANNEL_ICONS: Record<string, IconName> = { sms: "message", web: "globe", phone: "phone", simulated: "zap" };
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
@@ -59,11 +61,17 @@ export default function Inbox() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-4">
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <h1 className="text-title font-semibold">{t("inbox_title")}</h1>
-        <p className="font-medium" aria-live="polite">
-          {t("inbox_waiting", { n: open.length })}
-          {overdue > 0 && <span className="text-red"> · {t("inbox_over", { n: overdue })}</span>}
+        <p className="flex flex-wrap items-center gap-2 text-small font-semibold" aria-live="polite">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-petrol-tint px-3 py-1 text-petrol">
+            <Icon name="clock" size={15} />{t("inbox_waiting", { n: open.length })}
+          </span>
+          {overdue > 0 && (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-red-tint px-3 py-1 text-red">
+              <Icon name="alert" size={15} />{t("inbox_over", { n: overdue })}
+            </span>
+          )}
         </p>
         {health?.demo_mode && <SimulateSms />}
       </div>
@@ -80,14 +88,17 @@ export default function Inbox() {
         : isError && data.length === 0 ? <p role="alert" className="text-red">{t("inbox_error")}</p>
         : rows.length === 0 ? <EmptyState message={t("inbox_empty")} />
         : (
-          <ul className="divide-y divide-line overflow-hidden rounded-md border border-line bg-surface">
+          <ul className="divide-y divide-line overflow-hidden rounded-md border border-line bg-surface shadow-card">
             {rows.map((r) => (
               <li key={r.id}>
                 <Link to={`/requests/${r.id}`} data-testid="inbox-row"
-                  className={`grid grid-cols-[7rem_5.5rem_6rem_1fr_auto] items-center gap-3 border-l-4 px-4 py-3 hover:bg-petrol-tint/50 focus-visible:bg-petrol-tint/50 ${edge[r.priority]}`}>
+                  className={`grid grid-cols-[7rem_5.5rem_7rem_1fr_auto] items-center gap-3 border-l-4 px-4 py-3.5 transition-colors hover:bg-petrol-tint/50 focus-visible:bg-petrol-tint/50 ${edge[r.priority]}`}>
                   <span><PriorityPill priority={r.priority} /></span>
                   <TimerBadge minutes={r.age_minutes} colour={r.sla_colour} />
-                  <span className="text-small uppercase text-ink-muted">{t(`channel_${r.channel}` as LabelKey)}</span>
+                  <span className="flex min-w-0 items-center gap-1.5 text-small uppercase text-ink-muted">
+                    <Icon name={CHANNEL_ICONS[r.channel] ?? "message"} size={15} />
+                    <span className="truncate">{t(`channel_${r.channel}` as LabelKey)}</span>
+                  </span>
                   {/* Patient text rendered as plain text (React escapes it). */}
                   <span className="truncate">{r.raw_text}</span>
                   <StatusTag status={r.status} />

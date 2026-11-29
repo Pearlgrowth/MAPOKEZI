@@ -9,6 +9,7 @@ import Button from "../components/Button";
 import Card from "../components/Card";
 import ConfirmDialog from "../components/ConfirmDialog";
 import EmptyState from "../components/EmptyState";
+import Icon from "../components/Icon";
 import PriorityPill from "../components/PriorityPill";
 import { useToast } from "../components/Toast";
 import { useT, type LabelKey } from "../i18n";
@@ -125,12 +126,14 @@ export default function Counter() {
         <>
           {lane.isError && <p role="alert" className="text-red">{t("counter_load_failed")}</p>}
           <div className="grid gap-4 md:grid-cols-[1fr_18rem]">
-            <Card className="space-y-3" aria-live="polite" data-testid="current-ticket">
-              <div className="text-small font-semibold uppercase tracking-wide text-ink-muted">{t("counter_current")}</div>
+            <Card className="space-y-3 border-t-4 border-t-petrol p-6" aria-live="polite" data-testid="current-ticket">
+              <div className="flex items-center gap-2 text-small font-semibold uppercase tracking-wide text-ink-muted">
+                <Icon name="bell" size={16} />{t("counter_current")}
+              </div>
               {current ? (
                 <>
                   <div className="flex items-center gap-4">
-                    <span className="font-mono text-[5rem] leading-none font-bold text-petrol">{current.display_code}</span>
+                    <span className="rounded-md bg-petrol-tint px-5 py-3 font-mono text-[5rem] leading-none font-bold text-petrol">{current.display_code}</span>
                     <PriorityPill priority={current.priority} />
                   </div>
                   <div className="text-section">
@@ -151,8 +154,9 @@ export default function Counter() {
               <h2 className="mb-2 font-semibold">{t("counter_next_list")}</h2>
               {waiting.length === 0 ? <p className="text-ink-muted">{t("counter_empty")}</p> : (
                 <ol className="divide-y divide-line" data-testid="next-list">
-                  {waiting.slice(0, 8).map((x: Ticket) => (
+                  {waiting.slice(0, 8).map((x: Ticket, i) => (
                     <li key={x.id} className="flex items-center gap-3 py-2">
+                      <span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-full bg-paper text-small font-semibold text-ink-muted">{i + 1}</span>
                       <span className="font-mono font-semibold">{x.display_code}</span>
                       <PriorityPill priority={x.priority} />
                       <span className="text-small text-ink-muted">{t(`counter_kind_${x.kind}` as LabelKey)}</span>

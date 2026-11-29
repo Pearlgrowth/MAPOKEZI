@@ -41,6 +41,7 @@
 
   /* Subtle elevation for the few surfaces that earn depth (login card, primary buttons) */
   --shadow-card: 0 1px 2px rgb(7 63 60 / 0.05), 0 6px 20px -8px rgb(7 63 60 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(7 63 60 / 0.06), 0 12px 28px -10px rgb(7 63 60 / 0.22);
   --shadow-key: 0 1px 2px rgb(7 63 60 / 0.10);
 
   /* Type scale: text-title, text-section, text-body, text-small, text-code-xl (TV board) */
@@ -51,7 +52,7 @@
   --text-code-xl: 9rem;     --text-code-xl--line-height: 1;
 
   /* One corner radius everywhere: use rounded-md */
-  --radius-md: 6px;
+  --radius-md: 8px;
 
   --animate-shake: shake 0.3s;
   @keyframes shake {
@@ -66,6 +67,7 @@
 
 @layer base {
   body { @apply bg-paper text-ink text-body font-sans antialiased; }
+  h1 { letter-spacing: -0.015em; }
   :focus-visible { outline: 3px solid var(--color-petrol); outline-offset: 2px; }
 }
 

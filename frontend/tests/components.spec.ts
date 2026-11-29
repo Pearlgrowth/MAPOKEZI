@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
 
 test("design tokens are applied to the page", async ({ page }) => {
   const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  expect(bg).toBe("rgb(246, 244, 239)"); // --color-paper
+  expect(bg).toBe("rgb(242, 246, 245)"); // --color-paper
   const size = await page.evaluate(() => getComputedStyle(document.body).fontSize);
   expect(size).toBe("17px"); // --text-body
 });
